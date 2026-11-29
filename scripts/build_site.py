@@ -76,10 +76,21 @@ def main():
 <section class="chapter" id="arocketsintensity" aria-labelledby="ari-title">
 <div class="section-heading"><div><p class="eyebrow">Music project · Denver, Colorado</p><h2 id="ari-title">A Rocket’s Intensity</h2></div><p>Michael Lambert’s solo music project spans instrumental rock, electronic albums, orchestral arrangements, and game soundtracks. Start with the tracks below or explore the releases.</p></div>
 <div class="apparel-feature"><img src="assets/media/music-0-640.webp" alt="A Rocket’s Intensity artwork" width="900" height="473" loading="lazy" decoding="async"/><div><h3>Listen here</h3>
-<div><h3>Cityscape Catalysm</h3><iframe title="SoundCloud player for Cityscape Catalysm" loading="lazy" width="100%" height="166" style="display:block;border:0" src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fodonisorphane%2Fa-rockets-intensity-cityscape&amp;auto_play=false&amp;show_comments=false&amp;show_reposts=false&amp;show_teaser=false"></iframe><a class="text-link" href="https://soundcloud.com/odonisorphane/a-rockets-intensity-cityscape">Open on SoundCloud ↗</a></div>
-<div><h3>Treasure (These Moments) · demo with Vertical Takeoff</h3><iframe title="SoundCloud player for Treasure (These Moments) · demo with Vertical Takeoff" loading="lazy" width="100%" height="166" style="display:block;border:0" src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fodonisorphane%2Ftreasure-these-moments-ft&amp;auto_play=false&amp;show_comments=false&amp;show_reposts=false&amp;show_teaser=false"></iframe><a class="text-link" href="https://soundcloud.com/odonisorphane/treasure-these-moments-ft">Open on SoundCloud ↗</a></div>
+<div><h3>Cityscape Catalysm</h3><button class="button ari-player" type="button" data-player="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fodonisorphane%2Fa-rockets-intensity-cityscape&amp;auto_play=false&amp;show_comments=false&amp;show_reposts=false&amp;show_teaser=false" data-title="Cityscape Catalysm">Play on this page</button><a class="text-link" href="https://soundcloud.com/odonisorphane/a-rockets-intensity-cityscape">Open on SoundCloud ↗</a></div>
+<div><h3>Treasure (These Moments) · demo with Vertical Takeoff</h3><button class="button ari-player" type="button" data-player="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fodonisorphane%2Ftreasure-these-moments-ft&amp;auto_play=false&amp;show_comments=false&amp;show_reposts=false&amp;show_teaser=false" data-title="Treasure (These Moments) · demo with Vertical Takeoff">Play on this page</button><a class="text-link" href="https://soundcloud.com/odonisorphane/treasure-these-moments-ft">Open on SoundCloud ↗</a></div>
 </div></div>
 <div class="section-links" aria-label="Artist profiles"><a class="text-link" href="https://music.apple.com/us/artist/a-rockets-intensity/576515896">Apple Music ↗</a><a class="text-link" href="https://open.spotify.com/artist/0rWENRqbBZZK4RxUu8Q7CP">Spotify ↗</a><a class="text-link" href="https://soundcloud.com/odonisorphane">SoundCloud ↗</a><a class="text-link" href="https://www.youtube.com/arocketsintensity">YouTube ↗</a></div>
+<script>
+document.querySelectorAll('.ari-player').forEach(button => button.addEventListener('click', () => {{
+  const player = document.createElement('iframe');
+  player.title = 'SoundCloud player for ' + button.dataset.title;
+  player.src = button.dataset.player.replace('auto_play=false', 'auto_play=true');
+  player.allow = 'autoplay';
+  player.style.cssText = 'display:block;width:100%;height:166px;border:0';
+  button.replaceWith(player);
+  player.focus();
+}}));
+</script>
 <h3>Selected releases and projects</h3>
 <div class="project-grid"><article class="project-card"><div class="card-copy"><span class="eyebrow">2016 · Electronic instrumentals</span><h3>Spread Love Like Wildfire (Instrumental) [DX]</h3><p>Twelve tracks, including “As the Rain,” “C is for Casey,” and “Forget Her.”</p><a class="text-link" href="https://music.apple.com/id/album/spread-love-like-wildfire-instrumental-dx/1134947749?l=id">Apple Music ↗</a></div></article>
 <article class="project-card"><div class="card-copy"><span class="eyebrow">2016 · Soundtrack</span><h3>Xero II</h3><p>Includes “Pagan Interlude,” a short track that also appears on the Hover Rancher soundtrack.</p><a class="text-link" href="https://music.amazon.com/tracks/B01CE94V8Q">Amazon Music ↗</a></div></article>
