@@ -1,5 +1,6 @@
 """Build the public sketchbook chapters, media watch pages, and crawl indexes."""
 from hashlib import sha256
+from urllib.parse import urlencode
 from html import escape
 import json
 import re
@@ -105,6 +106,52 @@ def page(output, path, title, description, body, css, *, image=PORTRAIT, kind='f
     destination.write_text(document, encoding='utf-8')
 
 
+SOUNDCLOUD_PROFILE = 'https://soundcloud.com/odonisorphane'
+ROCKETS_MUSIC_PATH = '/music/a-rockets-intensity/'
+ROCKETS_RELEASES = (
+    ('Spread Love Like Wildfire DX', 'spread-love-like-wildfire-dx', 31, 2337129651),
+    ('Spread Love Like Wildfire (Instrumental)', 'spread-love-like-wildfire', 27, 2337129741),
+    ('Leviticus Longevity / Pagan Interlude', 'leviticus-longevity-pagan', 2, 2337128871),
+    ('Spread Love Like Wildfire', 'a-rockets-intensity-spread', 19, 2370895),
+)
+
+
+def publish_rockets_music(output, css):
+    cards = []
+    albums = []
+    for title, slug, count, playlist_id in ROCKETS_RELEASES:
+        url = f'{SOUNDCLOUD_PROFILE}/sets/{slug}'
+        query = urlencode({'url': f'https://api.soundcloud.com/playlists/{playlist_id}',
+                           'auto_play': 'false', 'visual': 'false',
+                           'show_teaser': 'false', 'show_artwork': 'true'})
+        player = escape(f'https://w.soundcloud.com/player/?{query}', quote=True)
+        label = escape(title, quote=True)
+        cards.append(
+            f'<section><h2>{label}</h2><p>{count} tracks · '
+            f'<a href="{url}">Open {label} on SoundCloud</a></p>'
+            f'<iframe title="SoundCloud player for {label}" src="{player}" '
+            'width="100%" height="390" loading="lazy" allow="autoplay; encrypted-media" '
+            'style="display:block;max-width:100%;border:0"></iframe></section>'
+        )
+        albums.append({'@type': 'MusicAlbum', 'name': title, 'numTracks': count, 'url': url})
+    page(
+        output, ROCKETS_MUSIC_PATH, 'A Rocket’s Intensity on SoundCloud',
+        'Stream Spread Love Like Wildfire DX, the instrumental edition, and more from A Rocket’s Intensity, produced by Michael Lambert.',
+        '<p><a href="/music/">← Music &amp; visualizers</a></p>'
+        '<h1>A Rocket’s Intensity</h1>'
+        '<p class="page-intro">Play Michael Lambert’s A Rocket’s Intensity releases directly on this page.</p>'
+        + ''.join(cards)
+        + f'<p><a href="{SOUNDCLOUD_PROFILE}">Browse A Rocket’s Intensity on SoundCloud</a></p>',
+        css, schema={
+            '@context': 'https://schema.org', '@type': 'CollectionPage',
+            'name': 'A Rocket’s Intensity on SoundCloud', 'url': ORIGIN + ROCKETS_MUSIC_PATH,
+            'about': {'@type': 'MusicGroup', 'name': 'A Rocket’s Intensity',
+                      'sameAs': SOUNDCLOUD_PROFILE, 'album': albums},
+        },
+    )
+    return ROCKETS_MUSIC_PATH
+
+
 def versioned(output, filename):
     return f'/assets/{filename}?v={sha256((output / "assets" / filename).read_bytes()).hexdigest()[:12]}'
 
@@ -198,7 +245,7 @@ def decorate_home(output, css, script):
     for chapter_id, url, label in (
         ('design', '/art/', 'Explore the art and photography collections →'),
         ('book', '/books/', 'Browse the readable editions →'),
-        ('music', '/music/', 'Watch visualizers and explore the music archive →'),
+        ('music', '/music/', 'Listen to releases and watch visualizers →'),
         ('background', '/about/', 'Meet the artist →'),
     ):
         paragraph = soup.new_tag('p', attrs={'class': 'sketchbook-media-link'})
@@ -336,10 +383,12 @@ def install_sketchbook(root, output):
     routes.extend(portfolio_routes)
     routes.append(install_discography(output, page, css))
     feature_music = json.loads((root / 'data/featured.json').read_text(encoding='utf-8'))['music']
+    routes.append(publish_rockets_music(output, css))
     page(output, '/music/', 'Music, soundtracks and visualizers',
-         'Watch music videos and visualizers by 3ichael 7ambert and A Rocket’s Intensity. Explore original music and game soundtracks.',
+         'Listen to A Rocket’s Intensity on SoundCloud and explore music videos, visualizers and game soundtracks by 3ichael 7ambert.',
          '<h1>Music &amp; visualizers</h1><p class="page-intro">Electronic and orchestral work, independent bands, '
          'game soundtracks, and the videos I make to go with the music.</p>'
+         f'<p><a class="button" href="{ROCKETS_MUSIC_PATH}">Listen to A Rocket’s Intensity</a></p>'
          '<p class="page-turn"><a href="/music/discography/">Explore the selected discography</a><a href="https://open.spotify.com/artist/0rWENRqbBZZK4RxUu8Q7CP">A Rocket’s Intensity on Spotify</a>'
          '<a href="https://music.apple.com/us/artist/3ichael-7ambert/653323466">3ichael 7ambert on Apple Music</a>'
          '<a href="https://drunkyeti.itch.io/ar3na-foosball-soundtrack">AR3NA Foosball soundtrack</a></p>'
