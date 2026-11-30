@@ -18,6 +18,13 @@ def install_press(root, output, page, css):
             f'<br><small>{escape(address.hostname)}</small></li>'
         )
 
+    selected = [["Graphite portrait study","Graphite","graphite","The tonal transitions and shaded eyes show how I build likeness with a limited value range."],["Inktober · toad study","Ink","drawing-toad","Dense marks describe the toad’s texture while keeping the silhouette readable."],["An imagined ecosystem","Illustration","micro-world","Rounded forms and botanical details build a coherent imagined habitat."],["Electric color","Digital illustration","urban-colour","Pink, green and blue establish a clear silhouette and a strong hierarchy of color."],["Small details","Macro photography","wing-study","The close framing reveals the fine structure of the insect’s wings."],["Petal study","Close-up photography","rose","Overlapping petals and subtle shifts in tone make the flower read as a study in form."]]
+    portfolio = ''.join(
+        f'<li><strong>{escape(title)}</strong> · {escape(medium)}'
+        f'<p>{escape(note)} Credit: 3ichael 7ambert.</p>'
+        f'<a href="/assets/media/{slug}-1600.webp">Open portfolio image</a></li>'
+        for title, medium, slug, note in selected
+    )
     release = ('Celebrating Creativity: 3ichael 7ambert Explores the Simplicities '
                'and Complexities of Art in Various Forms')
     page(output, route, 'Press kit and press release archive',
@@ -29,6 +36,11 @@ def install_press(root, output, page, css):
          '<p class="page-turn"><a href="/assets/media/identity-480.webp" download>Download artist portrait</a>'
          '<a href="/about/">Artist bio</a><a href="/art/">Visual portfolio</a>'
          '<a href="/work/">Media and project inquiries</a></p>'
+         '<h2>Selected artwork for press</h2>'
+         '<p>For editorial images, interviews or licensing inquiries, email '
+         '<a href="mailto:info@3ichael7ambert.com">info@3ichael7ambert.com</a>. '
+         '<a href="https://www.instagram.com/deadsexymikey/">Instagram · @deadsexymikey</a></p>'
+         f'<ul class="release-list">{portfolio}</ul>'
          '<h2>Magazine features</h2>'
          '<article class="release-card"><p>Krafty Page ChronicleS Magazine · Story Coordinates</p>'
          '<h3><a href="https://magazine.kvinc.org/story-coordinates/portraitography-drawn-in-many-ways-michael-lambert/">Portraitography: Drawn in Many Ways</a></h3>'
