@@ -167,6 +167,8 @@ def publish_rockets_music(output, css):
         'also known as 3ichael 7ambert. The catalog moves between instrumental rock, electronic records, '
         'orchestral arrangements, and game soundtracks.</p>'
         f'<p>{profiles}</p>'
+        '<p><a class="button" href="https://soundcloud.com/odonisorphane/yin-and-yang-instrumental">'
+        'Listen to Yin &amp; Yang (Instrumental) on SoundCloud</a></p>'
         '<section><h2>On the radio</h2><p>Mondosonic picked up “Cityscape Catalysm” for its Instrumental channel. '
         f'<a href="{MONDOSONIC_INSTRUMENTAL}">Listen to Mondosonic Instrumental live</a> or '
         '<a href="https://soundcloud.com/odonisorphane/a-rockets-intensity-cityscape">play the track on SoundCloud</a>.</p></section>'
