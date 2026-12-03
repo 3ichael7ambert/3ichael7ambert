@@ -108,6 +108,26 @@ def page(output, path, title, description, body, css, *, image=PORTRAIT, kind='f
 
 SOUNDCLOUD_PROFILE = 'https://soundcloud.com/odonisorphane'
 ROCKETS_MUSIC_PATH = '/music/a-rockets-intensity/'
+ROCKETS_PROFILES = (
+    ('Apple Music', 'https://music.apple.com/us/artist/a-rockets-intensity/576515896'),
+    ('Spotify', 'https://open.spotify.com/artist/0rWENRqbBZZK4RxUu8Q7CP'),
+    ('SoundCloud', SOUNDCLOUD_PROFILE),
+    ('YouTube', 'https://www.youtube.com/arocketsintensity'),
+    ('Mondosonic artist profile', 'https://mondosonic.org/artiste/a-rocket-s-intensity'),
+)
+MONDOSONIC_INSTRUMENTAL = 'https://mondosonic.org/en/chaine/instrumental'
+ROCKETS_SELECTED_RELEASES = (
+    ('Ancestors (Act I)', 'https://music.apple.com/us/album/ancestors-act-i/1797899215'),
+    ('Ancestors (Act II)', 'https://music.apple.com/us/album/ancestors-act-ii/1797655214'),
+    ('Ancestors (Act III)', 'https://music.apple.com/us/album/ancestors-act-iii/1797604784'),
+    ('Auxillary', 'https://music.apple.com/us/album/auxillary-single/1825590766'),
+    ('To The Stars… (Demos, Odds and Ends)', 'https://music.apple.com/us/album/to-the-stars-demos-odds-and-ends/1796477589'),
+    ('Spread Love Like Wildfire (PX) [Instrumental Version]',
+     'https://music.apple.com/us/album/spread-love-like-wildfire-px-instrumental-version/1712652981'),
+    ('An Orchestral Tribute to Blink 182 (Volume II)',
+     'https://music.apple.com/us/album/an-orchestral-tribute-to-blink-182-volume-ii/1741582657'),
+    ('The Paper Arcade', 'https://music.apple.com/us/album/the-paper-arcade/1687538521'),
+)
 ROCKETS_RELEASES = (
     ('Spread Love Like Wildfire DX', 'spread-love-like-wildfire-dx', 31, 2337129651),
     ('Spread Love Like Wildfire (Instrumental)', 'spread-love-like-wildfire', 27, 2337129741),
@@ -134,19 +154,32 @@ def publish_rockets_music(output, css):
             'style="display:block;max-width:100%;border:0"></iframe></section>'
         )
         albums.append({'@type': 'MusicAlbum', 'name': title, 'numTracks': count, 'url': url})
+    profiles = ' · '.join(f'<a href="{url}">{escape(name)}</a>' for name, url in ROCKETS_PROFILES)
+    releases = ''.join(
+        f'<li><a href="{url}">{escape(title)}</a></li>' for title, url in ROCKETS_SELECTED_RELEASES
+    )
     page(
-        output, ROCKETS_MUSIC_PATH, 'A Rocket’s Intensity on SoundCloud',
-        'Stream Spread Love Like Wildfire DX, the instrumental edition, and more from A Rocket’s Intensity, produced by Michael Lambert.',
+        output, ROCKETS_MUSIC_PATH, 'A Rocket’s Intensity',
+        'Explore Michael Lambert’s A Rocket’s Intensity music project, Mondosonic radio profile, discography, and SoundCloud listening room.',
         '<p><a href="/music/">← Music &amp; visualizers</a></p>'
         '<h1>A Rocket’s Intensity</h1>'
-        '<p class="page-intro">Play Michael Lambert’s A Rocket’s Intensity releases directly on this page.</p>'
-        + ''.join(cards)
-        + f'<p><a href="{SOUNDCLOUD_PROFILE}">Browse A Rocket’s Intensity on SoundCloud</a></p>',
+        '<p class="page-intro">A Rocket’s Intensity is the Denver-based music project of Michael Lambert, '
+        'also known as 3ichael 7ambert. The catalog moves between instrumental rock, electronic records, '
+        'orchestral arrangements, and game soundtracks.</p>'
+        f'<p>{profiles}</p>'
+        '<section><h2>On the radio</h2><p>Mondosonic picked up “Cityscape Catalysm” for its Instrumental channel. '
+        f'<a href="{MONDOSONIC_INSTRUMENTAL}">Listen to Mondosonic Instrumental live</a> or '
+        '<a href="https://soundcloud.com/odonisorphane/a-rockets-intensity-cityscape">play the track on SoundCloud</a>.</p></section>'
+        '<section><h2>Selected releases</h2><p>Trace the project from the instrumental editions of '
+        '<em>Spread Love Like Wildfire</em> through orchestral arrangements and the three-act '
+        '<em>Ancestors</em> collaboration with DeadSexyMikey and 3ichael 7ambert.</p>'
+        f'<ul>{releases}</ul><p><a href="/music/discography/">Explore more releases and recording credits</a></p></section>'
+        + ''.join(cards),
         css, schema={
             '@context': 'https://schema.org', '@type': 'CollectionPage',
-            'name': 'A Rocket’s Intensity on SoundCloud', 'url': ORIGIN + ROCKETS_MUSIC_PATH,
+            'name': 'A Rocket’s Intensity', 'url': ORIGIN + ROCKETS_MUSIC_PATH,
             'about': {'@type': 'MusicGroup', 'name': 'A Rocket’s Intensity',
-                      'sameAs': SOUNDCLOUD_PROFILE, 'album': albums},
+                      'sameAs': [url for _, url in ROCKETS_PROFILES], 'album': albums},
         },
     )
     return ROCKETS_MUSIC_PATH
@@ -228,6 +261,10 @@ def decorate_home(output, css, script):
     soup.select_one('.section-nav a[href="/about/"]').string = 'About'
     soup.select_one('.section-nav a[href="#design"]')['href'] = '/art/'
     soup.select_one('.section-nav a[href="#music"]').string = 'Music & visualizers'
+    artist_links = soup.select_one('#arocketsintensity [aria-label="Artist profiles"]')
+    artist_links.insert(0, link_element(soup, ROCKETS_MUSIC_PATH, 'Full artist page', 'text-link'))
+    artist_links.append(link_element(soup, ROCKETS_PROFILES[-1][1], ROCKETS_PROFILES[-1][0], 'text-link'))
+    artist_links.append(link_element(soup, MONDOSONIC_INSTRUMENTAL, 'Mondosonic Instrumental live', 'text-link'))
     for index, (chapter_id, label) in enumerate(CHAPTERS):
         chapter = soup.find(id=chapter_id)
         chapter['class'] = [*chapter.get('class', []), 'sketchbook-page']
