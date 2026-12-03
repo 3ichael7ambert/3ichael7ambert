@@ -16,6 +16,7 @@ from publish_reading_guide import install_reading_guide
 from publish_releases import PHOTO_EDITIONS, install_book_releases, install_discography
 from publish_portfolio import install_portfolio
 from publish_press import install_press
+from publish_journal import FEED, install_journal
 from publish_studio import install_studio, theme_control, featured_cards
 
 ORIGIN = 'https://3ichael7ambert.com'
@@ -39,7 +40,7 @@ CHAPTERS = (
 )
 FOLIOS = (('/explore/', 'Explore'), ('/art/', 'Art'), ('/play/', 'Play'), ('/books/', 'Books'),
           ('/worlds/', 'Worlds'), ('/music/', 'Music'), ('/store/', 'Shop'),
-          ('/about/', 'About'), ('/press/', 'Press'), ('/skills/', 'Skills'), ('/work/', 'Work with me'))
+          ('/journal/', 'Journal'), ('/about/', 'About'), ('/press/', 'Press'), ('/skills/', 'Skills'), ('/work/', 'Work with me'))
 BOOK_SLUGS = {'book-2': 'memorandum-in-a-cruet', 'book-6': 'inktober-2023', 'book-11': 'the-artwork-of-3ichael-7ambert'}
 BOOK_SUMMARIES = {
     'book-2': 'A collection of poems and reflections by 3ichael 7ambert.',
@@ -92,6 +93,7 @@ def page(output, path, title, description, body, css, *, image=PORTRAIT, kind='f
     document = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{escape(full_title)}</title>{canonical_meta(full_title, description, path, image)}
+<link rel="alternate" type="application/rss+xml" title="Michael Lambert · Studio Journal" href="{ORIGIN}{FEED}">
 <link rel="icon" href="{PORTRAIT}"><link rel="stylesheet" href="/assets/site.css">
 {shared_sheet}<link rel="stylesheet" href="{css}"><link rel="stylesheet" href="{studio_css}">
 <script src="{versioned(output, 'theme-init.js')}"></script><script defer src="{studio_js}"></script>{structured}
@@ -247,6 +249,10 @@ def decorate_home(output, css, script):
     if extra_intro:
         extra_intro.decompose()
     cover_index = soup.new_tag('ul', attrs={'class': 'sketchbook-index', 'aria-label': 'Explore the sketchbook'})
+    soup.head.append(soup.new_tag('link', attrs={
+        'rel': 'alternate', 'type': 'application/rss+xml',
+        'title': 'Michael Lambert · Studio Journal', 'href': ORIGIN + FEED,
+    }))
     for url, label in FOLIOS:
         item = soup.new_tag('li')
         item.append(link_element(soup, url, label))
@@ -470,6 +476,7 @@ def install_sketchbook(root, output):
     routes.append(install_worlds(root, output, page, versioned))
     routes.extend(install_studio(root, output, page, css, versioned))
     routes.append(install_press(root, output, page, css))
+    routes.extend(install_journal(root, output, page, css, ORIGIN, AUTHOR))
     write_sitemaps(root, output, routes, [*videos, *motion_archive])
 
 
