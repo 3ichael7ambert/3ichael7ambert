@@ -42,7 +42,7 @@ def install_press(root, output, page, css):
          '<a href="https://www.instagram.com/deadsexymikey/">Instagram · @deadsexymikey</a></p>'
          f'<ul class="release-list">{portfolio}</ul>'
          '<h2>Magazine features</h2>'
-         '<article class="release-card"><p>The Krafty Chronicle · Interview</p>'
+         '<article class="release-card"><p>The KronicleS Collective · Interview</p>'
          '<h3><a href="https://tkc.kvinc.org/from-portraitography-to-playable-worlds-drunk-yeti-studio/">From Portraitography to Playable Worlds: The Creative Vision Behind Drunk Yeti Studio</a></h3>'
          '<p>Wanda talks with 3ichael 7ambert about how drawing, photography and hands-on design inform the games he builds at Drunk Yeti Studio.</p></article>'
          '<article class="release-card"><p>Krafty Page ChronicleS Magazine · Story Coordinates</p>'
