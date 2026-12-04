@@ -66,8 +66,18 @@ def install_journal(root, output, page, css, origin, author):
         ):
             ET.SubElement(item, key).text = value
 
+    follow = (
+        '<section id="follow-updates" aria-labelledby="follow-updates-title">'
+        '<h2 id="follow-updates-title">Follow the Studio Journal</h2>'
+        '<ul>'
+        f'<li><a href="{FEED}">Official RSS feed</a></li>'
+        '<li><a href="https://michael-lambert-studio-journal.blogspot.com/">Blogger</a></li>'
+        '<li><a href="https://3ichael7ambertjournal.wordpress.com/latest-from-the-studio-journal/">WordPress</a></li>'
+        '<li><a href="https://rssamp.com/michael-lambert-studio-journal">RSSAmp</a></li>'
+        '</ul></section>'
+    )
     page(output, PATH, TITLE, DESCRIPTION,
          f'<h1>{TITLE}</h1><p>{DESCRIPTION}</p><p><a href="{FEED}">Subscribe via RSS</a></p>'
-         + ''.join(entries), css)
+         + ''.join(entries) + follow, css)
     ET.ElementTree(rss).write(output / FEED.lstrip('/'), encoding='utf-8', xml_declaration=True)
     return routes
