@@ -74,6 +74,10 @@ def install_studio(root, output, page, css, versioned):
          '<h2 id="etsy-heading">A Rocket’s Intensity on Etsy</h2>'
          '<p>Shop apparel, patterns, drawing brushes, and soundfonts from my Etsy storefront.</p>'
          '<a class="button" href="https://www.etsy.com/shop/ARocketsIntensity">Shop on Etsy ↗</a></section>'
+         '<section class="studio-band" aria-labelledby="ebay-heading">'
+         '<h2 id="ebay-heading">3ichael 7ambert on eBay</h2>'
+         '<p>Find apparel designs such as the Cherry Blossom T-shirt.</p>'
+         '<a class="button" href="https://www.ebay.com/usr/3ichael7ambert">Browse my eBay listings ↗</a></section>'
          '<p><a href="/books/">Explore the books</a> · <a href="/#clothing">More storefronts</a> · <a href="https://www.amazon.com/author/3ichael7ambert">Amazon author page</a></p>', css)
 
     destinations = (
