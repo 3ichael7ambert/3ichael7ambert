@@ -1,6 +1,9 @@
 """Standalone play and shop pages, with shared home navigation."""
 from html import escape
 import json
+import os
+from urllib.parse import urlsplit
+from urllib.request import Request, urlopen
 
 from bs4 import BeautifulSoup
 
@@ -25,6 +28,40 @@ def featured_cards(root, group, items, *, start=0):
             '</div></article>'
         )
     return ''.join(cards)
+
+
+def printful_catalog():
+    """Render the approved Printful products during the private Pages build."""
+    token = os.environ.get("PRINTFUL_CATALOG_TOKEN")
+    if not token:
+        return ""
+
+    cards = []
+    for product_id in (290313582, 134684769):
+        request = Request(
+            f"https://api.printful.com/store/products/{product_id}",
+            headers={"Authorization": f"Bearer {token}", "Accept": "application/json"},
+        )
+        try:
+            with urlopen(request, timeout=10) as response:
+                product = json.load(response)["result"]["sync_product"]
+            name = escape(product["name"])
+            thumbnail = product.get("thumbnail_url") or ""
+        except (OSError, ValueError, KeyError, TypeError):
+            raise SystemExit(f"Could not read Printful product {product_id}. Check catalog access.") from None
+
+        image = ""
+        if urlsplit(thumbnail).scheme == "https":
+            image = f'<img src="{escape(thumbnail, quote=True)}" alt="" loading="lazy" decoding="async">'
+        cards.append(f'<article class="release-card studio-card">{image}<div><h3>{name}</h3></div></article>')
+
+    return (
+        '<section class="studio-band" aria-labelledby="printful-heading">'
+        '<h2 id="printful-heading">Apparel made to order</h2>'
+        '<div class="release-grid studio-cards">' + ''.join(cards) + '</div>'
+        '<p><a href="mailto:info@3ichael7ambert.com?subject=Apparel%20inquiry">Ask about ordering ↗</a></p>'
+        '</section>'
+    )
 
 
 def install_studio(root, output, page, css, versioned):
@@ -60,6 +97,7 @@ def install_studio(root, output, page, css, versioned):
          '<div class="studio-band"><h1>Shop the work</h1><p class="page-intro">Find the drawings, photographs, '
          'and patterns as prints, apparel, illustrated books, and digital releases.</p>'
          '<a href="/art/?medium=Apparel#archive">See Alieno Apparel designs →</a></div>'
+         + printful_catalog() +
          '<section class="studio-band" aria-labelledby="redbubble-heading">'
          '<h2 id="redbubble-heading">Odonis Orphane on Redbubble</h2>'
          '<p>Shop my original designs on prints, clothing, stickers, and accessories. '
