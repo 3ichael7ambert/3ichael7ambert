@@ -70,7 +70,11 @@ def install_studio(root, output, page, css, versioned):
          '<li><a href="https://www.redbubble.com/i/sticker/Cherry-Bush-Hand-Drawn-by-OdonisOrphane/114062755/7sgk">'
          'Cherry Bush Hand Drawn sticker</a></li></ul></section>'
          '<div class="release-grid studio-cards">' + featured_cards(output, 'stores', featured['stores'][1:], start=1) +
-         '</div><p><a href="/books/">Explore the books</a> · <a href="/#clothing">More storefronts</a> · <a href="https://www.amazon.com/author/3ichael7ambert">Amazon author page</a></p>', css)
+         '</div><section class="studio-band" aria-labelledby="etsy-heading">'
+         '<h2 id="etsy-heading">A Rocket’s Intensity on Etsy</h2>'
+         '<p>Shop apparel, patterns, drawing brushes, and soundfonts from my Etsy storefront.</p>'
+         '<a class="button" href="https://www.etsy.com/shop/ARocketsIntensity">Shop on Etsy ↗</a></section>'
+         '<p><a href="/books/">Explore the books</a> · <a href="/#clothing">More storefronts</a> · <a href="https://www.amazon.com/author/3ichael7ambert">Amazon author page</a></p>', css)
 
     destinations = (
         ('/art/', 'Art & photography', 'urban-colour-480.webp'),
