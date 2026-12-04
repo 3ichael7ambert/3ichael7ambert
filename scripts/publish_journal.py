@@ -74,6 +74,7 @@ def install_journal(root, output, page, css, origin, author):
         '<li><a href="https://michael-lambert-studio-journal.blogspot.com/">Blogger</a></li>'
         '<li><a href="https://3ichael7ambertjournal.wordpress.com/latest-from-the-studio-journal/">WordPress</a></li>'
         '<li><a href="https://rssamp.com/michael-lambert-studio-journal">RSSAmp</a></li>'
+        '<li><a href="https://flipboard.com/@michaellamb2026/3ichael-7ambert-studio-journal-9njjmncfy">Flipboard</a></li>'
         '</ul></section>'
     )
     page(output, PATH, TITLE, DESCRIPTION,
