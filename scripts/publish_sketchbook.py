@@ -110,6 +110,7 @@ def page(output, path, title, description, body, css, *, image=PORTRAIT, kind='f
 
 SOUNDCLOUD_PROFILE = 'https://soundcloud.com/odonisorphane'
 ROCKETS_MUSIC_PATH = '/music/a-rockets-intensity/'
+ROCKETS_EPK_PATH = '/music/a-rockets-intensity/epk/'
 ROCKETS_PROFILES = (
     ('Apple Music', 'https://music.apple.com/us/artist/a-rockets-intensity/576515896'),
     ('Spotify', 'https://open.spotify.com/artist/0rWENRqbBZZK4RxUu8Q7CP'),
@@ -136,6 +137,57 @@ ROCKETS_RELEASES = (
     ('Leviticus Longevity / Pagan Interlude', 'leviticus-longevity-pagan', 2, 2337128871),
     ('Spread Love Like Wildfire', 'a-rockets-intensity-spread', 19, 2370895),
 )
+
+
+def publish_rockets_epk(output, css):
+    title = 'A Rocket’s Intensity'
+    bio = ('A Rocket’s Intensity is the solo recording project of Denver-based producer Michael Lambert, '
+           'also known as 3ichael 7ambert. His catalog spans instrumental rock, electronic music, '
+           'orchestral arrangements, and original game soundtracks.')
+    artwork = '/assets/media/music-0-640.webp'
+    contact = 'mailto:mlambertbusiness@gmail.com?subject=A%20Rocket%27s%20Intensity%20EPK'
+    profiles = ' · '.join(f'<a href="{url}">{escape(name)}</a>' for name, url in ROCKETS_PROFILES)
+    release_links = ''.join(
+        f'<li><a href="{SOUNDCLOUD_PROFILE}/sets/{slug}">{escape(name)}</a></li>'
+        for name, slug, _, _ in ROCKETS_RELEASES[:2]
+    )
+    track = SOUNDCLOUD_PROFILE + '/a-rockets-intensity-cityscape'
+    player = escape('https://w.soundcloud.com/player/?' + urlencode({
+        'url': track, 'auto_play': 'false', 'show_comments': 'false',
+        'show_reposts': 'false', 'show_teaser': 'false',
+    }), quote=True)
+    page(
+        output, ROCKETS_EPK_PATH, title + ' Electronic Press Kit',
+        'Artist bio, featured recordings, airplay, artwork, and media contact for A Rocket’s Intensity.',
+        '<p class="eyebrow">Electronic press kit · Denver, Colorado</p>'
+        f'<h1>{title}</h1>'
+        f'<div class="apparel-feature"><img src="{artwork}" alt="A Rocket’s Intensity artwork">'
+        f'<div><h2>Artist bio</h2><p>{bio}</p>'
+        '<p><em>Spread Love Like Wildfire</em> is available in both DX and instrumental editions. '
+        'Lambert produced and published both editions. His soundtrack work includes '
+        '<em>Hover Rancher</em>, and his collaborative releases include the three-act <em>Ancestors</em>.</p>'
+        f'<p><a class="button" href="{contact}">Contact for press and radio</a></p></div></div>'
+        '<section><h2>Featured music</h2><p>Start with the instrumental rock track “Cityscape Catalysm.”</p>'
+        f'<iframe title="SoundCloud player for Cityscape Catalysm" src="{player}" width="100%" height="166" '
+        'loading="lazy" style="display:block;border:0"></iframe>'
+        f'<ul><li><a href="{track}">Cityscape Catalysm on SoundCloud</a></li>{release_links}'
+        '<li><a href="https://www.youtube.com/watch?v=O8DT6mpUThA">Spread Love Like Wildfire [DX] Ultramix</a></li>'
+        '<li><a href="https://store.steampowered.com/app/4079850/Hover_Rancher_Soundtrack/">Hover Rancher Soundtrack</a></li>'
+        '</ul></section>'
+        '<section><h2>Radio</h2><p>Mondosonic featured “Cityscape Catalysm” on its Instrumental channel. '
+        f'<a href="{MONDOSONIC_INSTRUMENTAL}">Listen to Mondosonic Instrumental</a>.</p></section>'
+        '<section><h2>Media and contact</h2>'
+        f'<p><a href="{artwork}" download="a-rockets-intensity-artwork.webp">Download artist artwork (WebP)</a></p>'
+        f'<p>For interviews, airplay, and media assets, email <a href="{contact}">mlambertbusiness@gmail.com</a>.</p>'
+        f'<p>{profiles}</p><p><a href="{ROCKETS_MUSIC_PATH}">Explore the full listening room</a></p></section>',
+        css, image=artwork, schema={
+            '@context': 'https://schema.org', '@type': 'ProfilePage',
+            'url': ORIGIN + ROCKETS_EPK_PATH,
+            'mainEntity': {'@type': 'MusicGroup', 'name': title, 'description': bio,
+                           'image': ORIGIN + artwork, 'sameAs': [url for _, url in ROCKETS_PROFILES]},
+        },
+    )
+    return ROCKETS_EPK_PATH
 
 
 def publish_rockets_music(output, css):
@@ -169,6 +221,7 @@ def publish_rockets_music(output, css):
         'also known as 3ichael 7ambert. The catalog moves between instrumental rock, electronic records, '
         'orchestral arrangements, and game soundtracks.</p>'
         f'<p>{profiles}</p>'
+        f'<p><a class="button" href="{ROCKETS_EPK_PATH}">Electronic press kit</a></p>'
         '<p><a class="button" href="https://soundcloud.com/odonisorphane/yin-and-yang-instrumental">'
         'Listen to Yin &amp; Yang (Instrumental) on SoundCloud</a></p>'
         '<section><h2>On the radio</h2><p>Mondosonic picked up “Cityscape Catalysm” for its Instrumental channel. '
@@ -271,6 +324,7 @@ def decorate_home(output, css, script):
     soup.select_one('.section-nav a[href="#music"]').string = 'Music & visualizers'
     artist_links = soup.select_one('#arocketsintensity [aria-label="Artist profiles"]')
     artist_links.insert(0, link_element(soup, ROCKETS_MUSIC_PATH, 'Full artist page', 'text-link'))
+    artist_links.insert(1, link_element(soup, ROCKETS_EPK_PATH, 'Electronic press kit', 'text-link'))
     artist_links.append(link_element(soup, ROCKETS_PROFILES[-1][1], ROCKETS_PROFILES[-1][0], 'text-link'))
     artist_links.append(link_element(soup, MONDOSONIC_INSTRUMENTAL, 'Mondosonic Instrumental live', 'text-link'))
     for index, (chapter_id, label) in enumerate(CHAPTERS):
@@ -429,6 +483,7 @@ def install_sketchbook(root, output):
     routes.append(install_discography(output, page, css))
     feature_music = json.loads((root / 'data/featured.json').read_text(encoding='utf-8'))['music']
     routes.append(publish_rockets_music(output, css))
+    routes.append(publish_rockets_epk(output, css))
     page(output, '/music/', 'Music, soundtracks and visualizers',
          'Listen to A Rocket’s Intensity on SoundCloud and explore music videos, visualizers and game soundtracks by 3ichael 7ambert.',
          '<h1>Music &amp; visualizers</h1><p class="page-intro">Electronic and orchestral work, independent bands, '
