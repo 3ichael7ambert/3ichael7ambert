@@ -18,6 +18,7 @@ from publish_books import BOOK_FEED, install_books
 from publish_portfolio import install_portfolio
 from publish_press import install_press
 from publish_journal import FEED, install_journal
+from publish_feeds import install_feeds
 from publish_studio import install_studio, theme_control, featured_cards
 
 ORIGIN = 'https://3ichael7ambert.com'
@@ -500,6 +501,7 @@ def install_sketchbook(root, output):
     routes.extend(install_studio(root, output, page, css, versioned))
     routes.append(install_press(root, output, page, css))
     routes.extend(install_journal(root, output, page, css, ORIGIN, AUTHOR))
+    routes.append(install_feeds(root, output, page, css, ORIGIN, videos, motion_archive))
     write_sitemaps(root, output, routes, [*videos, *motion_archive])
 
 
