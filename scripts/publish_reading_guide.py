@@ -6,20 +6,20 @@ SHELVES = (
         'The Colorado Sunrise sequence',
         'Read the graphic memoir alongside its follow-ups to see how the same relationship looks from different points in time. Start in Colorado, then follow the story through the letter and the Midwest.',
         (
-            ('Colorado Sunrise', 'Open the ebook listing on Hoopla', 'https://www.hoopladigital.com/ebook/colorado-sunrise-michael-andrew-lambert-jr/19833513'),
-            ('Just in Case', 'Open the ebook listing on Hoopla', 'https://www.hoopladigital.com/ebook/just-in-case-michael-andrew-lambert-jr/19848302'),
-            ('Midwest Sunset', 'Open the ebook listing on Hoopla', 'https://www.hoopladigital.com/ebook/Midwest-Sunset-Michael-Andrew-Lambert/20365010'),
+            ('Colorado Sunrise', 'See book and library editions', '/books/colorado-sunrise/'),
+            ('Just in Case', 'See book and library editions', '/books/just-in-case/'),
+            ('Midwest Sunset', 'See book and library editions', '/books/midwest-sunset/'),
         ),
     ),
     (
         'Portraits, drawings, and artist books',
         'Compare the same subject across different tools. Portraitography groups work in graphite, ink, paint, and digital color. Inktober offers a drawing-focused companion, and the Artwork series ranges across both traditional and digital media.',
         (
-            ('Portraitography: Drawn in Many Ways', 'Find the edition on Apple Books', 'https://books.apple.com/us/book/portraitography/id6822920533'),
+            ('Portraitography: Drawn in Many Ways', 'Explore the book', '/books/portraitography-2026/'),
             ('Inktober 2023', 'Read on this site', '/books/inktober-2023/'),
             ('The Artwork of 3ichael 7ambert', 'Read the online collection', '/books/the-artwork-of-3ichael-7ambert/'),
             ('The Artwork of 3ichael 7ambert series', 'Browse the Apple Books editions', 'https://books.apple.com/us/book-series/the-artwork-of-3ichael-7ambert/id1897101136'),
-            ('Artist Statement', 'Find the artist reflection on Apple Books', 'https://books.apple.com/us/book/the-artwork-of-3ichael-7ambert/id6822090618'),
+            ('Artist Statement', 'Explore the artist reflection', '/books/artist-statement/'),
         ),
     ),
     (
@@ -40,7 +40,7 @@ SHELVES = (
         'Read a few pages of poetry in one sitting, or share a picture book about first-day nerves and finding a friend.',
         (
             ('Memorandum in a Cruet', 'Read on this site', '/books/memorandum-in-a-cruet/'),
-            ('The Curly Caterpillar', 'Find the picture book at Barnes & Noble', 'https://www.barnesandnoble.com/w/the-curly-caterpillar-michael-andrew-lambert/1148223958'),
+            ('The Curly Caterpillar', 'Explore the picture book', '/books/the-curly-caterpillar/'),
         ),
     ),
 )
@@ -62,5 +62,5 @@ def install_reading_guide(output, css, page):
          '<p class="page-intro">Start with a subject you like. Follow the links to read on this site or find an edition through a library or bookseller.</p>'
          f'<div class="release-grid">{"".join(shelves)}</div>'
          '<nav class="page-turn" aria-label="More reading"><a href="/books/">Browse the online bookshelf</a>'
-         '<a href="/#book">See the full book catalog →</a></nav>', css)
+         '<a href="/books/rss.xml">Subscribe to books RSS</a></nav>', css)
     return path

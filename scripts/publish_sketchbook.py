@@ -13,7 +13,8 @@ from publish_client_pages import install_client_pages
 from publish_tours import install_tours
 from publish_worlds import install_worlds
 from publish_reading_guide import install_reading_guide
-from publish_releases import PHOTO_EDITIONS, install_book_releases, install_discography
+from publish_releases import install_discography
+from publish_books import BOOK_FEED, install_books
 from publish_portfolio import install_portfolio
 from publish_press import install_press
 from publish_journal import FEED, install_journal
@@ -41,7 +42,6 @@ CHAPTERS = (
 FOLIOS = (('/explore/', 'Explore'), ('/art/', 'Art'), ('/play/', 'Play'), ('/books/', 'Books'),
           ('/worlds/', 'Worlds'), ('/music/', 'Music'), ('/store/', 'Shop'),
           ('/journal/', 'Journal'), ('/about/', 'About'), ('/press/', 'Press'), ('/skills/', 'Skills'), ('/work/', 'Work with me'))
-BOOK_SLUGS = {'book-2': 'memorandum-in-a-cruet', 'book-6': 'inktober-2023', 'book-11': 'the-artwork-of-3ichael-7ambert'}
 BOOK_SUMMARIES = {
     'book-2': 'A collection of poems and reflections by 3ichael 7ambert.',
     'book-6': 'Drawings from the 2023 Inktober project, gathered in a single illustrated volume.',
@@ -88,12 +88,14 @@ def page(output, path, title, description, body, css, *, image=PORTRAIT, kind='f
         f'<a href="{url}"{" aria-current=page" if path == url else ""}>{escape(label)}</a>'
         for url, label in (('/', 'Cover'), *FOLIOS)
     )
+    books_feed = (f'<link rel="alternate" type="application/rss+xml" title="3ichael 7ambert · Books" '
+                  f'href="{ORIGIN}{BOOK_FEED}">') if path.startswith('/books/') else ''
     studio_css = versioned(output, 'studio.css')
     studio_js = versioned(output, 'studio.js')
     document = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{escape(full_title)}</title>{canonical_meta(full_title, description, path, image)}
-<link rel="alternate" type="application/rss+xml" title="Michael Lambert · Studio Journal" href="{ORIGIN}{FEED}">
+<link rel="alternate" type="application/rss+xml" title="Michael Lambert · Studio Journal" href="{ORIGIN}{FEED}">{books_feed}
 <link rel="icon" href="{PORTRAIT}"><link rel="stylesheet" href="/assets/site.css">
 {shared_sheet}<link rel="stylesheet" href="{css}"><link rel="stylesheet" href="{studio_css}">
 <script src="{versioned(output, 'theme-init.js')}"></script><script defer src="{studio_js}"></script>{structured}
@@ -306,6 +308,10 @@ def decorate_home(output, css, script):
         'rel': 'alternate', 'type': 'application/rss+xml',
         'title': 'Michael Lambert · Studio Journal', 'href': ORIGIN + FEED,
     }))
+    soup.head.append(soup.new_tag('link', attrs={
+        'rel': 'alternate', 'type': 'application/rss+xml',
+        'title': '3ichael 7ambert · Books', 'href': ORIGIN + BOOK_FEED,
+    }))
     for url, label in FOLIOS:
         item = soup.new_tag('li')
         item.append(link_element(soup, url, label))
@@ -343,7 +349,7 @@ def decorate_home(output, css, script):
             chapter.append(turn)
     for chapter_id, url, label in (
         ('design', '/art/', 'Explore the art and photography collections →'),
-        ('book', '/books/', 'Browse the readable editions →'),
+        ('book', '/books/', 'Browse the full book catalog →'),
         ('music', '/music/', 'Listen to releases and watch visualizers →'),
         ('background', '/about/', 'Meet the artist →'),
     ):
@@ -428,45 +434,7 @@ def install_sketchbook(root, output):
     css = versioned(output, 'sketchbook.css')
     decorate_home(output, css, versioned(output, 'sketchbook.js'))
     routes = ['/']
-    editions = json.loads((output / 'reader/editions.json').read_text(encoding='utf-8'))
-    research_routes, research_cards = install_book_releases(root, output, page, css, ORIGIN, PROFILE)
-    routes.extend(research_routes)
-    book_links = []
-    for book in editions:
-        slug = book['id']
-        title = book['title']
-        description = BOOK_SUMMARIES[slug]
-        address = '/books/' + BOOK_SLUGS.get(slug, slug) + '/'
-        cover = f'/reader/pages/{slug}/1.webp'
-        read = f'/reader/?book={slug}'
-        print_link = ''
-        if slug in PHOTO_EDITIONS:
-            isbn, format_name, description = PHOTO_EDITIONS[slug]
-            listing = f'https://www.readings.com.au/product/{isbn}/plastic-photography--michael-andrew-lambert--2026--{isbn}'
-            print_link = f'<p><a href="{listing}">{format_name} listing at Readings</a> · ISBN {isbn}</p>'
-        safe_title = escape(title)
-        page(output, address, title, description,
-             f'<p><a href="/books/">← Bookshelf</a></p><h1>{safe_title}</h1>'
-             f'<div class="book-spread"><img src="{cover}" alt="Opening page of {safe_title}"><div>'
-             f'<p>{escape(description)}</p><p>{book["pages"]:,} pages in this online edition.</p>'
-             f'<a class="button" href="{read}">Open the book reader</a>{print_link}</div></div>', css, image=cover,
-             schema={'@context': 'https://schema.org', '@type': 'Book', 'name': title, 'description': description,
-                     'url': ORIGIN + address, 'image': ORIGIN + cover, 'numberOfPages': book['pages'],
-                     'author': {'@type': 'Person', '@id': PROFILE, 'name': AUTHOR}})
-        book_links.append(f'<a class="edition-card" data-release-card href="{address}">'
-                          f'<img src="{cover}" alt="" width="240" height="320" loading="lazy" decoding="async">'
-                          f'<span>{safe_title}</span><small>{book["pages"]:,} pages</small></a>')
-        routes.append(address)
-    page(output, '/books/', 'Books by Michael Lambert',
-         'Browse readable editions of Memorandum in a Cruet, Inktober, artist collections and Plastic Photography.',
-         '<h1>Books</h1><p class="page-intro">Poetry, drawing, photography, and collections of work '
-         'originally made for the page. Explore online editions and selected print and ebook releases.</p>'
-         '<p><a class="button" href="/books/reading-guide/">Explore the reading guide</a> · <a href="https://www.amazon.com/author/3ichael7ambert">Browse my books on Amazon</a></p>'
-         '<label class="release-search" hidden>Find an edition <input type="search" data-release-search></label>'
-         '<p role="status" data-release-status></p>'
-         f'<div class="edition-grid">{research_cards}{"".join(book_links)}</div>'
-         '<p><a href="/#book">View the full catalog and retailer links</a></p>', css)
-    routes.append('/books/')
+    routes.extend(install_books(root, output, page, css, ORIGIN, AUTHOR, PROFILE, BOOK_SUMMARIES))
     routes.append(install_reading_guide(output, css, page))
 
     videos = json.loads((root / 'data/music-videos.json').read_text(encoding='utf-8'))

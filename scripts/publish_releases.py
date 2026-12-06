@@ -1,6 +1,5 @@
-"""Publish individual book pages and a source-linked discography."""
+"""Editorial book notes and a source-linked discography."""
 from html import escape
-import json
 
 BOOK_DETAILS = {
     'artist-statement': (
@@ -34,35 +33,6 @@ RECORDINGS = (
      'Alternative · 2025', 'A 13-track Red Hail release with a 3ichael 7ambert recording credit.',
      'https://music.amazon.com/albums/B0DXFWPV8G'),
 )
-
-
-def install_book_releases(root, output, page, css, origin, author_id):
-    books = json.loads((root / 'data/books.json').read_text(encoding='utf-8'))
-    entries = {book['id']: book for book in books}
-    routes = []
-    cards = []
-    for slug, (detail, source_label, source, related, related_label) in BOOK_DETAILS.items():
-        book = entries[slug]
-        route = f'/books/{slug}/'
-        title = escape(book['title'])
-        cover = f'/assets/media/{slug}-480.webp'
-        if not (output / cover.lstrip('/')).is_file():
-            raise ValueError(f'Missing book cover {cover}')
-        retailer = escape(book['links'][0]['url'], quote=True)
-        reference = f' · <a href="{source}">Find this edition on {source_label}</a>' if source else ''
-        schema = {'@context': 'https://schema.org', '@type': 'Book', 'name': book['title'],
-                  'description': detail, 'url': origin + route, 'image': origin + cover,
-                  'author': {'@type': 'Person', '@id': author_id, 'name': 'Michael Andrew Lambert Jr.'}}
-        page(output, route, book['title'], detail,
-             f'<p><a href="/books/">← Bookshelf</a></p><h1>{title}</h1>'
-             f'<div class="book-spread"><img src="{cover}" alt="Cover of {title}"><div>'
-             f'<p>{escape(detail)}</p><p><a class="button" href="{retailer}">Find on Apple Books</a>{reference}</p>'
-             f'<p><a href="{related}">{related_label} →</a></p></div></div>', css, image=cover, schema=schema)
-        routes.append(route)
-        cards.append(f'<a class="edition-card" data-release-card href="{route}">'
-                     f'<img src="{cover}" alt="" width="240" height="320" loading="lazy" decoding="async">'
-                     f'<span>{title}</span><small>{escape(book["category"])}</small></a>')
-    return routes, ''.join(cards)
 
 
 def install_discography(output, page, css):

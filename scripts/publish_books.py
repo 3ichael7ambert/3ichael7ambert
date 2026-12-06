@@ -1,0 +1,270 @@
+"""Build the bookshelf, book detail pages, and the dedicated RSS feed."""
+from html import escape
+import json
+import re
+from urllib.parse import urlsplit
+import xml.etree.ElementTree as ET
+
+from publish_releases import BOOK_DETAILS, PHOTO_EDITIONS
+
+BOOK_FEED = '/books/rss.xml'
+AMAZON_AUTHOR = 'https://www.amazon.com/stores/3ichael-7ambert/author/B0D1BRKGJQ'
+STORE_MARKS = {
+    'Amazon': 'amazon', 'Apple Books': 'apple', 'Barnes & Noble': 'barnes',
+    'Walmart': 'walmart', 'Hoopla': 'hoopla', 'Bookshop.org': 'bookshop',
+    'Kobo': 'kobo', 'Readings': 'readings', 'Google Books': 'google',
+    'IngramSpark': 'ingram', 'ThriftBooks': 'thriftbooks', 'AbeBooks': 'abebooks',
+}
+LEGACY_SLUGS = {
+    'book-2': 'memorandum-in-a-cruet', 'book-5': 'my-drawings-from-inktober-2023',
+    'book-6': 'inktober-2023', 'book-7': 'portraitography-inkd-artistry-of-the-female-figure',
+    'book-8': 'the-artwork-of-3ichael-7ambert', 'book-9': 'plastic-photography-in-my-own-world',
+    'book-10': 'spread-love-like-wildfire-sheet-music-and-guitar-tablature',
+    'book-11': 'the-artwork-of-3ichael-7ambert',
+}
+READING_GROUPS = (
+    ('colorado-sunrise', 'just-in-case', 'midwest-sunset'),
+    ('the-artwork-of-3ichael-7ambert', 'artist-statement', 'portraitography-2026',
+     'portraitography-inkd-artistry-of-the-female-figure'),
+    ('memorandum-in-a-cruet', 'memorandum-in-a-cruet-the-forbidden-chronicles',
+     'memorandum-in-a-cruet-tears-of-resilience', 'memorandum-in-a-cruet-deluxe'),
+    ('inktober-2023', 'inktober-2024-a-journey-through-perspective', 'inktober-2025'),
+)
+
+
+def book_slug(title):
+    title = title.split(' (The Art of 3ichael 7ambert)')[0]
+    return re.sub(r'[^a-z0-9]+', '-', title.lower().replace("'", '').replace('’', '')).strip('-')
+
+
+def add_links(book, links):
+    seen = {link['url'] for link in book['links']}
+    for link in links:
+        parsed = urlsplit(link['url'])
+        if parsed.scheme != 'https' or not parsed.hostname:
+            raise ValueError(f'Invalid book listing {link["url"]}')
+        if link['url'] not in seen:
+            book['links'].append(link)
+            seen.add(link['url'])
+
+
+def load_books(root, output, reader_summaries):
+    books = {}
+
+    def entry(slug, title, category):
+        if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', slug):
+            raise ValueError(f'Invalid book slug {slug}')
+        return books.setdefault(slug, {
+            'slug': slug, 'title': title, 'category': category,
+            'links': [], 'covers': [], 'description': '',
+        })
+
+    for item in json.loads((root / 'data/amazon-books.json').read_text(encoding='utf-8')):
+        title = item['title'].split(' (The Art of 3ichael 7ambert)')[0]
+        slug = item.get('slug', book_slug(title))
+        book = entry(slug, title, item['category'])
+        book['description'] = book['description'] or item.get('description', '')
+        editions = item['editions']
+        for edition in editions:
+            if not re.fullmatch(r'[A-Z0-9]{10}', edition['id']):
+                raise ValueError(f'Invalid Amazon identifier {edition["id"]}')
+        if editions:
+            cover = f'/assets/media/books/{editions[0]["id"]}.webp'
+            if (output / cover.lstrip('/')).is_file() and cover not in book['covers']:
+                book['covers'].append(cover)
+        add_links(book, [
+            {'label': 'Amazon', 'format': edition.get('format', ''),
+             'url': f'https://www.amazon.com/dp/{edition["id"]}'}
+            for edition in editions
+        ])
+        add_links(book, item.get('links', []))
+
+    for item in json.loads((root / 'data/books.json').read_text(encoding='utf-8')):
+        ident = item['id']
+        slug = LEGACY_SLUGS.get(ident, ident if not ident.startswith('book-') else book_slug(item['title']))
+        book = entry(slug, item['title'], item['category'])
+        book['description'] = book['description'] or item['description']
+        cover = f'/assets/media/{ident}-480.webp'
+        if (output / cover.lstrip('/')).is_file() and (not book['covers'] or ident in BOOK_DETAILS):
+            book['covers'].insert(0, cover)
+        add_links(book, [
+            {**link, 'label': {'Publisher shop': 'IngramSpark', 'Google Play': 'Google Books'}.get(link['label'], link['label'])}
+            for link in item['links']
+            if not (link['label'] == 'Amazon' and any(x['label'] == 'Amazon' for x in book['links']))
+        ])
+        if slug in BOOK_DETAILS:
+            description, label, url, related, related_label = BOOK_DETAILS[slug]
+            book.update(description=description, related=(related, related_label))
+            if url:
+                add_links(book, [{'label': label, 'url': url}])
+
+    for edition in json.loads((output / 'reader/editions.json').read_text(encoding='utf-8')):
+        ident = edition['id']
+        slug = LEGACY_SLUGS.get(ident, ident)
+        # The reader's established short URLs also identify the print catalog records.
+        catalog_slug = book_slug(edition['title'])
+        if slug != catalog_slug and catalog_slug in books and slug not in books:
+            books[slug] = books.pop(catalog_slug)
+            books[slug]['slug'] = slug
+        book = entry(slug, edition['title'], 'Photography')
+        book['reader'] = edition
+        book['description'] = reader_summaries[ident]
+        if ident in PHOTO_EDITIONS:
+            isbn, format_name, book['description'] = PHOTO_EDITIONS[ident]
+            add_links(book, [{
+                'label': 'Readings', 'format': format_name,
+                'url': f'https://www.readings.com.au/product/{isbn}/plastic-photography--michael-andrew-lambert--2026--{isbn}',
+            }])
+    return books
+
+
+def route_for(book):
+    return f'/books/{book["slug"]}/'
+
+
+def cover_for(book):
+    if book['covers']:
+        return book['covers'][0]
+    if 'reader' in book:
+        return f'/reader/pages/{book["reader"]["id"]}/1.webp'
+    return ''
+
+
+def cover_image(book, *, card=False):
+    cover = cover_for(book)
+    if not cover:
+        return ''
+    alt = '' if card else 'Cover or opening page of ' + book['title']
+    return (f'<img src="{cover}" width="240" height="320" alt="{escape(alt, quote=True)}" '
+            f'{"loading=lazy " if card else ""}decoding="async">')
+
+
+def retailer_links(book):
+    if not book['links']:
+        return ''
+    items = []
+    for link in book['links']:
+        label = link['label']
+        mark = STORE_MARKS.get(label)
+        logo = (f'<img src="/assets/media/books/store-{mark}.webp" width="20" height="20" '
+                'alt="" loading="lazy">' if mark else '')
+        detail = f'<small>{escape(link["format"])}</small>' if link.get('format') else ''
+        items.append(f'<li><a href="{escape(link["url"], quote=True)}">{logo}'
+                     f'<span>{escape(label)}{detail}</span></a></li>')
+    return '<h2>Find an edition</h2><ul class="book-retailers">' + ''.join(items) + '</ul>'
+
+
+def reader_section(book):
+    if 'reader' not in book:
+        return '', ''
+    edition = book['reader']
+    ident, pages = edition['id'], edition['pages']
+    url = f'/reader/?book={ident}'
+    button = (f'<p><a class="button" href="{url}">Read online</a> '
+              f'<span>{pages:,} pages</span></p>')
+    preview = ''.join(
+        f'<a href="{url}&amp;page={number}"><img src="/reader/pages/{ident}/{number}.webp" '
+        f'width="240" height="320" loading="lazy" decoding="async" alt="Read from page {number}">'
+        f'<span>Page {number}</span></a>'
+        for number in (2, 5, 9) if number <= pages
+    )
+    return button, '<h2>Inside the book</h2><div class="book-previews">' + preview + '</div>'
+
+
+def related_links(book, books):
+    links = []
+    for group in READING_GROUPS:
+        if book['slug'] in group:
+            links.extend((route_for(books[slug]), books[slug]['title'])
+                         for slug in group if slug != book['slug'] and slug in books)
+    if 'related' in book:
+        links.append(book['related'])
+    if not links:
+        return ''
+    items = ''.join(f'<li><a href="{url}">{escape(label)}</a></li>' for url, label in links)
+    return f'<h2>Related reading</h2><ul>{items}</ul>'
+
+
+def write_feed(output, books, origin):
+    media = 'http://search.yahoo.com/mrss/'
+    atom = 'http://www.w3.org/2005/Atom'
+    ET.register_namespace('media', media)
+    ET.register_namespace('atom', atom)
+    rss = ET.Element('rss', version='2.0')
+    channel = ET.SubElement(rss, 'channel')
+    ET.SubElement(channel, 'title').text = '3ichael 7ambert · Books'
+    ET.SubElement(channel, 'link').text = origin + '/books/'
+    ET.SubElement(channel, 'description').text = 'Books and online editions by Michael Andrew Lambert Jr.'
+    ET.SubElement(channel, 'language').text = 'en-US'
+    ET.SubElement(channel, f'{{{atom}}}link', rel='self', type='application/rss+xml', href=origin + BOOK_FEED)
+    for book in books.values():
+        item = ET.SubElement(channel, 'item')
+        address = origin + route_for(book)
+        ET.SubElement(item, 'title').text = book['title']
+        ET.SubElement(item, 'link').text = address
+        ET.SubElement(item, 'guid', isPermaLink='true').text = address
+        ET.SubElement(item, 'category').text = book['category']
+        ET.SubElement(item, 'description').text = book['description'] or f'{book["title"]} by 3ichael 7ambert.'
+        if cover := cover_for(book):
+            ET.SubElement(item, f'{{{media}}}thumbnail', url=origin + cover)
+    ET.ElementTree(rss).write(output / BOOK_FEED.lstrip('/'), encoding='utf-8', xml_declaration=True)
+
+
+def install_books(root, output, page, css, origin, author, author_id, reader_summaries):
+    books = load_books(root, output, reader_summaries)
+    ordered = sorted(books.values(), key=lambda book: ('reader' not in book, book['title'].casefold()))
+    cards = []
+    for book in ordered:
+        title = escape(book['title'])
+        category = escape(book['category'])
+        description = book['description'] or f'{book["title"]} by {author}.'
+        cover = cover_for(book)
+        read, preview = reader_section(book)
+        route = route_for(book)
+        schema = {'@context': 'https://schema.org', '@type': 'Book', 'name': book['title'],
+                  'genre': book['category'], 'description': description, 'url': origin + route,
+                  'author': {'@type': 'Person', '@id': author_id, 'name': author}}
+        if cover:
+            schema['image'] = origin + cover
+        if 'reader' in book:
+            schema['numberOfPages'] = book['reader']['pages']
+        cover_markup = cover_image(book)
+        detail = f'<p>{escape(book["description"])}</p>' if book['description'] else ''
+        variants = book['covers'][1:]
+        alternate = ''.join(
+            f'<a href="{path}"><img src="{path}" width="160" height="220" loading="lazy" '
+            f'alt="Alternate cover of {escape(book["title"], quote=True)}"></a>' for path in variants
+        )
+        cover_gallery = f'<h2>Across editions</h2><div class="book-previews">{alternate}</div>' if alternate else ''
+        content = f'<div><p>{category} · {escape(author)}</p>{detail}{read}{retailer_links(book)}</div>'
+        spread = f'<div class="book-spread">{cover_markup}{content}</div>' if cover_markup else content
+        page(output, route, book['title'], description,
+             f'<p><a href="/books/">← Bookshelf</a></p><h1>{title}</h1>'
+             f'{spread}{preview}{cover_gallery}{related_links(book, books)}', css,
+             schema=schema, **({'image': cover} if cover else {}))
+        readable = ' · Read online' if 'reader' in book else ''
+        cards.append(
+            f'<a class="edition-card" data-release-card data-shelf="{category}" '
+            f'data-readable="{str(bool(read)).lower()}" href="{route}">{cover_image(book, card=True)}'
+            f'<span>{title}</span><small>{category}{readable}</small></a>'
+        )
+    shelves = sorted({book['category'] for book in ordered})
+    options = ''.join(f'<option>{escape(shelf)}</option>' for shelf in shelves)
+    count = sum('reader' in book for book in ordered)
+    page(output, '/books/', 'Books by Michael Lambert',
+         'Browse every cataloged book by 3ichael 7ambert, read original page editions, and find print and ebook listings.',
+         '<h1>Books</h1><p class="page-intro">Graphic memoirs, art and photography collections, poetry, '
+         'and practical guides from 3ichael 7ambert.</p>'
+         '<nav class="book-catalog-nav" aria-label="Bookshelf links">'
+         '<a class="button" href="/books/reading-guide/">Reading guide</a>'
+         f'<a href="{BOOK_FEED}">Subscribe to books RSS</a>'
+         f'<a href="{AMAZON_AUTHOR}">Amazon author page</a>'
+         '<a href="https://www.hoopladigital.com/publisher/3ichael-7ambert/10216095048/titles">Hoopla library catalog</a></nav>'
+         '<div class="book-filters" data-book-filters hidden>'
+         '<label>Find a book <input type="search" data-release-search></label>'
+         f'<label>Subject <select data-book-shelf><option value="">All subjects</option>{options}</select></label>'
+         '<label><input type="checkbox" data-book-readable> Read online</label></div>'
+         f'<p role="status" data-release-status>{len(ordered)} books · {count} readable online</p>'
+         f'<div class="edition-grid">{"".join(cards)}</div>', css)
+    write_feed(output, books, origin)
+    return ['/books/', *(route_for(book) for book in ordered)]

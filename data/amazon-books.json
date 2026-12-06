@@ -1,0 +1,1871 @@
+[
+  {
+    "cover": "https://m.media-amazon.com/images/I/613-FEwJlvL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Kindle Edition",
+        "id": "B0DJ7WTTPV"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0DJBKNL49"
+      }
+    ],
+    "title": "Principles of Software Engineering: A Comprehensive Guide to Development, Testing, and Documentation.",
+    "category": "Technology",
+    "description": "Follow the software lifecycle from requirements and design through implementation, testing, and documentation.",
+    "links": [
+      {
+        "label": "Apple Books",
+        "url": "https://books.apple.com/us/book/principles-of-software-engineering/id6733219897",
+        "format": "Ebook"
+      }
+    ]
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/61Tjt-wnoiL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Kindle Edition",
+        "id": "B0HP733KY1"
+      }
+    ],
+    "title": "FL Studio: From First Beat to Finished Track",
+    "category": "Music",
+    "description": "Build a track in FL Studio from the first drum pattern through recording, arranging, mixing, and export. The guide covers automation and sidechaining, routing, effects, and the included instruments and tools.",
+    "links": [
+      {
+        "label": "Apple Books",
+        "url": "https://books.apple.com/us/book/fl-studio/id6826696405",
+        "format": "Ebook"
+      },
+      {
+        "label": "Kobo",
+        "url": "https://www.kobo.com/gb/en/ebook/fl-studio-3",
+        "format": "Ebook"
+      }
+    ]
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/71Sv3rziHUL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Kindle Edition",
+        "id": "B0DF4B362L"
+      },
+      {
+        "format": "Hardcover",
+        "id": "B0DDM7XBK2"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0DDRK497Z"
+      }
+    ],
+    "title": "The Artwork of 3ichael 7ambert",
+    "category": "Art"
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/61f0Ozt3AHL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Kindle Edition",
+        "id": "B0H3CPSVYP"
+      }
+    ],
+    "title": "Just In Case",
+    "category": "Graphic memoir",
+    "description": "Through memories and letters written during a relationship, this graphic memoir looks back on friendship, romance, and coming to terms with different hopes for the future.",
+    "links": [
+      {
+        "label": "Hoopla",
+        "url": "https://www.hoopladigital.com/ebook/just-in-case-michael-andrew-lambert-jr/19848302",
+        "format": "Ebook"
+      },
+      {
+        "label": "Bookshop.org",
+        "url": "https://bookshop.org/p/books/just-in-case-michael-andrew-lambert-jr/4cec6de07b8f0b9a?ean=9798256078393"
+      },
+      {
+        "label": "Google Books",
+        "url": "https://books.google.com/books/about/Just_In_Case.html?id=Sccy0gEACAAJ"
+      }
+    ]
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/716Nzixid-L._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Kindle Edition",
+        "id": "B0H2WR9QRJ"
+      }
+    ],
+    "title": "Colorado Sunrise",
+    "category": "Graphic memoir",
+    "description": "An unexpected relationship begins in Colorado. The first graphic memoir in a sequence about falling in love, saying goodbye, and discovering that the story continues.",
+    "links": [
+      {
+        "label": "Walmart",
+        "url": "https://www.walmart.com/ip/20320310846",
+        "format": "Paperback"
+      },
+      {
+        "label": "Hoopla",
+        "url": "https://www.hoopladigital.com/ebook/colorado-sunrise-michael-andrew-lambert-jr/19833513",
+        "format": "Ebook"
+      }
+    ]
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/71psitl8X0L._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Kindle Edition",
+        "id": "B0HPD6JVQL"
+      }
+    ],
+    "title": "Procreate: From First Stroke to Finished Art",
+    "category": "Art",
+    "description": "Work through Procreate on iPad, from canvas setup and brushes through layers, illustration, lettering, and export. Includes projects for a botanical poster, character sticker, and animated loop.",
+    "links": [
+      {
+        "label": "Apple Books",
+        "url": "https://books.apple.com/us/book/procreate/id6827333722",
+        "format": "Ebook"
+      },
+      {
+        "label": "Barnes & Noble",
+        "url": "https://www.barnesandnoble.com/w/procreate-michael-andrew-lambert/1151793418?ean=9798182986991"
+      }
+    ]
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/71lG0BSCvVL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Kindle Edition",
+        "id": "B0HMSRPZ4L"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0HN2VPQMK"
+      }
+    ],
+    "title": "DeadSexyMikey: 1,001 Faces",
+    "category": "Memoir",
+    "slug": "deadsexymikey",
+    "links": [
+      {
+        "label": "ThriftBooks",
+        "url": "https://www.thriftbooks.com/w/deadsexymikey-1001-faces_michael-andrew-lambert/60671637/"
+      },
+      {
+        "label": "AbeBooks",
+        "url": "https://www.abebooks.com/products/isbn/9798182898836"
+      }
+    ]
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/71lQG7aZ4dL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Kindle Edition",
+        "id": "B0HMSCYVK4"
+      },
+      {
+        "format": "Hardcover",
+        "id": "B0HN2QZBGL"
+      }
+    ],
+    "title": "The Three Esses",
+    "category": "Memoir",
+    "description": "Three childhood friends grow up in Aurora, Colorado. The memoir revisits the games, bike rides, and ordinary afternoons they shared before their lives took different paths.",
+    "slug": "three-esses"
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/71vpYKhWGHL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Kindle Edition",
+        "id": "B0HMMJVQ17"
+      },
+      {
+        "format": "Hardcover",
+        "id": "B0HLV3B6ZW"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0HN311DPY"
+      }
+    ],
+    "title": "49 States & 18 Wheels",
+    "category": "Memoir",
+    "description": "A memoir on the road, drawn from years behind the wheel of a tractor-trailer.",
+    "links": [
+      {
+        "label": "Walmart",
+        "url": "https://www.walmart.com/ip/21099170295",
+        "format": "Hardcover"
+      },
+      {
+        "label": "Kobo",
+        "url": "https://www.kobo.com/my/en/ebook/49-states-18-wheels",
+        "format": "Ebook"
+      }
+    ],
+    "slug": "49-states"
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/81j0KCfCcFL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Kindle Edition",
+        "id": "B0HLR9WY5L"
+      },
+      {
+        "format": "Hardcover",
+        "id": "B0HN351LLC"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0HLTYP5BF"
+      }
+    ],
+    "title": "Devotion",
+    "category": "Books",
+    "links": [
+      {
+        "label": "Walmart",
+        "url": "https://www.walmart.com/ip/21073724255",
+        "format": "Paperback"
+      },
+      {
+        "label": "AbeBooks",
+        "url": "https://www.abebooks.com/products/isbn/9798182892612"
+      }
+    ]
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/814CMqWbjXL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Kindle Edition",
+        "id": "B0HLQZGTZK"
+      },
+      {
+        "format": "Hardcover",
+        "id": "B0HN33BLD2"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0HLTXP3WD"
+      }
+    ],
+    "title": "Path to Celibacy",
+    "category": "Memoir",
+    "description": "A personal account of relationships, intimacy, and the experiences that led the author toward celibacy.",
+    "links": [
+      {
+        "label": "Kobo",
+        "url": "https://www.kobo.com/us/es/ebook/path-to-celibacy",
+        "format": "Ebook"
+      }
+    ]
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/71mESjjd8GL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Kindle Edition",
+        "id": "B0HLN2FC2M"
+      },
+      {
+        "format": "Hardcover",
+        "id": "B0HNRKFYVQ"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0HLRS7BYM"
+      }
+    ],
+    "title": "Midwest Sunset",
+    "category": "Graphic memoir",
+    "description": "A stuffed wolf carries a confession across the country in the third book of the Colorado Sunrise sequence.",
+    "links": [
+      {
+        "label": "Walmart",
+        "url": "https://www.walmart.com/ip/21127318589",
+        "format": "Paperback"
+      },
+      {
+        "label": "Hoopla",
+        "url": "https://www.hoopladigital.com/ebook/Midwest-Sunset-Michael-Andrew-Lambert/20365010",
+        "format": "Ebook"
+      },
+      {
+        "label": "Kobo",
+        "url": "https://www.kobo.com/hk/en/ebook/midwest-sunset",
+        "format": "Ebook"
+      },
+      {
+        "label": "ThriftBooks",
+        "url": "https://www.thriftbooks.com/w/midwest-sunset/60547161/"
+      },
+      {
+        "label": "ThriftBooks",
+        "url": "https://www.thriftbooks.com/w/midwest-sunset/60547406/"
+      },
+      {
+        "label": "AbeBooks",
+        "url": "https://www.abebooks.com/products/isbn/9798182840248"
+      }
+    ]
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/51TR8QwVVRL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Kindle Edition",
+        "id": "B0FL4RRWS6"
+      },
+      {
+        "format": "Paperback",
+        "id": "1088289959"
+      }
+    ],
+    "title": "The Future of Jobs in the Age of Artificial Intelligence",
+    "category": "Technology",
+    "description": "Examines how AI is changing tasks, skills, and career paths, and what those changes mean for workers and organizations.",
+    "links": [
+      {
+        "label": "Apple Books",
+        "url": "https://books.apple.com/gb/book/the-future-of-jobs-in-the-age-of-artificial-intelligence/id6749554186",
+        "format": "Ebook"
+      },
+      {
+        "label": "Walmart",
+        "url": "https://www.walmart.com/ip/17527562116",
+        "format": "Paperback"
+      },
+      {
+        "label": "ThriftBooks",
+        "url": "https://www.thriftbooks.com/w/the-future-of-jobs-in-the-age-of-artificial-intelligence_michael-andrew-lambert/56633304/"
+      }
+    ]
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/51SqOhy6NiL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Kindle Edition",
+        "id": "B0FJ33V81Q"
+      },
+      {
+        "format": "Paperback",
+        "id": "1088289525"
+      }
+    ],
+    "title": "Leadership and Ethics: A Three-Voice Interview",
+    "category": "Business & history",
+    "description": "An interview-based look at leadership and ethical judgment across business, manufacturing, and education.",
+    "links": [
+      {
+        "label": "Apple Books",
+        "url": "https://books.apple.com/us/book/leadership-and-ethics/id6748839428",
+        "format": "Ebook"
+      },
+      {
+        "label": "Barnes & Noble",
+        "url": "https://www.barnesandnoble.com/w/leadership-and-ethics-michael-andrew-lambert/1148039228"
+      },
+      {
+        "label": "Walmart",
+        "url": "https://www.walmart.com/ip/17522008419",
+        "format": "Paperback"
+      },
+      {
+        "label": "Bookshop.org",
+        "url": "https://bookshop.org/p/books/leadership-and-ethics-michael-andrew-lambert/221d2284631d6780?ean=9781088289525"
+      },
+      {
+        "label": "ThriftBooks",
+        "url": "https://www.thriftbooks.com/w/leadership-and-ethics_michael-andrew-lambert/56638075/"
+      }
+    ]
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/61JMbwEV24L._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Kindle Edition",
+        "id": "B0DJ7WM94H"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0DJBKBDB2"
+      }
+    ],
+    "title": "Data Structures and Algorithms: Insights and Applications",
+    "category": "Technology",
+    "description": "A guide to organizing data and choosing algorithms for practical software problems.",
+    "links": [
+      {
+        "label": "Apple Books",
+        "url": "https://books.apple.com/us/book/data-structures-and-algorithms/id6733220016",
+        "format": "Ebook"
+      },
+      {
+        "label": "Barnes & Noble",
+        "url": "https://www.barnesandnoble.com/w/data-structures-and-algorithms-michael-andrew-lambert/1146352986"
+      },
+      {
+        "label": "Walmart",
+        "url": "https://www.walmart.com/ip/12926861504",
+        "format": "Paperback"
+      }
+    ]
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/71V48AUadXL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Kindle Edition",
+        "id": "B0DHF7CV8L"
+      },
+      {
+        "format": "Hardcover",
+        "id": "B0DHFYTW16"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0DHFWJ25K"
+      }
+    ],
+    "title": "The Artwork of 3ichael 7ambert: Volume V",
+    "category": "Art",
+    "links": [
+      {
+        "label": "Apple Books",
+        "url": "https://books.apple.com/us/book/the-artwork-of-3ichael-7ambert/id6698852260",
+        "format": "Ebook"
+      },
+      {
+        "label": "Walmart",
+        "url": "https://www.walmart.com/ip/12040761271",
+        "format": "Hardcover"
+      }
+    ]
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/71e+g8UT-EL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Kindle Edition",
+        "id": "B0DGJ27LZW"
+      },
+      {
+        "format": "Hardcover",
+        "id": "B0DGHY72R4"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0DGHMS6KC"
+      }
+    ],
+    "title": "The Artwork of 3ichael 7ambert: Volume IV",
+    "category": "Art",
+    "links": [
+      {
+        "label": "Apple Books",
+        "url": "https://books.apple.com/us/book/the-artwork-of-3ichael-7ambert/id6670768213",
+        "format": "Ebook"
+      }
+    ]
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/71l3dDG93DL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Kindle Edition",
+        "id": "B0DFRYMXB6"
+      },
+      {
+        "format": "Hardcover",
+        "id": "B0DFN3T3CF"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0DG1Y1V18"
+      }
+    ],
+    "title": "The Artwork of 3ichael 7ambert: Volume III",
+    "category": "Art"
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/51-FNk+nG5L._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Kindle Edition",
+        "id": "B0DF91HPBB"
+      },
+      {
+        "format": "Hardcover",
+        "id": "B0DG1LYMYF"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0DFBMXHX7"
+      }
+    ],
+    "title": "A Global Approach to Equitable Internet Access",
+    "category": "Technology",
+    "description": "Examines barriers to equitable internet access and approaches to widening connectivity.",
+    "links": [
+      {
+        "label": "Walmart",
+        "url": "https://www.walmart.com/ip/11225417606",
+        "format": "Hardcover"
+      }
+    ]
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/71eeDgZfZ4L._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Kindle Edition",
+        "id": "B0DF8YSYY7"
+      }
+    ],
+    "title": "The Artwork of 3ichael 7ambert: Volume II",
+    "category": "Art"
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/817pEeCZgBL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Kindle Edition",
+        "id": "B0D1ZN5DL3"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0D27HJG9J"
+      }
+    ],
+    "title": "Portraitography: Ink'd Artistry of the Female Figure",
+    "category": "Art",
+    "slug": "portraitography-inkd-artistry-of-the-female-figure"
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/61LO8PEcVqL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Kindle Edition",
+        "id": "B0CXRNBL4P"
+      },
+      {
+        "format": "Hardcover",
+        "id": "B0CYHXXFCT"
+      }
+    ],
+    "title": "Inktober 2023",
+    "category": "Art",
+    "links": [
+      {
+        "label": "Walmart",
+        "url": "https://www.walmart.com/ip/5378431102",
+        "format": "Hardcover"
+      }
+    ]
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/41YdK5cqV5L._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Kindle Edition",
+        "id": "B00E3088BG"
+      },
+      {
+        "format": "Hardcover",
+        "id": "B0DGDP8GFK"
+      },
+      {
+        "format": "Paperback",
+        "id": "0692758852"
+      }
+    ],
+    "title": "Memorandum in a Cruet",
+    "category": "Poetry"
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/61df4qirmsL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Kindle Edition",
+        "id": "B0C9P24H65"
+      },
+      {
+        "format": "Paperback",
+        "id": "1088189806"
+      }
+    ],
+    "title": "Memorandum in a Cruet: The Forbidden Chronicles",
+    "category": "Poetry",
+    "links": [
+      {
+        "label": "ThriftBooks",
+        "url": "https://www.thriftbooks.com/w/memorandum-in-a-cruet-the-forbidden-chronicles_michael-andrew-lambert/39359482/"
+      }
+    ],
+    "slug": "memorandum-in-a-cruet-the-forbidden-chronicles"
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/61adECxlwAL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Kindle Edition",
+        "id": "B093YQYKW7"
+      }
+    ],
+    "title": "Memorandum in a Cruet",
+    "category": "Poetry"
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/71JanCx2rML._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0HNT6YCS6"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0HNTC45RY"
+      }
+    ],
+    "title": "Odonis Orphane: The Unwritten Line",
+    "category": "Fiction & comics",
+    "links": [
+      {
+        "label": "Walmart",
+        "url": "https://www.walmart.com/ip/21262305539",
+        "format": "Hardcover"
+      },
+      {
+        "label": "ThriftBooks",
+        "url": "https://www.thriftbooks.com/w/odonis-orphane-the-unwritten-line_michael-andrew-lambert/60741975/"
+      },
+      {
+        "label": "AbeBooks",
+        "url": "https://www.abebooks.com/products/isbn/9798182947046"
+      }
+    ],
+    "description": "A runaway courier and a stolen map send a snowboarder with a peculiar sword into a fight to save his mountain home from being emptied."
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/51snKJeuWIL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Paperback",
+        "id": "B0DML5PL2H"
+      }
+    ],
+    "title": "DeathWish: Therapy",
+    "category": "Art",
+    "links": [
+      {
+        "label": "Walmart",
+        "url": "https://www.walmart.com/ip/14242201960",
+        "format": "Paperback"
+      },
+      {
+        "label": "Google Books",
+        "url": "https://books.google.com/books/about/DeathWish.html?id=oakG0QEACAAJ"
+      }
+    ],
+    "description": "A collection of sketches that turns to spirits, demons, and angels to explore how making art can help process inner conflict."
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/51VxNjymXPL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0HPK3B5RK"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0HPHQKDMS"
+      }
+    ],
+    "title": "A Season in Small Forms: Buds, Seeds, and the Quiet Between",
+    "category": "Photography",
+    "description": "A close look at small seasonal forms, from buds and seeds to the changes that mark their growth.",
+    "links": [
+      {
+        "label": "Readings",
+        "url": "https://www.readings.com.au/product/9798182996471/a-season-in-small-forms--michael-andrew-lambert--2026--9798182996471"
+      }
+    ]
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/61hmhSICjiL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0HPJZZBMX"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0HPJP3SSX"
+      }
+    ],
+    "title": "Lines in the Familiar: Patterns, Structures, and Everyday Geometry",
+    "category": "Photography",
+    "description": "Studies of patterns and geometry hiding in familiar structures and everyday scenes.",
+    "links": [
+      {
+        "label": "Readings",
+        "url": "https://www.readings.com.au/product/9798182996518/lines-in-the-familiar--michael-andrew-lambert--2026--9798182996518"
+      }
+    ]
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/61VvWaZBFRL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0HPJC21CW"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0HPJXZQRG"
+      }
+    ],
+    "title": "Nature on Display: Specimens, Dioramas, and Ways of Seeing",
+    "category": "Photography",
+    "description": "Photographs of specimens and dioramas that explore how exhibitions shape what visitors see."
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/81cG3wcBSNL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0HPJPTZ6F"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0HPJQ2MHD"
+      }
+    ],
+    "title": "Mikeyland: An Inked Odyssey",
+    "category": "Art",
+    "description": "Mikey wakes on a sheet of paper and follows a damaged map through a ballpoint-drawn world where landscapes and memories are disappearing.",
+    "links": [
+      {
+        "label": "ThriftBooks",
+        "url": "https://www.thriftbooks.com/w/mikeyland-an-inked-odyssey_michael-andrew-lambert/60815368/"
+      },
+      {
+        "label": "ThriftBooks",
+        "url": "https://www.thriftbooks.com/w/mikeyland-an-inked-odyssey_michael-andrew-lambert/60815815/"
+      }
+    ]
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/61q48PnlXzL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0HPJNJ91Z"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0HPJP6NM6"
+      }
+    ],
+    "title": "After the Daylight: Night, Illumination, and Quiet Streets",
+    "category": "Photography",
+    "description": "A photographic study of quiet streets and artificial light after daylight fades."
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/51t2tTvy9+L._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0HPJN8NJ8"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0HPJC2BTM"
+      }
+    ],
+    "title": "Ripening Color: Fruit, Foliage, and the Shape of Growth",
+    "category": "Photography",
+    "description": "Fruit and foliage provide a way to study color and form across stages of growth.",
+    "links": [
+      {
+        "label": "Readings",
+        "url": "https://www.readings.com.au/product/9798182996624/ripening-color--michael-andrew-lambert--2026--9798182996624"
+      }
+    ]
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/61sr50cXqdL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Paperback",
+        "id": "B0HPJKCHMC"
+      }
+    ],
+    "title": "Behind the Glass: Aquatic Encounters and Contained Worlds",
+    "category": "Photography",
+    "description": "A photographic collection of aquatic encounters and life observed through glass.",
+    "links": [
+      {
+        "label": "Readings",
+        "url": "https://www.readings.com.au/product/9798182996891/behind-the-glass--michael-andrew-lambert--2026--9798182996891"
+      }
+    ]
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/61VQnhY-C8L._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0HPHK5W15"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0HPHK18XL"
+      }
+    ],
+    "title": "Color as a Subject: A Portfolio of Warmth, Green, Blue, and Light",
+    "category": "Photography",
+    "description": "A portfolio organized around warmth, green, blue, and the behavior of light.",
+    "links": [
+      {
+        "label": "Readings",
+        "url": "https://www.readings.com.au/product/9798182996402/color-as-a-subject--michael-andrew-lambert--2026--9798182996402"
+      }
+    ]
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/81kQd2yFBRL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0HPFB37T6"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0HPF5FVYF"
+      }
+    ],
+    "title": "DeathWish: The Hour That Would Never End",
+    "category": "Fiction & comics",
+    "description": "When a celestial clock traps Hope inside, Despair takes a forgotten road to reach her. Told in black-and-white graphite and ink.",
+    "links": [
+      {
+        "label": "ThriftBooks",
+        "url": "https://www.thriftbooks.com/w/deathwish-the-hour-that-would-never-end_michael-andrew-lambert/60808591/"
+      }
+    ]
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/71cUQTqN1+L._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0HPD19HQ7"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0HPCTS2RG"
+      }
+    ],
+    "title": "Procreate: From First Stroke to Finished Art",
+    "category": "Art"
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/61K+lE-zNOL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0HPCYDR7J"
+      }
+    ],
+    "title": "Make Games with GameMaker: A Practical Guide to GML, Game Systems, and Publishing",
+    "category": "Technology",
+    "description": "A practical GameMaker guide on GML, building game systems, and publishing a finished game."
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/81W+ABudSwL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Paperback",
+        "id": "B0HNTJHBTG"
+      }
+    ],
+    "title": "Kingdom Kitty: The Unwritten Door",
+    "category": "Fiction & comics",
+    "description": "When their paper island begins to disappear, three friends search for missing leaves before the seventh bell. The fantasy unfolds through graphite textures and cut-paper scenery.",
+    "links": [
+      {
+        "label": "ThriftBooks",
+        "url": "https://www.thriftbooks.com/w/kingdom-kitty-the-unwritten-door_michael-andrew-lambert/60742242/"
+      }
+    ]
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/71tn9l06Y9L._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0HNTGH38Q"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0HNS73QVN"
+      }
+    ],
+    "title": "Plastic Photography: Water and Light",
+    "category": "Photography"
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/714qMKwsNBL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0HNSGHYNS"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0HNT8ZY7L"
+      }
+    ],
+    "title": "Plastic Photography: Selected Works",
+    "category": "Photography"
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/71xUyT1mcXL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0HNT6SF1G"
+      }
+    ],
+    "title": "Plastic Photography: The Early Years",
+    "category": "Photography"
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/81KTvmKEcWL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Paperback",
+        "id": "B0HNS8F248"
+      }
+    ],
+    "title": "Plastic Photography: The Early Years: The Early Works",
+    "category": "Photography"
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/71TeErdImTL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Paperback",
+        "id": "B0HNS7KVPB"
+      }
+    ],
+    "title": "Moly, Bart & Skid: The Heart Under The Mountain",
+    "category": "Fiction & comics"
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/61XpQSNlUJL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0HNTKHNNP"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0HP6VNR29"
+      }
+    ],
+    "title": "Plastic Photography: A World Within",
+    "category": "Photography"
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/71nLhX-YENL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0HNTH8C4F"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0HNTMSM3V"
+      }
+    ],
+    "title": "Plastic Photography: Color Studies",
+    "category": "Photography"
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/71jjjVRksSL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0HNTKB1PT"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0HNSCPW4D"
+      }
+    ],
+    "title": "Plastic Photography: Seasons of Change",
+    "category": "Photography"
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/71cHo36zITL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0HNT8PFRB"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0HNTBV5S1"
+      }
+    ],
+    "title": "Plastic Photography: Nature Recreated",
+    "category": "Photography"
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/811KUhYMXTL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0HNSBPBCK"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0HNT992LK"
+      }
+    ],
+    "title": "Plastic Photography: Quiet Moments",
+    "category": "Photography"
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/71oxfnpvFSL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0HNT3HWYW"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0HNSCVNCK"
+      }
+    ],
+    "title": "Plastic Photography: Lines in Shape",
+    "category": "Photography"
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/71X22xhG8ZL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0HNS63PR5"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0HNSF39VD"
+      }
+    ],
+    "title": "Plastic Photography: After Dark",
+    "category": "Photography"
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/51a5YnRomvL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0HNQDWG4Y"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0HNQPJNDK"
+      }
+    ],
+    "title": "Characters with a Life of Their Own: Casts, Companions and Curious Inventions (The Art of 3ichael 7ambert)",
+    "category": "Art",
+    "description": "A collection centered on character design, from assembled casts and companions to unusual inventions.",
+    "links": [
+      {
+        "label": "ThriftBooks",
+        "url": "https://www.thriftbooks.com/w/characters-with-a-life-of-their-own-casts-companions-and-curious-inventions_michael-andrew-lambert/60744303/"
+      },
+      {
+        "label": "AbeBooks",
+        "url": "https://www.abebooks.com/products/isbn/9798182921749"
+      },
+      {
+        "label": "Readings",
+        "url": "https://www.readings.com.au/product/9798182921763/characters-with-a-life-of-their-own--michael-andrew-lambert--2026--9798182921763"
+      }
+    ]
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/51529-ulW9L._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0HNQBV31Y"
+      }
+    ],
+    "title": "Ink, Graphite & Paper: Drawings, Studies and Sketchbook Inventions (The Art of 3ichael 7ambert)",
+    "category": "Art",
+    "description": "Drawings, studies, and sketchbook experiments in ink and graphite.",
+    "links": [
+      {
+        "label": "ThriftBooks",
+        "url": "https://www.thriftbooks.com/w/ink-graphite--paper-drawings-studies-and-sketchbook-inventions_michael-andrew-lambert/60742409/"
+      },
+      {
+        "label": "Readings",
+        "url": "https://www.readings.com.au/product/9798182921664/ink-graphite-paper--michael-andrew-lambert--2026--9798182921664"
+      }
+    ]
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/51JVevECVGL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Paperback",
+        "id": "B0HNQ71BZR"
+      }
+    ],
+    "title": "Ink, Graphite & Paper: Drawings, Studies and Sketchbook Inventions (The Art of 3ichael 7ambert)",
+    "category": "Art"
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/618UbPdxOwL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Paperback",
+        "id": "B0HNQ6ZN2V"
+      }
+    ],
+    "title": "Electric Figures: Neon, Color and Expressive Illustration (The Art of 3ichael 7ambert)",
+    "category": "Art",
+    "description": "A collection of expressive figure illustrations that puts neon and saturated color at the center.",
+    "links": [
+      {
+        "label": "Readings",
+        "url": "https://www.readings.com.au/product/9798182920896/electric-figures--michael-andrew-lambert--2026--9798182920896"
+      }
+    ]
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/71un7LVnOcL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0HNRSDRJN"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0HN9SXDR5"
+      }
+    ],
+    "title": "Portraitography: Drawn in Many Ways (The Art of 3ichael 7ambert)",
+    "category": "Art",
+    "links": [
+      {
+        "label": "ThriftBooks",
+        "url": "https://www.thriftbooks.com/w/portraitography-drawn-in-many-ways_michael-andrew-lambert/60742984/"
+      },
+      {
+        "label": "AbeBooks",
+        "url": "https://www.abebooks.com/products/isbn/9798182915281"
+      },
+      {
+        "label": "Readings",
+        "url": "https://www.readings.com.au/product/9798182915175/portraitography--michael-andrew-lambert--2026--9798182915175"
+      }
+    ],
+    "slug": "portraitography-2026"
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/615gOpzfKvL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0HNQ8Z2LJ"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0HNQRNFP2"
+      }
+    ],
+    "title": "Worlds Beyond the Page: Illustrated Places and Imagined Environments (The Art of 3ichael 7ambert)",
+    "category": "Art",
+    "description": "Illustrations of invented places and the environments that give them character."
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/71q2MjLMdJL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0HNQPHSFV"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0HN958Q8M"
+      }
+    ],
+    "title": "Alieno: Strange Little Worlds (The Art of 3ichael 7ambert)",
+    "category": "Art",
+    "description": "An art collection from Alieno, organized around its imagined worlds."
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/71cCO5jCNHL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0HN34SQ2H"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0HN2VSF88"
+      }
+    ],
+    "title": "Plastic Photography: Geology",
+    "category": "Photography"
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/61O+AzCNSPL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0HN2TXTW3"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0HN33HYC2"
+      }
+    ],
+    "title": "Plastic Photography: Nature",
+    "category": "Photography"
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/61eTa5ugfvL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0HN2RD5NX"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0HN32JZPV"
+      }
+    ],
+    "title": "Plastic Photography: Landscapes",
+    "category": "Photography"
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/71QJ+u8be9L._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0HN315P7C"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0HN2T1NJL"
+      }
+    ],
+    "title": "Plastic Photography: 2k12",
+    "category": "Photography"
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/71KFlPCF4PL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0HN2TQ6X3"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0HN2ZMVM5"
+      }
+    ],
+    "title": "Plastic Photography: Night At The Museum",
+    "category": "Photography"
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/81DV9WyQBNL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0HN2ZJLNL"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0HN2X8G89"
+      }
+    ],
+    "title": "Plastic Photography: Urban",
+    "category": "Photography"
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/71xYKUN10UL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0HN2Z7FJY"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0HN2VRT98"
+      }
+    ],
+    "title": "Plastic Photography: Aquamarine",
+    "category": "Photography"
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/71N2Bxll0FL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0HN2XSNBF"
+      }
+    ],
+    "title": "DeadSexyMikey: Face 1,001",
+    "category": "Memoir",
+    "description": "A companion edition of the memoir about the person behind DeadSexyMikey, from early internet culture through photography, music, trucking, and software.",
+    "links": [
+      {
+        "label": "AbeBooks",
+        "url": "https://www.abebooks.com/products/isbn/9798182898911"
+      }
+    ]
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/71HAkGCFBjL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0HN2T6RDZ"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0HN2WXD5F"
+      }
+    ],
+    "title": "Plastic Photography: Birds",
+    "category": "Photography"
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/71+hzqQklNL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0HN2TGCHL"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0HN2T293K"
+      }
+    ],
+    "title": "Plastic Photography: 2k11",
+    "category": "Photography"
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/71-ZzMeORKL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0HN2T293T"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0HN2PXV2R"
+      }
+    ],
+    "title": "Plastic Photography: Herpetology",
+    "category": "Photography"
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/613x+EOaH3L._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0HN2SYNVH"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0HN2R31PF"
+      }
+    ],
+    "title": "Plastic Photography: Bacca & Beyond",
+    "category": "Photography"
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/61zM3KOpDbL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0HN2SPRFR"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0HN2S8D7Y"
+      }
+    ],
+    "title": "Plastic Photography: Macrocosm",
+    "category": "Photography"
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/61KgFxM7HOL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0HN2PZK9X"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0HN2Q6TXV"
+      }
+    ],
+    "title": "Plastic Photography: Botanical",
+    "category": "Photography"
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/71sxMqskmJL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0HN2VPTK8"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0HN2Q581F"
+      }
+    ],
+    "title": "The Artwork of 3ichael 7ambert: Artist Statement",
+    "category": "Art",
+    "links": [
+      {
+        "label": "Hoopla",
+        "url": "https://www.hoopladigital.com/ebook/The-Artwork-of-3ichael-7ambert-Michael-Andrew-Lambert/20369329",
+        "format": "Ebook"
+      }
+    ],
+    "slug": "artist-statement"
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/71WOmVYXLjL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0HM611DYY"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0HM64JCMP"
+      }
+    ],
+    "title": "Plastic Photography: Insection",
+    "category": "Photography"
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/715Iwl0qPuL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0HM27WMYK"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0HN2TM568"
+      }
+    ],
+    "title": "Inktober 2025",
+    "category": "Art",
+    "description": "Drawings collected from the 2025 Inktober project.",
+    "links": [
+      {
+        "label": "ThriftBooks",
+        "url": "https://www.thriftbooks.com/w/inktober-2025/60588482/"
+      }
+    ]
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/61xZgYHq6BL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0HLSCTZK3"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0HLSKLQGC"
+      }
+    ],
+    "title": "DeadSexyMikey",
+    "category": "Memoir",
+    "description": "A visual autobiography that uses years of self-portraits to look at identity and reinvention.",
+    "links": [
+      {
+        "label": "ThriftBooks",
+        "url": "https://www.thriftbooks.com/w/deadsexymikey/60557423/"
+      }
+    ]
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/81DltWDEOLL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0FQ24VZY1"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0FQKFWGV7"
+      }
+    ],
+    "title": "The Curly Caterpillar",
+    "category": "Children",
+    "links": [
+      {
+        "label": "ThriftBooks",
+        "url": "https://www.thriftbooks.com/w/the-curly-caterpillar_michael-andrew-lambert/56771196/"
+      }
+    ]
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/711yd-0e+TL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0FP458MFZ"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0FPH75RRW"
+      }
+    ],
+    "title": "37: A Life in Pieces",
+    "category": "Memoir",
+    "links": [
+      {
+        "label": "Walmart",
+        "url": "https://www.walmart.com/ip/17660766825",
+        "format": "Hardcover"
+      },
+      {
+        "label": "Walmart",
+        "url": "https://www.walmart.com/ip/17745058007",
+        "format": "Paperback"
+      },
+      {
+        "label": "ThriftBooks",
+        "url": "https://www.thriftbooks.com/w/37_michael-andrew-lambert/56715420/"
+      }
+    ]
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/71trWe0R3wL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0DW3SSRW8"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0DVWVBSTJ"
+      }
+    ],
+    "title": "Inktober 2024: A Journey Through Perspective",
+    "category": "Art",
+    "description": "Inktober drawings from 2024, gathered around the theme of perspective.",
+    "links": [
+      {
+        "label": "Walmart",
+        "url": "https://www.walmart.com/ip/15179162428",
+        "format": "Hardcover"
+      },
+      {
+        "label": "ThriftBooks",
+        "url": "https://www.thriftbooks.com/w/inktober-2024-a-journey-through-perspective_michael-andrew-lambert_3ichael-7ambert/54770660/"
+      }
+    ]
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/81NAjWMC85L._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0DF43TZLN"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0DF43TZB9"
+      }
+    ],
+    "title": "The Book Of Life",
+    "category": "Books",
+    "links": [
+      {
+        "label": "Walmart",
+        "url": "https://www.walmart.com/ip/10300367153",
+        "format": "Hardcover"
+      },
+      {
+        "label": "Walmart",
+        "url": "https://www.walmart.com/ip/10310555955",
+        "format": "Paperback"
+      }
+    ]
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/71cvmVNvNaL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0DKL1DP2N"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0DKL1S3SJ"
+      }
+    ],
+    "title": "The Artwork of 3ichael 7ambert: Volumes 4, 5 & 6",
+    "category": "Art",
+    "links": [
+      {
+        "label": "Walmart",
+        "url": "https://www.walmart.com/ip/13489713611",
+        "format": "Hardcover"
+      }
+    ]
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/71+NPCQzpqL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0DKKTVTR2"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0DKKZHZNC"
+      }
+    ],
+    "title": "The Artwork of 3ichael 7ambert: Volumes 1, 2, & 3",
+    "category": "Art"
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/613wwe05B-L._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0DK615YMD"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0DK62FFSZ"
+      }
+    ],
+    "title": "The Artwork of 3ichael 7ambert: Volumes 1, 2, 3, 4, 5, & 6",
+    "category": "Art"
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/617NHFLrfBL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0DJWVW224"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0DJWWR6K4"
+      }
+    ],
+    "title": "The Artwork of 3ichael 7ambert: The Complete Collection",
+    "category": "Art"
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/71qxrBCw2wL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0DJRNT29T"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0DJRR1PR3"
+      }
+    ],
+    "title": "The Artwork of 3ichael 7ambert: Volumes III & IV",
+    "category": "Art",
+    "links": [
+      {
+        "label": "Walmart",
+        "url": "https://www.walmart.com/ip/13110257203",
+        "format": "Hardcover"
+      }
+    ]
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/71j+F8VHlEL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0DJRPTPM7"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0DJRPDMYN"
+      }
+    ],
+    "title": "The Artwork of 3ichael 7ambert: Volumes V & VI",
+    "category": "Art"
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/612Jl+gsnhL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "1088190383"
+      },
+      {
+        "format": "Paperback",
+        "id": "1088076424"
+      }
+    ],
+    "title": "The Artwork of 3ichael 7ambert: Volumes I & II",
+    "category": "Art",
+    "links": [
+      {
+        "label": "ThriftBooks",
+        "url": "https://www.thriftbooks.com/w/the-artwork-of-3ichael-7ambert-volumes-i--ii_michael-andrew-lambert/53892762/"
+      },
+      {
+        "label": "ThriftBooks",
+        "url": "https://www.thriftbooks.com/w/the-artwork-of-3ichael-7ambert-volumes-i--ii_michael-andrew-lambert/53896615/"
+      }
+    ]
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/71wtFDT-zvL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Paperback",
+        "id": "B0DHT1BBQ3"
+      }
+    ],
+    "title": "The Artwork of 3ichael 7ambert: Volume VI",
+    "category": "Art"
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/51YNVLb93QL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0DG1RZD44"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0DG1DK4QY"
+      }
+    ],
+    "title": "The Roman and Greek Imprint: Shaping the Modern World",
+    "category": "Business & history",
+    "description": "A study of the influence of Greek and Roman institutions and ideas on the modern world."
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/71lShujieRL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Hardcover",
+        "id": "B0DFB441HT"
+      },
+      {
+        "format": "Paperback",
+        "id": "B0DFB8KZBH"
+      }
+    ],
+    "title": "The Artwork of 3ichael 7ambert: Volume II",
+    "category": "Art"
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/71YRt0FsFeL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Paperback",
+        "id": "B0D8MV1R4V"
+      }
+    ],
+    "title": "Spread Love Like Wildfire: Sheet Music and Guitar Tablature",
+    "category": "Music",
+    "description": "Sheet music and guitar tablature for Spread Love Like Wildfire."
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/71QEBwQCLOL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Paperback",
+        "id": "B0D4SW2Z8N"
+      }
+    ],
+    "title": "Plastic Photography: In My Own World",
+    "category": "Photography",
+    "links": [
+      {
+        "label": "Walmart",
+        "url": "https://www.walmart.com/ip/5763185433",
+        "format": "Paperback"
+      }
+    ]
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/51+gqxYRKML._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Paperback",
+        "id": "B0D288K4B2"
+      }
+    ],
+    "title": "Inktober 2023",
+    "category": "Art"
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/81E3qNtXUpL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Paperback",
+        "id": "B0CYHXV2J9"
+      }
+    ],
+    "title": "Plastic Photography: 2k23 Seattle's Safari",
+    "category": "Photography",
+    "description": "A Seattle collection in the Plastic Photography series."
+  },
+  {
+    "cover": "https://m.media-amazon.com/images/I/51St646-CeL._AC_CR0%2C0%2C0%2C0_SY315_.jpg",
+    "editions": [
+      {
+        "format": "Paperback",
+        "id": "1088184189"
+      }
+    ],
+    "title": "Memorandum in a Cruet: Tears of Resilience",
+    "category": "Poetry",
+    "slug": "memorandum-in-a-cruet-tears-of-resilience",
+    "links": [
+      {
+        "label": "ThriftBooks",
+        "url": "https://www.thriftbooks.com/w/memorandum-in-a-cruet-tears-of-resilience_michael-andrew-lambert/39793622/"
+      }
+    ]
+  }
+]
