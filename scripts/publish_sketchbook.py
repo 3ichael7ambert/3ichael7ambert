@@ -180,6 +180,7 @@ def publish_rockets_epk(output, css):
         '<section><h2>Radio</h2><p>Mondosonic featured “Cityscape Catalysm” on its Instrumental channel. '
         f'<a href="{MONDOSONIC_INSTRUMENTAL}">Listen to Mondosonic Instrumental</a>.</p></section>'
         '<section><h2>Media and contact</h2>'
+        '<p><a href="https://www.darkfaery-subculture.com/a-rockets-intensity-building-worlds-out-of-sound-an-interview-with-michael-lambert/">Darkfaery Subculture Magazine: Building Worlds Out of Sound</a> — an interview on A Rocket’s Intensity and game soundtracks.</p>'
         f'<p><a href="{artwork}" download="a-rockets-intensity-artwork.webp">Download artist artwork (WebP)</a></p>'
         f'<p>For interviews, airplay, and media assets, email <a href="{contact}">mlambertbusiness@gmail.com</a>.</p>'
         f'<p>{profiles}</p><p><a href="{ROCKETS_MUSIC_PATH}">Explore the full listening room</a></p></section>',
