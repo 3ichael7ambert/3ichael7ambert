@@ -1,0 +1,63 @@
+{
+  "brushes": [
+    {
+      "name": "Anatomy Brushes",
+      "description": "Linework, skeletal and muscle brushes for figure drawing. The demo shows studies of skulls, bones, hands, feet and muscle groups.",
+      "links": {"Gumroad": "https://3ichael7ambert.gumroad.com/l/Anatomy", "itch.io": "https://3ichael7ambert.itch.io/anatomy-brushes"}
+    },
+    {
+      "name": "Full Pack – Anatomy, Alien, Outerspace Brushes",
+      "description": "The expanded set adds alien and outer-space material to the anatomy theme. Etsy lists the download as Adobe Brush (.abr) files for use in apps that import that format.",
+      "links": {"Etsy": "https://www.etsy.com/listing/1598416161/full-pack-anatomy-alien-outerspace"}
+    }
+  ],
+  "sound_collections": [
+    {
+      "name": "599+ Soundfont Collection",
+      "description": "Two archives, one for SF2 sound banks and one for DirectWave instruments. The itch.io listing shows both filenames and download sizes.",
+      "links": {"itch.io": "https://3ichael7ambert.itch.io/599-soundfont-collection", "Etsy": "https://www.etsy.com/listing/1597190841/599-soundfont-collection"}
+    },
+    {
+      "name": "The Complete Collection of SoundFonts",
+      "description": "A Gumroad collection covering beatbox, jazz scat, a cappella and video-game sound banks. The store lists the available editions and files.",
+      "links": {"Gumroad": "https://3ichael7ambert.gumroad.com/l/ybhjDL"}
+    },
+    {
+      "name": "599 Instruments for FL Studio Mobile (And FL Studio)",
+      "description": "A ZIP with 599 instruments, including beatbox, scat, whistles, vocal and digital sounds. Gumroad links to a separate SoundFont edition.",
+      "links": {"Gumroad": "https://3ichael7ambert.gumroad.com/l/lUnkp"}
+    },
+    {
+      "name": "3ichael 7ambert SoundFont Collection",
+      "description": "An additional collection listed in SoundFont 2 (.sf2) format.",
+      "links": {"Gumroad": "https://3ichael7ambert.gumroad.com/l/QMcMR"}
+    }
+  ],
+  "sound_sets": [
+    {"name": "Jazz Scatt SoundFonts", "description": "Jazz scat vocal banks.", "links": {"Gumroad": "https://3ichael7ambert.gumroad.com/l/qXdaT"}},
+    {"name": "Scat Collection 37 SoundFont", "description": "Jazz scat and beatbox sounds.", "links": {"Gumroad": "https://3ichael7ambert.gumroad.com/l/UVnkTk"}},
+    {"name": "Telephone SoundFont", "description": "A bank built around telephone sounds.", "links": {"Gumroad": "https://3ichael7ambert.gumroad.com/l/qsERk"}},
+    {"name": "Industrial Drums SoundFont", "description": "Drums for metal and industrial production.", "links": {"Gumroad": "https://3ichael7ambert.gumroad.com/l/emqwR"}},
+    {"name": "Hiphop SoundFont", "description": "Hip-hop drums and effects.", "links": {"Gumroad": "https://3ichael7ambert.gumroad.com/l/FtqpT"}}
+  ],
+  "sound_archive": [
+    ["Super Mario Bros SoundFont", "IfPbX"],
+    ["Windows 98 SoundFont", "LDjha"],
+    ["Sum 41 SoundFont", "ExziXZ"],
+    ["Homer Simpson SoundFont", "gnatn"],
+    ["Goku SoundFont", "yQzbK"],
+    ["Pikachu SoundFont", "zhWkj"],
+    ["Blink 182, Angels & Airwaves, +44, and Box Car Racer Soundfont", "rGkte"]
+  ],
+  "fonts": [
+    {"name": "Balloons", "file": "Balloons.ttf", "style": "Round cartoon outlines with little balloon ties.", "fontspace": "balloons-font-f19608", "dafont": "balloons"},
+    {"name": "Furry", "file": "Furry-ME4e.ttf", "style": "Display letters edged with wisps and fine texture.", "fontspace": "furry-font-f20656"},
+    {"name": "Hardstyle", "file": "Hardstyle.ttf", "style": "Thin, angular handwriting with open geometric shapes.", "fontspace": "hardstyle-font-f19519", "dafont": "hardstyle"},
+    {"name": "Ring", "file": "Ring-8yYZ.ttf", "style": "Curving display letters with little rings at the stroke ends.", "fontspace": "ring-font-f19549"},
+    {"name": "SpazAttack", "file": "Spazattack-rWOO.ttf", "style": "Rough display lettering built from layers of scribbled marks.", "fontspace": "spazattack-font-f20655"},
+    {"name": "Squibbles", "file": "Squibbles.ttf", "style": "Loose outlined letters with rounded, uneven contours.", "fontspace": "squibbles-font-f19518", "dafont": "squibbles"},
+    {"name": "Stick Figures", "file": "StickFigures.ttf", "style": "Little figures bend and pose to form the letters.", "fontspace": "stick-figures-font-f19491", "dafont": "stick-figures"},
+    {"name": "Stripe", "file": "Stripe-YK1j.ttf", "style": "Bold display letters broken up by rough diagonal stripes.", "fontspace": "stripe-font-f20654"},
+    {"name": "Tryptic", "file": "Tryptic.ttf", "style": "Angular forms crossed by sharp, overlapping linework.", "fontspace": "tryptic-font-f19678", "dafont": "tryptic"}
+  ]
+}

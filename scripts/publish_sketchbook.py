@@ -15,6 +15,7 @@ from publish_worlds import install_worlds
 from publish_reading_guide import install_reading_guide
 from publish_releases import install_discography
 from publish_books import BOOK_FEED, install_books
+from publish_creative_tools import BRUSHES, FONTS, MEDIA, SOUNDFONTS, TOOLS, install_creative_tools
 from publish_portfolio import install_portfolio
 from publish_press import install_press
 from publish_journal import FEED, install_journal
@@ -26,10 +27,11 @@ AUTHOR = 'Michael Andrew Lambert Jr.'
 BYLINE = '3ichael 7ambert'
 PROFILE = ORIGIN + '/#michael-lambert'
 PORTRAIT = '/assets/media/identity-480.webp'
+DEFAULT_SHARE = MEDIA + 'sketchbook-share.jpg'
 SITEMAP_NS = 'http://www.sitemaps.org/schemas/sitemap/0.9'
 VIDEO_NS = 'http://www.google.com/schemas/sitemap-video/1.1'
 HOME_DESCRIPTION = ('The living sketchbook of Michael Andrew Lambert Jr. (3ichael 7ambert). '
-                    'Explore original art, photography, books, music visualizers, game design and software.')
+                    'Explore art, photography, books, music, games, brushes, SoundFonts and original typefaces.')
 CHAPTERS = (
     ('introduction', 'Cover'),
     ('design', 'Art & photography'),
@@ -41,7 +43,7 @@ CHAPTERS = (
     ('contact', 'Contact'),
 )
 FOLIOS = (('/explore/', 'Explore'), ('/art/', 'Art'), ('/play/', 'Play'), ('/books/', 'Books'),
-          ('/worlds/', 'Worlds'), ('/music/', 'Music'), ('/store/', 'Shop'),
+          ('/worlds/', 'Worlds'), ('/music/', 'Music'), (TOOLS, 'Creative tools'), ('/store/', 'Shop'),
           ('/journal/', 'Journal'), ('/about/', 'About'), ('/press/', 'Press'), ('/skills/', 'Skills'), ('/work/', 'Work with me'))
 BOOK_SUMMARIES = {
     'book-2': 'A collection of poems and reflections by 3ichael 7ambert.',
@@ -68,20 +70,32 @@ def nav(items):
     return ''.join(f'<a href="{escape(url, quote=True)}">{escape(label)}</a>' for url, label in items)
 
 
-def canonical_meta(title, description, path, image=PORTRAIT):
+def seo_fields(title, description, path, image=DEFAULT_SHARE, image_alt=None):
     address = ORIGIN + path
     image_url = image if image.startswith('https://') else ORIGIN + image
     fields = [('description', description), ('og:type', 'website'), ('og:site_name', BYLINE),
               ('og:title', title), ('og:description', description), ('og:url', address),
-              ('og:image', image_url), ('twitter:card', 'summary_large_image')]
+              ('og:image', image_url), ('robots', 'max-image-preview:large'),
+              ('twitter:card', 'summary_large_image'), ('twitter:title', title),
+              ('twitter:description', description), ('twitter:image', image_url)]
+    if image == DEFAULT_SHARE:
+        image_alt = 'A living sketchbook by 3ichael 7ambert, with an original color illustration'
+    if image_alt:
+        fields.extend((('og:image:alt', image_alt), ('twitter:image:alt', image_alt)))
+    if image.startswith(MEDIA) and image.endswith('-share.jpg'):
+        fields.extend((('og:image:width', '1200'), ('og:image:height', '630'), ('og:image:type', 'image/jpeg')))
+    return fields
+
+
+def canonical_meta(title, description, path, image, image_alt):
     tags = ''.join(
         f'<meta {"property" if key.startswith("og:") else "name"}="{key}" content="{escape(value, quote=True)}">'
-        for key, value in fields
+        for key, value in seo_fields(title, description, path, image, image_alt)
     )
-    return f'<link rel="canonical" href="{address}">{tags}'
+    return f'<link rel="canonical" href="{ORIGIN}{path}">{tags}'
 
 
-def page(output, path, title, description, body, css, *, image=PORTRAIT, kind='folio', schema=None):
+def page(output, path, title, description, body, css, *, image=DEFAULT_SHARE, image_alt=None, kind='folio', schema=None):
     full_title = f'{title} | {BYLINE}'
     structured = f'<script type="application/ld+json">{markup(schema)}</script>' if schema else ''
     shared_sheet = '' if css.startswith('/assets/sketchbook.css') else '<link rel="stylesheet" href="/assets/sketchbook.css">'
@@ -95,7 +109,7 @@ def page(output, path, title, description, body, css, *, image=PORTRAIT, kind='f
     studio_js = versioned(output, 'studio.js')
     document = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>{escape(full_title)}</title>{canonical_meta(full_title, description, path, image)}
+<title>{escape(full_title)}</title>{canonical_meta(full_title, description, path, image, image_alt)}
 <link rel="alternate" type="application/rss+xml" title="Michael Lambert · Studio Journal" href="{ORIGIN}{FEED}">{books_feed}
 <link rel="icon" href="{PORTRAIT}"><link rel="stylesheet" href="/assets/site.css">
 {shared_sheet}<link rel="stylesheet" href="{css}"><link rel="stylesheet" href="{studio_css}">
@@ -265,8 +279,7 @@ def decorate_home(output, css, script):
     soup = BeautifulSoup(homepage.read_text(encoding='utf-8'), 'html.parser')
     title = 'Michael Lambert (3ichael 7ambert) | Art, Books, Music & Games'
     soup.title.string = title
-    for name, value in [('description', HOME_DESCRIPTION), ('og:title', title), ('og:description', HOME_DESCRIPTION),
-                        ('og:url', ORIGIN + '/'), ('og:site_name', BYLINE), ('twitter:card', 'summary_large_image')]:
+    for name, value in seo_fields(title, HOME_DESCRIPTION, '/'):
         attribute = 'property' if name.startswith('og:') else 'name'
         tag = soup.head.find('meta', attrs={attribute: name})
         if tag is None:
@@ -283,7 +296,9 @@ def decorate_home(output, css, script):
             'jobTitle': ['Multimedia artist', 'Author', 'Music producer', 'Software developer'],
             'sameAs': ['https://github.com/3ichael7ambert', 'https://www.behance.net/3ichael7ambert',
                        'https://www.youtube.com/arocketsintensity', 'https://www.amazon.com/author/3ichael7ambert',
-                       'https://www.redbubble.com/people/OdonisOrphane/shop'],
+                       'https://www.redbubble.com/people/OdonisOrphane/shop',
+                       'https://www.fontspace.com/3ichael-7ambert', 'https://www.dafont.com/3ichael-7ambert.d5488',
+                       'https://3ichael7ambert.itch.io/', 'https://3ichael7ambert.gumroad.com/'],
         },
     })
     soup.head.append(schema)
@@ -330,6 +345,7 @@ def decorate_home(output, css, script):
     soup.select_one('.section-nav a[href="/about/"]').string = 'About'
     soup.select_one('.section-nav a[href="#design"]')['href'] = '/art/'
     soup.select_one('.section-nav a[href="#music"]').string = 'Music & visualizers'
+    soup.select_one('.section-nav a[href="#clothing"]').insert_before(link_element(soup, TOOLS, 'Creative tools'))
     artist_links = soup.select_one('#arocketsintensity [aria-label="Artist profiles"]')
     artist_links.insert(0, link_element(soup, ROCKETS_MUSIC_PATH, 'Full artist page', 'text-link'))
     artist_links.insert(1, link_element(soup, ROCKETS_EPK_PATH, 'Electronic press kit', 'text-link'))
@@ -359,6 +375,10 @@ def decorate_home(output, css, script):
         paragraph.append(link_element(soup, url, label, 'button'))
         chapter = soup.find(id=chapter_id)
         (chapter.select_one('.section-heading') or chapter.find('h2')).insert_after(paragraph)
+    tool_links = soup.new_tag('p', attrs={'class': 'section-links'})
+    for url, label in ((BRUSHES, 'Photoshop brushes'), (SOUNDFONTS, 'SoundFonts'), (FONTS, 'Original fonts')):
+        tool_links.append(link_element(soup, url, label, 'text-link'))
+    soup.select_one('#clothing .section-heading').insert_after(tool_links)
     games = soup.select_one('#games .project-grid')
     if games:
         xero = next((card for card in games.find_all('article', recursive=False)
@@ -418,6 +438,11 @@ def publish_video(output, css, video, parent, parent_label):
         raise ValueError(f'Invalid video ID in {video["title"]}')
     video['thumbnail'] = f'https://i.ytimg.com/vi/{video["id"]}/hqdefault.jpg'
     video['embed'] = f'https://www.youtube-nocookie.com/embed/{video["id"]}'
+    schema = None
+    if video.get('published'):
+        schema = {'@context': 'https://schema.org', '@type': 'VideoObject',
+                  'name': video['title'], 'description': video['description'],
+                  'thumbnailUrl': video['thumbnail'], 'uploadDate': video['published'], 'embedUrl': video['embed']}
     title = escape(video['title'], quote=True)
     page(output, video['address'], video['title'], video['description'],
          f'<p><a href="{parent}">← {escape(parent_label)}</a></p><h1>{title}</h1>'
@@ -427,7 +452,7 @@ def publish_video(output, css, video, parent, parent_label):
          'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>'
          f'<p class="page-intro">{escape(video["description"])}</p>'
          f'<a href="https://www.youtube.com/watch?v={video["id"]}">Watch on YouTube ↗</a>', css,
-         image=video['thumbnail'], kind='watch')
+         image=video['thumbnail'], kind='watch', schema=schema)
 
 
 def install_sketchbook(root, output):
@@ -436,6 +461,7 @@ def install_sketchbook(root, output):
     css = versioned(output, 'sketchbook.css')
     decorate_home(output, css, versioned(output, 'sketchbook.js'))
     routes = ['/']
+    routes.extend(install_creative_tools(root, output, page, versioned, ORIGIN, PROFILE))
     routes.extend(install_books(root, output, page, css, ORIGIN, AUTHOR, PROFILE, BOOK_SUMMARIES))
     routes.append(install_reading_guide(output, css, page))
 
@@ -461,7 +487,8 @@ def install_sketchbook(root, output):
          f'<p><a class="button" href="{ROCKETS_MUSIC_PATH}">Listen to A Rocket’s Intensity</a></p>'
          '<p class="page-turn"><a href="/music/discography/">Explore the selected discography</a><a href="https://open.spotify.com/artist/0rWENRqbBZZK4RxUu8Q7CP">A Rocket’s Intensity on Spotify</a>'
          '<a href="https://music.apple.com/us/artist/3ichael-7ambert/653323466">3ichael 7ambert on Apple Music</a>'
-         '<a href="https://drunkyeti.itch.io/ar3na-foosball-soundtrack">AR3NA Foosball soundtrack</a></p>'
+         '<a href="https://drunkyeti.itch.io/ar3na-foosball-soundtrack">AR3NA Foosball soundtrack</a>'
+         f'<a href="{SOUNDFONTS}">SoundFonts &amp; FL Studio instruments</a></p>'
          '<h2>Releases and listening</h2><div class="release-grid studio-cards">'
          + featured_cards(output, 'music', feature_music) +
          f'</div><h2>Watch</h2><div class="release-grid">{video_cards(videos)}</div>', css)

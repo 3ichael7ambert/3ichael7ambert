@@ -6,6 +6,7 @@ from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
 from bs4 import BeautifulSoup
+from publish_creative_tools import TOOLS
 
 
 def theme_control():
@@ -93,10 +94,11 @@ def install_studio(root, output, page, css, versioned):
          '</div><p><a href="/#games">Browse the complete games and tools catalog →</a></p>'
          f'<script defer src="{versioned(output, "sketch-run.js")}"></script>', css)
     page(output, '/store/', 'Prints, apparel and digital work',
-         'Find art prints, wearables, games, tools, and books from 3ichael 7ambert.',
+         'Find art prints, wearables, games, Photoshop brushes, SoundFonts, fonts and books from 3ichael 7ambert.',
          '<div class="studio-band"><h1>Shop the work</h1><p class="page-intro">Find the drawings, photographs, '
          'and patterns as prints, apparel, illustrated books, and digital releases.</p>'
-         '<a href="/art/?medium=Apparel#archive">See Alieno Apparel designs →</a></div>'
+         '<div class="page-turn"><a href="/art/?medium=Apparel#archive">See Alieno Apparel designs →</a>'
+         f'<a href="{TOOLS}">Browse brushes, SoundFonts and fonts →</a></div></div>'
          + printful_catalog() +
          '<section class="studio-band" aria-labelledby="redbubble-heading">'
          '<h2 id="redbubble-heading">Odonis Orphane on Redbubble</h2>'

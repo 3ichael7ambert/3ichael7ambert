@@ -199,7 +199,8 @@ def install_portfolio(root, output, page, versioned, video_cards, videos, publis
     for video in motion_archive:
         slug = re.sub(r'[^a-z0-9]+', '-', video['title'].lower()).strip('-')[:75].rstrip('-')
         video['address'] = f'/art/motion/watch/{slug}-{video["id"]}/'
-        video['description'] = f'{video["title"]}, from the {video["format"].lower()} portfolio of {video["credit"]}.'
+        video['title'] = video.get('display_title', video['title'])
+        video.setdefault('description', f'{video["title"]}, from the {video["format"].lower()} portfolio of {video["credit"]}.')
         publish_video(output, art_css, video, '/art/motion/', 'Cinematography & motion')
     motion.extend(motion_archive)
     collections = (
