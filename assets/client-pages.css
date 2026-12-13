@@ -1,0 +1,21 @@
+.client-hero { display:grid;grid-template-columns:minmax(0,1fr) minmax(10rem,.42fr);gap:clamp(1.2rem,4vw,3rem);align-items:center }
+.client-hero img { display:block;width:100%;max-height:21rem;object-fit:cover;object-position:center 35%;border-radius:var(--radius) }
+.client-actions { display:flex;align-items:center;flex-wrap:wrap;gap:.75rem 1.15rem;margin-block:1rem 0 }
+.client-services .release-card { display:flex;flex-direction:column;align-items:start }
+.client-services .release-card p { flex:1 }
+.contact-layout { display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(1.2rem,4vw,2.5rem);align-items:start }
+.contact-details { overflow-wrap:anywhere }
+.contact-details a { display:inline-flex;align-items:center;min-height:44px }
+.contact-form { display:grid;gap:1rem;min-width:0 }
+.contact-form h2,.contact-form p { margin:0 }
+.contact-fields { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem }
+.contact-form label { display:grid;align-content:start;gap:.3rem;font-weight:650 }
+.contact-form :is(input,select,textarea) { width:100%;min-height:46px;padding:.65rem;border:1px solid var(--line);border-radius:.4rem;background:var(--surface);color:var(--ink);font:inherit }
+.contact-form textarea { resize:vertical }
+.contact-form .button { justify-self:start;cursor:pointer }
+.contact-note { font-size:.94rem }
+@media (max-width:720px) {
+  .client-hero,.contact-layout { grid-template-columns:1fr }
+  .client-hero img { max-height:16rem;object-position:center 37% }
+}
+@media (max-width:430px) { .contact-fields { grid-template-columns:1fr } }

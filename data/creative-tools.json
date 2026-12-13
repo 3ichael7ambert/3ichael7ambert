@@ -49,6 +49,18 @@
     ["Pikachu SoundFont", "zhWkj"],
     ["Blink 182, Angels & Airwaves, +44, and Box Car Racer Soundfont", "rGkte"]
   ],
+  "green_screen": [
+    {
+      "name": "Birds Green Screen Footage",
+      "description": "The original 12-minute, 720p MP4 is available on Gumroad. The preview uses a public blue-screen still from the listing.",
+      "links": {"Gumroad": "https://3ichael7ambert.gumroad.com/l/gRorE"}
+    },
+    {
+      "name": "Instrumental performance green screens",
+      "description": "4K guitar and bass performance footage shot against green. See the Gumroad listing for available versions and licensing.",
+      "links": {"Gumroad": "https://3ichael7ambert.gumroad.com/l/fCuwc"}
+    }
+  ],
   "fonts": [
     {"name": "Balloons", "file": "Balloons.ttf", "style": "Round cartoon outlines with little balloon ties.", "fontspace": "balloons-font-f19608", "dafont": "balloons"},
     {"name": "Furry", "file": "Furry-ME4e.ttf", "style": "Display letters edged with wisps and fine texture.", "fontspace": "furry-font-f20656"},

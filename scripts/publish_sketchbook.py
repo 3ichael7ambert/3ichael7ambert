@@ -9,13 +9,13 @@ import xml.etree.ElementTree as ET
 
 from bs4 import BeautifulSoup
 
-from publish_client_pages import install_client_pages
+from publish_client_pages import CONTACT, EMAIL, WORK, install_client_pages
 from publish_tours import install_tours
 from publish_worlds import install_worlds
 from publish_reading_guide import install_reading_guide
 from publish_releases import install_discography
 from publish_books import BOOK_FEED, install_books
-from publish_creative_tools import BRUSHES, FONTS, MEDIA, SOUNDFONTS, TOOLS, install_creative_tools
+from publish_creative_tools import BRUSHES, FONTS, GREEN_SCREEN, MEDIA, SOUNDFONTS, TOOLS, install_creative_tools
 from publish_portfolio import install_portfolio
 from publish_press import install_press
 from publish_journal import FEED, install_journal
@@ -31,7 +31,7 @@ DEFAULT_SHARE = MEDIA + 'sketchbook-share.jpg'
 SITEMAP_NS = 'http://www.sitemaps.org/schemas/sitemap/0.9'
 VIDEO_NS = 'http://www.google.com/schemas/sitemap-video/1.1'
 HOME_DESCRIPTION = ('The living sketchbook of Michael Andrew Lambert Jr. (3ichael 7ambert). '
-                    'Explore art, photography, books, music, games, brushes, SoundFonts and original typefaces.')
+                    'Explore art, books, music, games, creative tools and professional services.')
 CHAPTERS = (
     ('introduction', 'Cover'),
     ('design', 'Art & photography'),
@@ -44,7 +44,8 @@ CHAPTERS = (
 )
 FOLIOS = (('/explore/', 'Explore'), ('/art/', 'Art'), ('/play/', 'Play'), ('/books/', 'Books'),
           ('/worlds/', 'Worlds'), ('/music/', 'Music'), (TOOLS, 'Creative tools'), ('/store/', 'Shop'),
-          ('/journal/', 'Journal'), ('/about/', 'About'), ('/press/', 'Press'), ('/skills/', 'Skills'), ('/work/', 'Work with me'))
+          ('/journal/', 'Journal'), ('/about/', 'About'), ('/press/', 'Press'), ('/skills/', 'Skills'),
+          (WORK, 'Services'), (CONTACT, 'Contact'))
 BOOK_SUMMARIES = {
     'book-2': 'A collection of poems and reflections by 3ichael 7ambert.',
     'book-6': 'Drawings from the 2023 Inktober project, gathered in a single illustrated volume.',
@@ -95,7 +96,8 @@ def canonical_meta(title, description, path, image, image_alt):
     return f'<link rel="canonical" href="{ORIGIN}{path}">{tags}'
 
 
-def page(output, path, title, description, body, css, *, image=DEFAULT_SHARE, image_alt=None, kind='folio', schema=None):
+def page(output, path, title, description, body, css, *, image=DEFAULT_SHARE, image_alt=None, kind='folio',
+         schema=None, indexable=True):
     full_title = f'{title} | {BYLINE}'
     structured = f'<script type="application/ld+json">{markup(schema)}</script>' if schema else ''
     shared_sheet = '' if css.startswith('/assets/sketchbook.css') else '<link rel="stylesheet" href="/assets/sketchbook.css">'
@@ -107,9 +109,12 @@ def page(output, path, title, description, body, css, *, image=DEFAULT_SHARE, im
                   f'href="{ORIGIN}{BOOK_FEED}">') if path.startswith('/books/') else ''
     studio_css = versioned(output, 'studio.css')
     studio_js = versioned(output, 'studio.js')
+    metadata = canonical_meta(full_title, description, path, image, image_alt)
+    if not indexable:
+        metadata = metadata.replace('content="max-image-preview:large"', 'content="noindex,follow"')
     document = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>{escape(full_title)}</title>{canonical_meta(full_title, description, path, image, image_alt)}
+<title>{escape(full_title)}</title>{metadata}
 <link rel="alternate" type="application/rss+xml" title="Michael Lambert · Studio Journal" href="{ORIGIN}{FEED}">{books_feed}
 <link rel="icon" href="{PORTRAIT}"><link rel="stylesheet" href="/assets/site.css">
 {shared_sheet}<link rel="stylesheet" href="{css}"><link rel="stylesheet" href="{studio_css}">
@@ -119,7 +124,7 @@ def page(output, path, title, description, body, css, *, image=DEFAULT_SHARE, im
 <header class="masthead"><a href="/" class="wordmark">3ichael <span>7ambert</span><small>THE LIVING SKETCHBOOK</small></a>{theme_control()}</header>
 <nav class="section-nav" aria-label="Sketchbook chapters">{menu}</nav>
 <main id="main"><article class="chapter">{body}</article></main>
-<footer>{nav((('/', 'Back to the sketchbook'), ('/#contact', 'Contact')))}</footer></body></html>'''
+<footer>{nav((('/', 'Back to the sketchbook'), (CONTACT, 'Contact')))}</footer></body></html>'''
     destination = output / path.strip('/') / 'index.html'
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(document, encoding='utf-8')
@@ -346,6 +351,9 @@ def decorate_home(output, css, script):
     soup.select_one('.section-nav a[href="#design"]')['href'] = '/art/'
     soup.select_one('.section-nav a[href="#music"]').string = 'Music & visualizers'
     soup.select_one('.section-nav a[href="#clothing"]').insert_before(link_element(soup, TOOLS, 'Creative tools'))
+    contact_link = soup.select_one('.section-nav a[href="#contact"]')
+    contact_link['href'] = CONTACT
+    contact_link.insert_before(link_element(soup, WORK, 'Services'))
     artist_links = soup.select_one('#arocketsintensity [aria-label="Artist profiles"]')
     artist_links.insert(0, link_element(soup, ROCKETS_MUSIC_PATH, 'Full artist page', 'text-link'))
     artist_links.insert(1, link_element(soup, ROCKETS_EPK_PATH, 'Electronic press kit', 'text-link'))
@@ -375,10 +383,25 @@ def decorate_home(output, css, script):
         paragraph.append(link_element(soup, url, label, 'button'))
         chapter = soup.find(id=chapter_id)
         (chapter.select_one('.section-heading') or chapter.find('h2')).insert_after(paragraph)
-    tool_links = soup.new_tag('p', attrs={'class': 'section-links'})
-    for url, label in ((BRUSHES, 'Photoshop brushes'), (SOUNDFONTS, 'SoundFonts'), (FONTS, 'Original fonts')):
+    tools_showcase = BeautifulSoup(
+        '<section class="studio-band"><h3><a href="/creative-tools/">Creative tools</a></h3>'
+        '<p>Try original typefaces, hear SoundFonts, see Photoshop brushes in use and test a chroma-key preview.</p>'
+        '<div class="section-links"></div></section>', 'html.parser').section
+    tool_links = tools_showcase.div
+    for url, label in ((FONTS, 'Try the fonts'), (SOUNDFONTS, 'Hear the SoundFonts'),
+                       (BRUSHES, 'See the brushes'), (GREEN_SCREEN, 'Try the green-screen preview')):
         tool_links.append(link_element(soup, url, label, 'text-link'))
-    soup.select_one('#clothing .section-heading').insert_after(tool_links)
+    soup.select_one('#clothing .section-heading').insert_after(tools_showcase)
+    services = BeautifulSoup(
+        '<section class="studio-band"><h3><a href="/work/">Services &amp; management</a></h3>'
+        '<p>Web design and SEO, logos and content, artist management and booking, editorial outreach, '
+        'book publishing support, and illustrated portraits.</p></section>', 'html.parser').section
+    soup.select_one('#background h2').insert_after(services)
+    contact_chapter = soup.select_one('#contact')
+    email = contact_chapter.select_one('.contact-link')
+    email['href'] = f'mailto:{EMAIL}'
+    email.string = EMAIL
+    email.insert_before(link_element(soup, CONTACT, 'Send a project inquiry', 'button'))
     games = soup.select_one('#games .project-grid')
     if games:
         xero = next((card for card in games.find_all('article', recursive=False)
@@ -522,8 +545,7 @@ def install_sketchbook(root, output):
     document.head.append(document.new_tag('script', src=versioned(output, 'studio.js'), defer=True))
     document.select_one('header').append(BeautifulSoup(theme_control(), 'html.parser'))
     reader.write_text(str(document), encoding='utf-8')
-    install_client_pages(root, output, css, page)
-    routes.extend(('/work/', '/resume/'))
+    routes.extend(install_client_pages(root, output, page, versioned, ORIGIN, PROFILE))
     routes.extend(install_tours(output, css, page))
     routes.append(install_worlds(root, output, page, versioned))
     routes.extend(install_studio(root, output, page, css, versioned))
