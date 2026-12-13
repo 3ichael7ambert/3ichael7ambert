@@ -11,7 +11,7 @@ CONTACT = '/contact/'
 EMAIL = 'info@3ichael7ambert.com'
 PHONE = '+17203837370'
 PHONE_LABEL = '(720) 383-7370'
-FORM_ACTION = f'https://formsubmit.co/{EMAIL}'
+FORM_ACTION = 'https://shipmyform.com/f/frm_V9xgfJrbK9NBBYMSgSkt'
 SERVICES = (
     ('Web design & development',
      'I design and build responsive portfolio sites, business websites, landing pages and interactive tools. I can also refresh an existing site, improve mobile usability and set up a publishing workflow you can maintain.',
@@ -91,11 +91,11 @@ def install_client_pages(root, output, page, versioned, origin, profile):
          f'<option value="">Choose a topic</option>{topics}<option>Something else</option></select></label>'
          '<label>Your message<textarea name="message" rows="7" minlength="10" maxlength="4000" '
          'placeholder="Tell me what you need and share any relevant links or deadlines." required></textarea></label>'
-         '<input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden>'
+         '<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>'
          '<input type="hidden" name="_subject" value="New inquiry from 3ichael7ambert.com">'
-         f'<input type="hidden" name="_next" value="{origin}{CONTACT}thanks/">'
+         f'<input type="hidden" name="_redirect" value="{origin}{CONTACT}thanks/">'
          '<button class="button" type="submit">Send inquiry</button>'
-         '<p class="contact-note">FormSubmit delivers your inquiry by email and may ask you to complete a spam check.</p></form></div>',
+         '<p class="contact-note">ShipMyForm processes your inquiry so I can reply to the email address you enter.</p></form></div>',
          css, schema=contact_schema)
     page(output, CONTACT + 'thanks/', 'Inquiry submitted', 'Contact form confirmation.',
          '<h1>Thanks for reaching out</h1><p class="page-intro">I’ll use the email you provided to reply.</p>'
