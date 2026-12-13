@@ -28,7 +28,7 @@ def install_press(root, output, page, css):
     release = ('Celebrating Creativity: 3ichael 7ambert Explores the Simplicities '
                'and Complexities of Art in Various Forms')
     page(output, route, 'Press kit and press release archive',
-         'Find 3ichael 7ambert’s artist bio, portrait, media contact and verified copies of the November 2022 MarketersMEDIA press release.',
+         'Read 3ichael 7ambert’s magazine features, including What Fits on a Résumé, and find his artist bio, portrait, media contact and press archive.',
          '<h1>Press kit</h1>'
          '<p class="page-intro">Michael Andrew Lambert Jr. works as 3ichael 7ambert. '
          'He is a Colorado artist, photographer, author, musician and developer whose work '
@@ -42,6 +42,10 @@ def install_press(root, output, page, css):
          '<a href="https://www.instagram.com/deadsexymikey/">Instagram · @deadsexymikey</a></p>'
          f'<ul class="release-list">{portfolio}</ul>'
          '<h2>Magazine features</h2>'
+         '<article class="release-card"><p>Men of the World — Beyond the Silence · Personal essay · '
+         '<time datetime="2026-12-13">December 13, 2026</time></p>'
+         '<h3><a href="https://magazine.kvinc.org/men-of-the-world/michael-lambert-what-fits-on-a-resume/">What Fits on a Résumé</a></h3>'
+         '<p>Michael Lambert reflects on working in Bristol Bay, driving a truck across the country, and making photographs and games. The essay asks what a résumé leaves out about the person behind the work.</p></article>'
          '<article class="release-card"><p>Good Hours · Interview · <time datetime="2026-12-10">December 10, 2026</time></p>'
          '<h3><a href="https://goodhoursmag.com/michael-lambert-art-of-noticing/">What We Walk Past: A Conversation With Photographer Michael Lambert</a></h3>'
          '<p>3ichael 7ambert discusses photographing familiar places in Colorado, pairing wide views with close details, and sequencing botanical photographs in <em>A Season in Small Forms</em>.</p></article>'
