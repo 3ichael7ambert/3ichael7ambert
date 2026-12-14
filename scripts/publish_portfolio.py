@@ -170,6 +170,7 @@ def install_portfolio(root, output, page, versioned, video_cards, videos, publis
          '<nav class="portfolio-links portfolio-landmarks" aria-label="Explore the portfolio">'
          '<a href="/art/motion/">Cinematography &amp; motion</a><a href="/art/panoramas/">360° photography &amp; VR art</a><a href="/art/depth/">3D &amp; depth</a>'
          '<a href="/worlds/">Characters &amp; worlds</a><a href="/books/">Art and photography books</a>'
+         '<a href="/journal/working-close-in-plastic-photography/">Working close in Plastic Photography</a>'
          '<a href="/about/">About the artist</a></nav>'
          '<section aria-labelledby="collection-heading"><h2 id="collection-heading">Browse by medium</h2>'
          f'<div class="portfolio-shelves">{shelves}</div></section>'
