@@ -21,8 +21,14 @@ def install_reader_media(root, output):
 
     for name in ('index.html', 'reader.js', 'reader.css', 'editions.json'):
         shutil.copy2(root / 'reader' / name, output / 'reader' / name)
+    shutil.copytree(root / 'reader/text', output / 'reader/text', dirs_exist_ok=True)
     editions = json.loads((output / 'reader/editions.json').read_text())
     for edition in editions:
+        if edition.get('text'):
+            data = json.loads((output / 'reader/text' / (edition['id'] + '.json')).read_text(encoding='utf8'))
+            if len(data['pages']) != edition['pages'] or not all(data['pages']):
+                raise ValueError('Invalid text edition ' + edition['id'])
+            continue
         pages = output / 'reader/pages' / edition['id']
         for page in range(1, edition['pages'] + 1):
             if not (pages / f'{page}.webp').is_file():

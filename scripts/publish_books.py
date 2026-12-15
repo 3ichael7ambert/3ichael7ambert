@@ -106,15 +106,25 @@ def load_books(root, output, reader_summaries):
         if slug != catalog_slug and catalog_slug in books and slug not in books:
             books[slug] = books.pop(catalog_slug)
             books[slug]['slug'] = slug
-        book = entry(slug, edition['title'], 'Photography')
+        book = entry(slug, edition['title'], edition.get('category', 'Photography'))
         book['reader'] = edition
-        book['description'] = reader_summaries[ident]
+        book['description'] = reader_summaries.get(ident, book['description'])
         if ident in PHOTO_EDITIONS:
             isbn, format_name, book['description'] = PHOTO_EDITIONS[ident]
             add_links(book, [{
                 'label': 'Readings', 'format': format_name,
                 'url': f'https://www.readings.com.au/product/{isbn}/plastic-photography--michael-andrew-lambert--2026--{isbn}',
             }])
+    for slug, links in json.loads((root / 'data/edition-links.json').read_text(encoding='utf8')).items():
+        add_links(books[slug], links)
+    for comic in json.loads((root / 'data/studio-books.json').read_text(encoding='utf8')):
+        ident = comic['id']
+        slug = {'moly-bart-skid':'moly-bart-skid-the-heart-under-the-mountain',
+                'mikeyland':'mikeyland-an-inked-odyssey', 'kingdom-kitty':'kingdom-kitty-the-unwritten-door',
+                'deathwish':'deathwish-therapy'}.get(ident, book_slug(comic['title']))
+        book = entry(slug, comic['title'], 'Comics')
+        book['reader'] = dict(comic, studio=True)
+        book['covers'].insert(0,'https://www.drunkyetistudio.com/comics/reader/covers/' + ident + '.webp')
     return books
 
 
@@ -125,7 +135,7 @@ def route_for(book):
 def cover_for(book):
     if book['covers']:
         return book['covers'][0]
-    if 'reader' in book:
+    if 'reader' in book and not book['reader'].get('text'):
         return f'/reader/pages/{book["reader"]["id"]}/1.webp'
     return ''
 
@@ -159,9 +169,13 @@ def reader_section(book):
         return '', ''
     edition = book['reader']
     ident, pages = edition['id'], edition['pages']
-    url = f'/reader/?book={ident}'
+    url = ('https://www.drunkyetistudio.com/comics' if edition.get('studio') else '') + f'/reader/?book={ident}'
     button = (f'<p><a class="button" href="{url}">Read online</a> '
               f'<span>{pages:,} pages</span></p>')
+    if edition.get('studio'):
+        return button, '<p>This edition opens in the Drunk Yeti comic reader.</p>'
+    if edition.get('text'):
+        return button, '<p>Adjust the type size and jump to a chapter in the reader.</p>'
     preview = ''.join(
         f'<a href="{url}&amp;page={number}"><img src="/reader/pages/{ident}/{number}.webp" '
         f'width="240" height="320" loading="lazy" decoding="async" alt="Read from page {number}">'
@@ -206,7 +220,7 @@ def write_feed(output, books, origin):
         ET.SubElement(item, 'category').text = book['category']
         ET.SubElement(item, 'description').text = book['description'] or f'{book["title"]} by 3ichael 7ambert.'
         if cover := cover_for(book):
-            ET.SubElement(item, f'{{{media}}}thumbnail', url=origin + cover)
+            ET.SubElement(item, f'{{{media}}}thumbnail', url=cover if cover.startswith('https:') else origin + cover)
     ET.ElementTree(rss).write(output / BOOK_FEED.lstrip('/'), encoding='utf-8', xml_declaration=True)
 
 
@@ -225,7 +239,7 @@ def install_books(root, output, page, css, origin, author, author_id, reader_sum
                   'genre': book['category'], 'description': description, 'url': origin + route,
                   'author': {'@type': 'Person', '@id': author_id, 'name': author}}
         if cover:
-            schema['image'] = origin + cover
+            schema['image'] = cover if cover.startswith('https:') else origin + cover
         if 'reader' in book:
             schema['numberOfPages'] = book['reader']['pages']
         cover_markup = cover_image(book)
@@ -241,10 +255,11 @@ def install_books(root, output, page, css, origin, author, author_id, reader_sum
         page(output, route, book['title'], description,
              f'<p><a href="/books/">← Bookshelf</a></p><h1>{title}</h1>'
              f'{spread}{preview}{cover_gallery}{related_links(book, books)}', css,
-             schema=schema, **({'image': cover} if cover else {}))
+             schema=schema, **({'image': cover} if cover.startswith('/') else {}))
         readable = ' · Read online' if 'reader' in book else ''
+        ident = book.get('reader', {}).get('id', '')
         cards.append(
-            f'<a class="edition-card" data-release-card data-shelf="{category}" '
+            f'<a data-edition="{ident}" class="edition-card" data-release-card data-shelf="{category}" '
             f'data-readable="{str(bool(read)).lower()}" href="{route}">{cover_image(book, card=True)}'
             f'<span>{title}</span><small>{category}{readable}</small></a>'
         )
@@ -260,6 +275,14 @@ def install_books(root, output, page, css, origin, author, author_id, reader_sum
          f'<a href="{BOOK_FEED}">Subscribe to books RSS</a>'
          f'<a href="{AMAZON_AUTHOR}">Amazon author page</a>'
          '<a href="https://www.hoopladigital.com/publisher/3ichael-7ambert/10216095048/titles">Hoopla library catalog</a></nav>'
+         '<details class="books-elsewhere"><summary>More booksellers and libraries</summary><nav class="book-catalog-nav">'
+         '<a href="https://www.goodreads.com/author/list/40770710.Michael_Andrew_Lambert">Goodreads</a>'
+         '<a href="https://www.foyles.co.uk/author/4166670/3ichael-7ambert">Foyles</a>'
+         '<a href="https://www.thriftbooks.com/a/michael-andrew-lambert/6908025/">ThriftBooks</a>'
+         '<a href="https://www.abebooks.com/book-search/author/michael-andrew-lambert/">AbeBooks</a>'
+         '<a href="https://www.thenile.com.au/author/michael-andrew-lambert">The Nile</a>'
+         '<a href="https://www.buscalibre.us/libros/autor/michael-andrew-lambert">Buscalibre</a>'
+         '</nav></details><div class="resume-book" hidden></div>'
          '<div class="book-filters" data-book-filters hidden>'
          '<label>Find a book <input type="search" data-release-search></label>'
          f'<label>Subject <select data-book-shelf><option value="">All subjects</option>{options}</select></label>'

@@ -37,3 +37,21 @@
   shelf.addEventListener('change', filterBooks);
   readable.addEventListener('change', filterBooks);
 })();
+(() => {
+  const spot = document.querySelector('.resume-book');
+  if (!spot) return;
+  window.addEventListener('pageshow', () => {
+    try {
+      const id = localStorage.getItem('last-edition');
+      const card = [...document.querySelectorAll('[data-edition]')].find(x => x.dataset.edition === id);
+      const page = Number(localStorage.getItem('portfolio-reader:'+id));
+      if (!card || page < 2) return;
+      const link = document.createElement('a');
+      link.className = 'button';
+      link.href = '/reader/?book='+encodeURIComponent(id);
+      link.textContent = 'Continue on page '+page;
+      spot.replaceChildren(card.querySelector('span').textContent,link);
+      spot.hidden = false;
+    } catch {}
+  });
+})();

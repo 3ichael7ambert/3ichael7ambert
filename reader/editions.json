@@ -76,5 +76,378 @@
     "title": "Plastic Photography: Water and Light",
     "pages": 51,
     "game": null
+  },
+  {
+    "id": "carmen-melatonin",
+    "title": "Carmen Melatonin: The City That Kept Her Voice",
+    "category": "Graphic novels",
+    "pages": 52
+  },
+  {
+    "id": "colorado-sunrise",
+    "title": "Colorado Sunrise",
+    "category": "Graphic memoir",
+    "pages": 108
+  },
+  {
+    "id": "mister-mikey",
+    "title": "Mister Mikey: Enough to Carry",
+    "category": "Graphic novels",
+    "pages": 50
+  },
+  {
+    "id": "principles-of-software-engineering-a-comprehensive-guide-to-development-testing-and-documentation",
+    "title": "Principles of Software Engineering: A Comprehensive Guide to Development, Testing, and Documentation.",
+    "category": "Technology",
+    "pages": 87
+  },
+  {
+    "id": "data-structures-and-algorithms-insights-and-applications",
+    "title": "Data Structures and Algorithms: Insights and Applications",
+    "category": "Technology",
+    "pages": 128
+  },
+  {
+    "id": "a-global-approach-to-equitable-internet-access",
+    "title": "A Global Approach to Equitable Internet Access",
+    "category": "Technology",
+    "pages": 76
+  },
+  {
+    "id": "spread-love-like-wildfire-sheet-music-and-guitar-tablature",
+    "title": "Spread Love Like Wildfire: Sheet Music and Guitar Tablature",
+    "category": "Music",
+    "pages": 280
+  },
+  {
+    "id": "37-a-life-in-pieces",
+    "title": "37: A Life in Pieces",
+    "category": "Memoir",
+    "pages": 400
+  },
+  {
+    "id": "the-roman-and-greek-imprint-shaping-the-modern-world",
+    "title": "The Roman and Greek Imprint: Shaping the Modern World",
+    "category": "Business & history",
+    "pages": 164
+  },
+  {
+    "id": "the-book-of-life",
+    "title": "The Book Of Life",
+    "category": "Books",
+    "pages": 56
+  },
+  {
+    "id": "plastic-photography-in-my-own-world",
+    "title": "Plastic Photography: In My Own World",
+    "category": "Photography",
+    "pages": 128
+  },
+  {
+    "id": "inktober-2025",
+    "title": "Inktober 2025",
+    "category": "Art",
+    "pages": 86
+  },
+  {
+    "id": "inktober-2024-a-journey-through-perspective",
+    "title": "Inktober 2024: A Journey Through Perspective",
+    "category": "Art",
+    "pages": 87
+  },
+  {
+    "id": "portraitography-inkd-artistry-of-the-female-figure",
+    "title": "Portraitography: Ink'd Artistry of the Female Figure",
+    "category": "Art",
+    "pages": 266
+  },
+  {
+    "id": "the-curly-caterpillar",
+    "title": "The Curly Caterpillar",
+    "category": "Children",
+    "pages": 44
+  },
+  {
+    "id": "deadsexymikey-portraits",
+    "title": "DeadSexyMikey: Portraits",
+    "category": "Photography",
+    "pages": 101
+  },
+  {
+    "id": "plastic-photography-2k23-seattles-safari",
+    "title": "Plastic Photography: 2k23 Seattle's Safari",
+    "category": "Photography",
+    "pages": 38
+  },
+  {
+    "id": "plastic-photography-2k11",
+    "title": "Plastic Photography: 2k11",
+    "category": "Photography",
+    "pages": 103
+  },
+  {
+    "id": "plastic-photography-2k12",
+    "title": "Plastic Photography: 2k12",
+    "category": "Photography",
+    "pages": 63
+  },
+  {
+    "id": "water-and-its-reflections",
+    "title": "Water and Its Reflections: Flow, Stillness, and Reflected Light",
+    "category": "Photography",
+    "pages": 40
+  },
+  {
+    "id": "between-places",
+    "title": "Between Places: Crossings, Journeys, and the Spaces Between",
+    "category": "Photography",
+    "pages": 40
+  },
+  {
+    "id": "earth-in-detail",
+    "title": "Earth in Detail: Minerals, Crystals, and Natural Geometry",
+    "category": "Photography",
+    "pages": 32
+  },
+  {
+    "id": "small-worlds",
+    "title": "Small Worlds: Life and Pattern at Close Range",
+    "category": "Photography",
+    "pages": 32
+  },
+  {
+    "id": "where-the-light-falls",
+    "title": "Where the Light Falls: Forests, Paths, and Open Skies",
+    "category": "Photography",
+    "pages": 40
+  },
+  {
+    "id": "inside-the-bloom",
+    "title": "Inside the Bloom: Petals, Color, and the Architecture of Flowers",
+    "category": "Photography",
+    "pages": 32
+  },
+  {
+    "id": "beyond-the-surface",
+    "title": "Beyond the Surface: Mixed Media, Texture & Experimental Art",
+    "category": "Art",
+    "pages": 40
+  },
+  {
+    "id": "marks-that-speak",
+    "title": "Marks That Speak: Logos, Lettering and Graphic Identity",
+    "category": "Art",
+    "pages": 32
+  },
+  {
+    "id": "pattern-and-pulse",
+    "title": "Pattern & Pulse: Abstract Art, Surface and Color",
+    "category": "Art",
+    "pages": 32
+  },
+  {
+    "id": "pixels-at-play",
+    "title": "Pixels at Play: Game Art, Sprites and Playable Worlds",
+    "category": "Art",
+    "pages": 40
+  },
+  {
+    "id": "portraitography-2026",
+    "title": "Portraitography: Drawn in Many Ways",
+    "category": "Art",
+    "pages": 56
+  },
+  {
+    "id": "ink-graphite-paper-drawings-studies-and-sketchbook-inventions",
+    "title": "Ink, Graphite & Paper: Drawings, Studies and Sketchbook Inventions",
+    "category": "Art",
+    "pages": 42
+  },
+  {
+    "id": "characters-with-a-life-of-their-own-casts-companions-and-curious-inventions",
+    "title": "Characters with a Life of Their Own: Casts, Companions and Curious Inventions",
+    "category": "Art",
+    "pages": 38
+  },
+  {
+    "id": "electric-figures-neon-color-and-expressive-illustration",
+    "title": "Electric Figures: Neon, Color and Expressive Illustration",
+    "category": "Art",
+    "pages": 38
+  },
+  {
+    "id": "worlds-beyond-the-page-illustrated-places-and-imagined-environments",
+    "title": "Worlds Beyond the Page: Illustrated Places and Imagined Environments",
+    "category": "Art",
+    "pages": 42
+  },
+  {
+    "id": "alieno-strange-little-worlds",
+    "title": "Alieno: Strange Little Worlds",
+    "category": "Art",
+    "pages": 40
+  },
+  {
+    "id": "a-season-in-small-forms-buds-seeds-and-the-quiet-between",
+    "title": "A Season in Small Forms: Buds, Seeds, and the Quiet Between",
+    "category": "Photography",
+    "pages": 40
+  },
+  {
+    "id": "after-the-daylight-night-illumination-and-quiet-streets",
+    "title": "After the Daylight: Night, Illumination, and Quiet Streets",
+    "category": "Photography",
+    "pages": 40
+  },
+  {
+    "id": "behind-the-glass-aquatic-encounters-and-contained-worlds",
+    "title": "Behind the Glass: Aquatic Encounters and Contained Worlds",
+    "category": "Photography",
+    "pages": 40
+  },
+  {
+    "id": "color-as-a-subject-a-portfolio-of-warmth-green-blue-and-light",
+    "title": "Color as a Subject: A Portfolio of Warmth, Green, Blue, and Light",
+    "category": "Photography",
+    "pages": 40
+  },
+  {
+    "id": "lines-in-the-familiar-patterns-structures-and-everyday-geometry",
+    "title": "Lines in the Familiar: Patterns, Structures, and Everyday Geometry",
+    "category": "Photography",
+    "pages": 40
+  },
+  {
+    "id": "nature-on-display-specimens-dioramas-and-ways-of-seeing",
+    "title": "Nature on Display: Specimens, Dioramas, and Ways of Seeing",
+    "category": "Photography",
+    "pages": 40
+  },
+  {
+    "id": "ripening-color-fruit-foliage-and-the-shape-of-growth",
+    "title": "Ripening Color: Fruit, Foliage, and the Shape of Growth",
+    "category": "Photography",
+    "pages": 40
+  },
+  {
+    "id": "plastic-photography-bacca-beyond",
+    "title": "Plastic Photography: Bacca & Beyond",
+    "category": "Photography",
+    "pages": 39
+  },
+  {
+    "id": "plastic-photography-night-at-the-museum",
+    "title": "Plastic Photography: Night At The Museum",
+    "category": "Photography",
+    "pages": 151
+  },
+  {
+    "id": "plastic-photography-macrocosm",
+    "title": "Plastic Photography: Macrocosm",
+    "category": "Photography",
+    "pages": 63
+  },
+  {
+    "id": "plastic-photography-botanical",
+    "title": "Plastic Photography: Botanical",
+    "category": "Photography",
+    "pages": 67
+  },
+  {
+    "id": "plastic-photography-insection",
+    "title": "Plastic Photography: Insection",
+    "category": "Photography",
+    "pages": 31
+  },
+  {
+    "id": "plastic-photography-aquamarine",
+    "title": "Plastic Photography: Aquamarine",
+    "category": "Photography",
+    "pages": 145
+  },
+  {
+    "id": "plastic-photography-birds",
+    "title": "Plastic Photography: Birds",
+    "category": "Photography",
+    "pages": 41
+  },
+  {
+    "id": "plastic-photography-geology",
+    "title": "Plastic Photography: Geology",
+    "category": "Photography",
+    "pages": 73
+  },
+  {
+    "id": "plastic-photography-herpetology",
+    "title": "Plastic Photography: Herpetology",
+    "category": "Photography",
+    "pages": 31
+  },
+  {
+    "id": "plastic-photography-landscapes",
+    "title": "Plastic Photography: Landscapes",
+    "category": "Photography",
+    "pages": 49
+  },
+  {
+    "id": "plastic-photography-nature",
+    "title": "Plastic Photography: Nature",
+    "category": "Photography",
+    "pages": 67
+  },
+  {
+    "id": "plastic-photography-urban",
+    "title": "Plastic Photography: Urban",
+    "category": "Photography",
+    "pages": 59
+  },
+  {
+    "id": "49-states",
+    "title": "49 States & 18 Wheels",
+    "category": "Memoir",
+    "pages": 91,
+    "text": true
+  },
+  {
+    "id": "artist-statement",
+    "title": "The Artwork of 3ichael 7ambert: Artist Statement",
+    "category": "Art",
+    "pages": 1057,
+    "text": true
+  },
+  {
+    "id": "deadsexymikey",
+    "title": "DeadSexyMikey: 1,001 Faces",
+    "category": "Memoir",
+    "pages": 756,
+    "text": true
+  },
+  {
+    "id": "devotion",
+    "title": "Devotion",
+    "category": "Books",
+    "pages": 68,
+    "text": true
+  },
+  {
+    "id": "midwest-sunset",
+    "title": "Midwest Sunset",
+    "category": "Graphic memoir",
+    "pages": 451,
+    "text": true
+  },
+  {
+    "id": "path-to-celibacy",
+    "title": "Path to Celibacy",
+    "category": "Memoir",
+    "pages": 150,
+    "text": true
+  },
+  {
+    "id": "three-esses",
+    "title": "The Three Esses",
+    "category": "Memoir",
+    "pages": 1023,
+    "text": true
   }
 ]

@@ -14,6 +14,7 @@ from publish_tours import install_tours
 from publish_worlds import install_worlds
 from publish_reading_guide import install_reading_guide
 from publish_releases import install_discography
+from listening import records
 from publish_books import BOOK_FEED, install_books
 from publish_creative_tools import BRUSHES, FONTS, GREEN_SCREEN, MEDIA, SOUNDFONTS, TOOLS, install_creative_tools
 from publish_portfolio import install_portfolio
@@ -250,11 +251,12 @@ def publish_rockets_music(output, css):
         '<section><h2>On the radio</h2><p>Mondosonic picked up “Cityscape Catalysm” for its Instrumental channel. '
         f'<a href="{MONDOSONIC_INSTRUMENTAL}">Listen to Mondosonic Instrumental live</a> or '
         '<a href="https://soundcloud.com/odonisorphane/a-rockets-intensity-cityscape">play the track on SoundCloud</a>.</p></section>'
+        '<p><a href="#releases">Browse all recordings</a></p>'
         '<section><h2>Selected releases</h2><p>Trace the project from the instrumental editions of '
         '<em>Spread Love Like Wildfire</em> through orchestral arrangements and the three-act '
         '<em>Ancestors</em> collaboration with DeadSexyMikey and 3ichael 7ambert.</p>'
         f'<ul>{releases}</ul><p><a href="/music/discography/">Explore more releases and recording credits</a></p></section>'
-        + ''.join(cards),
+        + records('ari') + ''.join(cards),
         css, schema={
             '@context': 'https://schema.org', '@type': 'CollectionPage',
             'name': 'A Rocket’s Intensity', 'url': ORIGIN + ROCKETS_MUSIC_PATH,
@@ -479,7 +481,7 @@ def publish_video(output, css, video, parent, parent_label):
 
 
 def install_sketchbook(root, output):
-    for filename in ('sketchbook.css', 'sketchbook.js', 'studio.css', 'studio.js'):
+    for filename in ('sketchbook.css', 'sketchbook.js', 'studio.css', 'studio.js', 'listening.js'):
         shutil.copy2(root / 'assets' / filename, output / 'assets' / filename)
     css = versioned(output, 'sketchbook.css')
     decorate_home(output, css, versioned(output, 'sketchbook.js'))
@@ -513,7 +515,8 @@ def install_sketchbook(root, output):
          '<a href="https://drunkyeti.itch.io/ar3na-foosball-soundtrack">AR3NA Foosball soundtrack</a>'
          f'<a href="{SOUNDFONTS}">SoundFonts &amp; FL Studio instruments</a>'
          '<a href="/explore/sound-in-motion/">Explore music and moving images</a></p>'
-         '<h2>Releases and listening</h2><div class="release-grid studio-cards">'
+         + records('ml') +
+        '<h2>Releases and listening</h2><div class="release-grid studio-cards">'
          + featured_cards(output, 'music', feature_music) +
          f'</div><h2>Watch</h2><div class="release-grid">{video_cards(videos)}</div>', css)
     routes.append('/music/')
