@@ -15,7 +15,37 @@
     "id": "book-11",
     "title": "The Artwork of 3ichael 7ambert",
     "pages": 792,
-    "game": null
+    "game": null,
+    "contents": [
+      [
+        1,
+        "Opening pages"
+      ],
+      [
+        12,
+        "Volume I"
+      ],
+      [
+        124,
+        "Volume II"
+      ],
+      [
+        268,
+        "Volume III"
+      ],
+      [
+        404,
+        "Volume IV"
+      ],
+      [
+        542,
+        "Volume V"
+      ],
+      [
+        674,
+        "Volume VI"
+      ]
+    ]
   },
   {
     "id": "a-world-within",
@@ -448,6 +478,13 @@
     "title": "The Three Esses",
     "category": "Memoir",
     "pages": 1023,
+    "text": true
+  },
+  {
+    "id": "fl-studio-from-first-beat-to-finished-track",
+    "title": "FL Studio: From First Beat to Finished Track",
+    "category": "Music",
+    "pages": 212,
     "text": true
   }
 ]

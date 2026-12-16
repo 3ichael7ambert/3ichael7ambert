@@ -130,6 +130,18 @@ def load_books(root, output, reader_summaries):
         cover = '/assets/media/edition-covers/' + slug + '.webp'
         if (output / cover.lstrip('/')).is_file():
             book['covers'].insert(0,cover)
+    # Keep volume-specific print listings, with links into the collected web edition.
+    artwork = 'the-artwork-of-3ichael-7ambert'
+    collection = books[artwork]['reader']
+    starts = {name: n for n, name in collection['contents']}
+    first_sections = {
+        'the-complete-collection': 'Opening pages', 'volumes-1-2-3-4-5-6': 'Opening pages',
+        'volumes-1-2-3': 'Volume I', 'volumes-4-5-6': 'Volume IV',
+        'volumes-i-ii': 'Volume I', 'volumes-iii-iv': 'Volume III', 'volumes-v-vi': 'Volume V',
+        **{'volume-' + v.lower(): 'Volume ' + v for v in ('II', 'III', 'IV', 'V', 'VI')},
+    }
+    for suffix, section in first_sections.items():
+        books[artwork + '-' + suffix]['reader'] = dict(collection, start=starts[section])
     return books
 
 
@@ -175,10 +187,17 @@ def reader_section(book):
     edition = book['reader']
     ident, pages = edition['id'], edition['pages']
     url = ('https://www.drunkyetistudio.com/comics' if edition.get('studio') else '') + f'/reader/?book={ident}'
+    if 'start' in edition:
+        start = edition['start']
+        button = f'<p><a class="button" href="{url}&amp;page={start}">Read in the complete collection</a></p>'
+        return button, (f'<p>Opens on page {start} of the {pages}-page collection. '
+                        'Choose Volumes to switch sections. Print pagination may differ.</p>')
     button = (f'<p><a class="button" href="{url}">Read online</a> '
               f'<span>{pages:,} pages</span></p>')
     if edition.get('studio'):
         return button, '<p>This edition opens in the Drunk Yeti comic reader.</p>'
+    if ident == 'fl-studio-from-first-beat-to-finished-track':
+        return button, '<p>Text edition with 30 chapters and an alphabetical guide to 140 tools. Print illustrations are omitted.</p>'
     if edition.get('text'):
         return button, '<p>Adjust the type size and jump to a chapter in the reader.</p>'
     preview = ''.join(
@@ -245,7 +264,7 @@ def install_books(root, output, page, css, origin, author, author_id, reader_sum
                   'author': {'@type': 'Person', '@id': author_id, 'name': author}}
         if cover:
             schema['image'] = cover if cover.startswith('https:') else origin + cover
-        if 'reader' in book:
+        if 'reader' in book and 'start' not in book['reader']:
             schema['numberOfPages'] = book['reader']['pages']
         cover_markup = cover_image(book)
         detail = f'<p>{escape(book["description"])}</p>' if book['description'] else ''
@@ -262,7 +281,10 @@ def install_books(root, output, page, css, origin, author, author_id, reader_sum
              f'{spread}{preview}{cover_gallery}{related_links(book, books)}', css,
              schema=schema, **({'image': cover} if cover.startswith('/') else {}))
         readable = ' · Read online' if 'reader' in book else ''
-        ident = book.get('reader', {}).get('id', '')
+        reader = book.get('reader', {})
+        ident = '' if 'start' in reader else reader.get('id', '')
+        if 'start' in reader:
+            readable = ' · In collection'
         cards.append(
             f'<a data-edition="{ident}" class="edition-card" data-release-card data-shelf="{category}" '
             f'data-readable="{str(bool(read)).lower()}" href="{route}">{cover_image(book, card=True)}'

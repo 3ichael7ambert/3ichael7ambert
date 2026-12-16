@@ -24,14 +24,27 @@ async function openBook() {
   document.title = title + ' | Reader';
   if (game) { el('game').href = game; el('game').hidden = false; }
   const prose = book.text ? await getJSON('text/' + id + '.json') : null;
-  if (prose) {
-    document.body.classList.add('prose');
+  const contents = prose?.contents || book.contents;
+  if (contents?.length) {
+    document.body.classList.add('chapters');
     const toc = document.createElement('select');
-    toc.setAttribute('aria-label','Chapter');
-    toc.add(new Option('Chapters',''));
-    for (const [p,heading] of prose.contents) toc.add(new Option(heading,p));
+    const label = prose?.atlasStart ? 'Chapters & tools' : prose ? 'Chapters' : 'Volumes';
+    toc.setAttribute('aria-label',label);
+    toc.add(new Option(label,''));
+    let group = toc;
+    for (const [p,heading] of contents) {
+      if (p === prose?.atlasStart) {
+        group = document.createElement('optgroup');
+        group.label = 'Tool atlas';
+        toc.append(group);
+      }
+      group.append(new Option(heading,p));
+    }
     toc.onchange = () => { if (toc.value) { show(Number(toc.value)); toc.value = ''; } };
     el('spread').before(toc);
+  }
+  if (prose) {
+    document.body.classList.add('prose');
     el('zoom').textContent = 'A+';
     document.querySelector('.hint').textContent = 'Scroll to read. Swipe or use arrow keys to turn pages. Use A+ for larger text.';
   }
@@ -47,7 +60,8 @@ async function openBook() {
       const block = document.createElement('article');
       const isHeading = prose.contents.some(([p]) => p === number);
       prose.pages[number-1].forEach((text,i) => {
-        const paragraph = document.createElement(isHeading && !i ? 'h2' : 'p');
+        const subhead = prose.subheads?.[number]?.includes(i);
+        const paragraph = document.createElement(isHeading && !i ? 'h2' : subhead ? 'h3' : 'p');
         paragraph.textContent = text;
         block.append(paragraph);
       });

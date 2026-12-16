@@ -40,7 +40,8 @@ select{padding:.35rem .45rem;margin-left:.25rem}
 .prose #surface{align-items:start}.prose #paper{height:auto;display:grid;align-items:start;justify-items:center;grid-template-columns:100%}
 .prose article{padding:clamp(1.2rem,5vw,4.2rem);max-width:44rem;width:100%;min-height:58vh;background:var(--bar);font:1.21rem/1.58 Georgia,serif;overflow-wrap:anywhere;box-shadow:0 5px 22px #0002}
 .prose article p{white-space:pre-line;margin:0 0 .68em}.prose article h2{line-height:1.16;margin-top:0}.prose .large article{font-size:1.6rem}
-.prose header>select{max-width:min(21vw,16rem);text-overflow:ellipsis}
-@media(max-width:600px){.prose header{display:grid;grid-template-columns:auto 1fr auto}.prose header>select{max-width:100%;min-width:0;width:100%;margin:0}.prose h1{grid-column:1/-1;margin:auto;max-width:100%}}
-@media(max-width:600px){.prose h1{grid-row:1}.prose header{grid-template-columns:auto minmax(0,1fr) auto}}
-@media(max-height:490px){.prose header{display:flex}.prose header>select{width:25vw}}
+.chapters header>select{max-width:min(21vw,16rem);text-overflow:ellipsis}
+@media(max-width:600px){.chapters header{display:grid;grid-template-columns:auto 1fr auto}.chapters header>select{max-width:100%;min-width:0;width:100%;margin:0}.chapters h1{grid-column:1/-1;margin:auto;max-width:100%}}
+@media(max-width:600px){.chapters h1{grid-row:1}.chapters header{grid-template-columns:auto minmax(0,1fr) auto}}
+@media(max-height:490px){.chapters header{display:flex}.chapters header>select{width:25vw}}
+.prose article h3{font:700 1em/1.3 system-ui,sans-serif;margin:1.3em 0 .55em;color:var(--accent)}.prose article h3:first-child{margin-top:0}
