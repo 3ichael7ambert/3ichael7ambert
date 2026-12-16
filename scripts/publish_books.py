@@ -125,6 +125,11 @@ def load_books(root, output, reader_summaries):
         book = entry(slug, comic['title'], 'Comics')
         book['reader'] = dict(comic, studio=True)
         book['covers'].insert(0,'https://www.drunkyetistudio.com/comics/reader/covers/' + ident + '.webp')
+    for slug, book in books.items():
+        # Keep the print artwork on the shelf even when the digital interior starts with a title leaf.
+        cover = '/assets/media/edition-covers/' + slug + '.webp'
+        if (output / cover.lstrip('/')).is_file():
+            book['covers'].insert(0,cover)
     return books
 
 
