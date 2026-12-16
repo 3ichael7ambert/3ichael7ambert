@@ -28,7 +28,7 @@ def install_press(root, output, page, css):
     release = ('Celebrating Creativity: 3ichael 7ambert Explores the Simplicities '
                'and Complexities of Art in Various Forms')
     page(output, route, 'Press kit and press release archive',
-         'Read 3ichael 7ambert’s magazine features, including What Fits on a Résumé, and find his artist bio, portrait, media contact and press archive.',
+         'Read 3ichael 7ambert’s magazine features, including VoyageDenver and What Fits on a Résumé, and find his artist bio, portrait, media contact and press archive.',
          '<h1>Press kit</h1>'
          '<p class="page-intro">Michael Andrew Lambert Jr. works as 3ichael 7ambert. '
          'He is a Colorado artist, photographer, author, musician and developer whose work '
@@ -42,6 +42,9 @@ def install_press(root, output, page, css):
          '<a href="https://www.instagram.com/deadsexymikey/">Instagram · @deadsexymikey</a></p>'
          f'<ul class="release-list">{portfolio}</ul>'
          '<h2>Magazine features</h2>'
+         '<article class="release-card"><p>VoyageDenver · Portraits Series · Interview · <time datetime="2026-12-16">December 16, 2026</time></p>'
+         '<h3><a href="https://voyagedenver.com/interview/check-out-michael-lamberts-story">Check Out Michael Lambert’s Story</a></h3>'
+         '<p>VoyageDenver profiles Michael Lambert, a Colorado multidisciplinary artist and independent creator, in its Portraits Series.</p></article>'
          '<article class="release-card"><p>Men of the World — Beyond the Silence · Personal essay · '
          '<time datetime="2026-12-13">December 13, 2026</time></p>'
          '<h3><a href="https://magazine.kvinc.org/men-of-the-world/michael-lambert-what-fits-on-a-resume/">What Fits on a Résumé</a></h3>'
