@@ -2,6 +2,7 @@
 from pathlib import Path
 import shutil
 from publish_reader_media import install_reader_media
+from check_discovery import validate as validate_discovery
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'dist'
@@ -36,3 +37,4 @@ for page in sorted(OUT.rglob('*.html')):
 
 (OUT / '.nojekyll').touch()
 print(f'Packaged {sum(p.stat().st_size for p in OUT.rglob("*") if p.is_file()):,} bytes into dist/')
+validate_discovery(OUT)

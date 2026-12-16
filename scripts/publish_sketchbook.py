@@ -15,6 +15,7 @@ from publish_worlds import install_worlds
 from publish_reading_guide import install_reading_guide
 from publish_releases import install_discography
 from listening import records
+from music_discovery import install_releases, listing_schema
 from publish_books import BOOK_FEED, install_books
 from publish_creative_tools import BRUSHES, FONTS, GREEN_SCREEN, MEDIA, SOUNDFONTS, TOOLS, install_creative_tools
 from publish_portfolio import install_portfolio
@@ -100,6 +101,9 @@ def canonical_meta(title, description, path, image, image_alt):
 def page(output, path, title, description, body, css, *, image=DEFAULT_SHARE, image_alt=None, kind='folio',
          schema=None, indexable=True):
     full_title = f'{title} | {BYLINE}'
+    if not schema and indexable:
+        schema = {'@context':'https://schema.org','@type':'WebPage','url':ORIGIN+path,
+                  'name':title,'description':description,'inLanguage':'en'}
     structured = f'<script type="application/ld+json">{markup(schema)}</script>' if schema else ''
     shared_sheet = '' if css.startswith('/assets/sketchbook.css') else '<link rel="stylesheet" href="/assets/sketchbook.css">'
     menu = ''.join(
@@ -237,7 +241,7 @@ def publish_rockets_music(output, css):
         f'<li><a href="{url}">{escape(title)}</a></li>' for title, url in ROCKETS_SELECTED_RELEASES
     )
     page(
-        output, ROCKETS_MUSIC_PATH, 'A Rocket’s Intensity',
+        output, ROCKETS_MUSIC_PATH, 'A Rocket’s Intensity music & discography',
         'Explore Michael Lambert’s A Rocket’s Intensity music project, Mondosonic radio profile, discography, and SoundCloud listening room.',
         '<p><a href="/music/">← Music &amp; visualizers</a></p>'
         '<h1>A Rocket’s Intensity</h1>'
@@ -257,12 +261,12 @@ def publish_rockets_music(output, css):
         '<em>Ancestors</em> collaboration with DeadSexyMikey and 3ichael 7ambert.</p>'
         f'<ul>{releases}</ul><p><a href="/music/discography/">Explore more releases and recording credits</a></p></section>'
         + records('ari') + ''.join(cards),
-        css, schema={
-            '@context': 'https://schema.org', '@type': 'CollectionPage',
-            'name': 'A Rocket’s Intensity', 'url': ORIGIN + ROCKETS_MUSIC_PATH,
-            'about': {'@type': 'MusicGroup', 'name': 'A Rocket’s Intensity',
-                      'sameAs': [url for _, url in ROCKETS_PROFILES], 'album': albums},
-        },
+        css, image='/assets/media/music-0-640.webp', image_alt='A Rocket’s Intensity',
+        schema=listing_schema('ari', ORIGIN, {
+            '@type':'MusicGroup', '@id':ORIGIN + ROCKETS_MUSIC_PATH + '#artist',
+            'name':'A Rocket’s Intensity', 'url':ORIGIN+ROCKETS_MUSIC_PATH,
+            'sameAs':[url for _, url in ROCKETS_PROFILES], 'album':albums,
+        }),
     )
     return ROCKETS_MUSIC_PATH
 
@@ -301,7 +305,7 @@ def decorate_home(output, css, script):
             '@type': 'Person', '@id': PROFILE, 'name': AUTHOR, 'alternateName': ['Michael Lambert', BYLINE],
             'url': ORIGIN + '/', 'image': ORIGIN + PORTRAIT,
             'jobTitle': ['Multimedia artist', 'Author', 'Music producer', 'Software developer'],
-            'sameAs': ['https://github.com/3ichael7ambert', 'https://www.behance.net/3ichael7ambert',
+            'sameAs': ['https://music.apple.com/us/artist/3ichael-7ambert/653323466', 'https://github.com/3ichael7ambert', 'https://www.behance.net/3ichael7ambert',
                        'https://www.youtube.com/arocketsintensity', 'https://www.amazon.com/author/3ichael7ambert',
                        'https://www.redbubble.com/people/OdonisOrphane/shop',
                        'https://www.fontspace.com/3ichael-7ambert', 'https://www.dafont.com/3ichael-7ambert.d5488',
@@ -467,11 +471,15 @@ def publish_video(output, css, video, parent, parent_label):
     if video.get('published'):
         schema = {'@context': 'https://schema.org', '@type': 'VideoObject',
                   'name': video['title'], 'description': video['description'],
-                  'thumbnailUrl': video['thumbnail'], 'uploadDate': video['published'], 'embedUrl': video['embed']}
+                  'thumbnailUrl': video['thumbnail'], 'uploadDate': video['published'], 'embedUrl': video['embed'],
+                  'url': ORIGIN + video['address']}
+        if video.get('duration'):
+            schema['duration'] = video['duration']
     title = escape(video['title'], quote=True)
+    release_date = (' · ' + video['published'][:10]) if video.get('published') else ''
     page(output, video['address'], video['title'], video['description'],
          f'<p><a href="{parent}">← {escape(parent_label)}</a></p><h1>{title}</h1>'
-         f'<p>{escape(video["credit"])} · {escape(video["format"])}</p>'
+         f'<p>{escape(video["credit"])} · {escape(video["format"])}{release_date}</p>'
          f'<iframe class="watch-player" src="{video["embed"]}" title="{title}" '
          'width="1280" height="720" allow="encrypted-media; picture-in-picture; fullscreen" '
          'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>'
@@ -501,12 +509,13 @@ def install_sketchbook(root, output):
         root, output, page, versioned, video_cards, videos, publish_video
     )
     routes.extend(portfolio_routes)
+    routes.extend(install_releases(output, page, css, ORIGIN))
     routes.append(install_discography(output, page, css))
     feature_music = json.loads((root / 'data/featured.json').read_text(encoding='utf-8'))['music']
     routes.append(publish_rockets_music(output, css))
     routes.append(publish_rockets_epk(output, css))
     page(output, '/music/', 'Music, soundtracks and visualizers',
-         'Listen to A Rocket’s Intensity on SoundCloud and explore music videos, visualizers and game soundtracks by 3ichael 7ambert.',
+         'Search 3ichael 7ambert songs and collaborations by artist, year or service. Listen to releases, game soundtracks and A Rocket’s Intensity visualizers.',
          '<h1>Music &amp; visualizers</h1><p class="page-intro">Electronic and orchestral work, independent bands, '
          'game soundtracks, and the videos I make to go with the music.</p>'
          f'<p><a class="button" href="{ROCKETS_MUSIC_PATH}">Listen to A Rocket’s Intensity</a></p>'
@@ -518,7 +527,9 @@ def install_sketchbook(root, output):
          + records('ml') +
         '<h2>Releases and listening</h2><div class="release-grid studio-cards">'
          + featured_cards(output, 'music', feature_music) +
-         f'</div><h2>Watch</h2><div class="release-grid">{video_cards(videos)}</div>', css)
+         f'</div><h2>Watch</h2><div class="release-grid">{video_cards(videos)}</div>', css,
+         schema=listing_schema('ml',ORIGIN,{'@type':'Person','name':BYLINE,'@id':PROFILE,
+               'sameAs':['https://music.apple.com/us/artist/3ichael-7ambert/653323466']}))
     routes.append('/music/')
 
     skills = [
@@ -563,11 +574,25 @@ def write_sitemaps(root, output, routes, videos):
     ET.register_namespace('', SITEMAP_NS)
     ET.register_namespace('video', VIDEO_NS)
     sitemap = ET.Element(f'{{{SITEMAP_NS}}}urlset')
+    if len(routes) != len(set(routes)):
+        raise ValueError('Duplicate sitemap URL')
+    images_ns = 'http://www.google.com/schemas/sitemap-image/1.1'
+    ET.register_namespace('image', images_ns)
     for route in sorted(routes):
         if not (output / route.strip('/') / 'index.html').is_file():
             raise ValueError(f'Missing sitemap route {route}')
         entry = ET.SubElement(sitemap, f'{{{SITEMAP_NS}}}url')
         ET.SubElement(entry, f'{{{SITEMAP_NS}}}loc').text = ORIGIN + route
+        if route.startswith('/books/') and route not in ('/books/', '/books/reading-guide/'):
+            detail = BeautifulSoup((output / route.strip('/') / 'index.html').read_bytes(), 'html.parser')
+            images = dict.fromkeys(tag['src'] for tag in detail.select('.book-spread img[src],.book-previews img[src]'))
+            for src in images:
+                if not src.startswith(('/assets/media/books/','/assets/media/edition-covers/','/reader/pages/')) or '/store-' in src:
+                    continue
+                if not (output / src.lstrip('/')).is_file():
+                    raise ValueError(f'Missing book image {src}')
+                image = ET.SubElement(entry, f'{{{images_ns}}}image')
+                ET.SubElement(image, f'{{{images_ns}}}loc').text = ORIGIN + src
     ET.ElementTree(sitemap).write(output / 'sitemap.xml', encoding='utf-8', xml_declaration=True)
     video_sitemap = ET.Element(f'{{{SITEMAP_NS}}}urlset')
     for item in videos:
@@ -577,6 +602,8 @@ def write_sitemaps(root, output, routes, videos):
         for element, field in (('thumbnail_loc', 'thumbnail'), ('title', 'title'),
                                ('description', 'description'), ('player_loc', 'embed')):
             ET.SubElement(info, f'{{{VIDEO_NS}}}{element}').text = item[field]
+        if item.get('published'):
+            ET.SubElement(info, f'{{{VIDEO_NS}}}publication_date').text = item['published']
     ET.ElementTree(video_sitemap).write(output / 'video-sitemap.xml', encoding='utf-8', xml_declaration=True)
     (output / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {ORIGIN}/sitemap.xml\nSitemap: {ORIGIN}/video-sitemap.xml\nSitemap: {ORIGIN}/image-sitemap.xml\n')
     key = (root / 'data/indexnow-key.txt').read_text().strip()

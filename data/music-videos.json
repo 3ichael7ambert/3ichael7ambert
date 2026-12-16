@@ -5,7 +5,9 @@
     "title": "Guardians of the Waterfall",
     "credit": "A Rocket’s Intensity",
     "format": "Official music visualizer",
-    "description": "Watch the official visualizer for Guardians of the Waterfall by A Rocket’s Intensity."
+    "description": "Watch the official visualizer for Guardians of the Waterfall by A Rocket’s Intensity.",
+    "published": "2022-05-03T12:34:28Z",
+    "duration": "PT11M31S"
   },
   {
     "slug": "denver-underwater-moon",
@@ -13,7 +15,9 @@
     "title": "Denver Underwater Moon VR 360",
     "credit": "3ichael 7ambert",
     "format": "360° visualizer",
-    "description": "Explore a 360-degree visualizer from 3ichael 7ambert’s animation portfolio. Drag the player to look around on supported devices."
+    "description": "Explore a 360-degree visualizer from 3ichael 7ambert’s animation portfolio. Drag the player to look around on supported devices.",
+    "published": "2018-02-17T20:32:30Z",
+    "duration": "PT2M"
   },
   {
     "slug": "moonlit-divide-globaltonic-blast",
@@ -21,7 +25,9 @@
     "title": "Moonlit Divide / Globaltonic Blast",
     "credit": "A Rocket’s Intensity",
     "format": "Mikey37 edition",
-    "description": "Watch the Mikey37 edition of Moonlit Divide / Globaltonic Blast from the A Rocket’s Intensity channel."
+    "description": "Watch the Mikey37 edition of Moonlit Divide / Globaltonic Blast from the A Rocket’s Intensity channel.",
+    "published": "2022-08-15T03:06:14Z",
+    "duration": "PT15M32S"
   },
   {
     "slug": "spread-love-like-wildfire",
@@ -29,7 +35,9 @@
     "title": "Spread Love Like Wildfire [DX] Ultramix",
     "credit": "A Rocket’s Intensity",
     "format": "Extended music video",
-    "description": "Watch the extended Ultramix of Spread Love Like Wildfire [DX] by A Rocket’s Intensity, published on the 3ichael 7ambert channel."
+    "description": "Watch the extended Ultramix of Spread Love Like Wildfire [DX] by A Rocket’s Intensity, published on the 3ichael 7ambert channel.",
+    "published": "2018-05-18T17:09:51Z",
+    "duration": "PT1H23M"
   },
   {
     "slug": "treasure",
@@ -37,7 +45,9 @@
     "title": "Treasure",
     "credit": "Think About It Later",
     "format": "Music video",
-    "description": "Watch Treasure from Think About It Later’s music video archive."
+    "description": "Watch Treasure from Think About It Later’s music video archive.",
+    "published": "2021-10-19T15:16:19Z",
+    "duration": "PT5M24S"
   },
   {
     "slug": "blink-182-mike-on-de-mic",
@@ -45,6 +55,8 @@
     "title": "The Rise and Legacy of Blink-182",
     "credit": "Mike on de Mic",
     "format": "Podcast video",
-    "description": "An episode about Blink-182, from the band’s Poway roots to its place in pop punk."
+    "description": "An episode about Blink-182, from the band’s Poway roots to its place in pop punk.",
+    "published": "2023-12-15T07:52:21Z",
+    "duration": "PT10M6S"
   }
 ]

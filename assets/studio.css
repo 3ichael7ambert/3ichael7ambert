@@ -107,3 +107,8 @@ html[data-theme="music"] .hero-main,html[data-theme="dark"] .hero-main { color:v
 }
 .listening{scroll-margin-top:6rem}
 @media(max-width:540px){.book-filters label:has(input[type=search]),.book-filters input[type=search]{width:100%}}
+.release-tracks li:target{background:var(--wash);outline:2px solid var(--accent);outline-offset:-2px}
+.release-tracks ul{max-height:none;overflow:visible}
+.listening li,[id^="year-"]{scroll-margin-top:7rem}
+.listening li>div{min-width:0;overflow-wrap:anywhere}
+.listening li strong a{text-underline-offset:.18em}

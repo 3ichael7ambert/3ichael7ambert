@@ -6,7 +6,7 @@
   const search = catalog.querySelector('input');
   const service = catalog.querySelector('select');
   const status = catalog.querySelector('[role=status]');
-  const platforms = [...new Set([...catalog.querySelectorAll('li a')].map(a => a.textContent))];
+  const platforms = [...new Set([...catalog.querySelectorAll('li .listen-links a')].map(a => a.textContent))];
   platforms.sort().forEach(name => service.add(new Option(name, name)));
   const normalize = s => s.toLowerCase().replace(/[^a-z0-9]/g,'');
   function filter() {
@@ -15,7 +15,7 @@
     rows.forEach(row => {
       row.classList.remove('pick');
       row.hidden = !normalize(row.firstElementChild.textContent).includes(term) ||
-        (service.value !== '' && ![...row.querySelectorAll('a')].some(a => a.textContent === service.value));
+        (service.value !== '' && ![...row.querySelectorAll('.listen-links a')].some(a => a.textContent === service.value));
       if (!row.hidden) total++;
     });
     groups.forEach((group,i) => {
@@ -31,9 +31,20 @@
     const pick = visible[Math.floor(Math.random() * visible.length)];
     rows.forEach(r => r.classList.toggle('pick',r === pick));
     pick.closest('details').open = true;
-    pick.querySelector('a').focus({preventScroll:true});
+    pick.querySelector('.listen-links a').focus({preventScroll:true});
     pick.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
   };
   catalog.querySelector('.record-search').hidden = false;
+  function showRecording() {
+    const row = rows.find(r => '#' + r.id === location.hash);
+    if (!row) return;
+    search.value = service.value = '';
+    filter();
+    row.closest('details').open = true;
+    row.classList.add('pick');
+    row.scrollIntoView({block:'center'});
+  }
   filter();
+  window.addEventListener('hashchange', showRecording);
+  showRecording();
 })();

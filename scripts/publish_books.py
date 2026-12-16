@@ -5,6 +5,7 @@ import re
 from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
 
+from book_discovery import enrich, book_schema, catalog_schema
 from publish_releases import BOOK_DETAILS, PHOTO_EDITIONS
 
 BOOK_FEED = '/books/rss.xml'
@@ -142,6 +143,7 @@ def load_books(root, output, reader_summaries):
     }
     for suffix, section in first_sections.items():
         books[artwork + '-' + suffix]['reader'] = dict(collection, start=starts[section])
+    enrich(root, books)
     return books
 
 
@@ -232,7 +234,7 @@ def write_feed(output, books, origin):
     channel = ET.SubElement(rss, 'channel')
     ET.SubElement(channel, 'title').text = '3ichael 7ambert · Books'
     ET.SubElement(channel, 'link').text = origin + '/books/'
-    ET.SubElement(channel, 'description').text = 'Books and online editions by Michael Andrew Lambert Jr.'
+    ET.SubElement(channel, 'description').text = 'Books by 3ichael 7ambert and comics from Drunk Yeti Studio.'
     ET.SubElement(channel, 'language').text = 'en-US'
     ET.SubElement(channel, f'{{{atom}}}link', rel='self', type='application/rss+xml', href=origin + BOOK_FEED)
     for book in books.values():
@@ -255,7 +257,8 @@ def install_books(root, output, page, css, origin, author, author_id, reader_sum
     for book in ordered:
         title = escape(book['title'])
         category = escape(book['category'])
-        description = book['description'] or f'{book["title"]} by {author}.'
+        credit = book.get('credit', author)
+        description = book['description'] or f'{book["title"]} by {credit.rstrip(".")}.'
         cover = cover_for(book)
         read, preview = reader_section(book)
         route = route_for(book)
@@ -274,12 +277,13 @@ def install_books(root, output, page, css, origin, author, author_id, reader_sum
             f'alt="Alternate cover of {escape(book["title"], quote=True)}"></a>' for path in variants
         )
         cover_gallery = f'<h2>Across editions</h2><div class="book-previews">{alternate}</div>' if alternate else ''
-        content = f'<div><p>{category} · {escape(author)}</p>{detail}{read}{retailer_links(book)}</div>'
+        content = f'<div><p>{category} · {escape(credit)}</p>{detail}{read}{retailer_links(book)}</div>'
         spread = f'<div class="book-spread">{cover_markup}{content}</div>' if cover_markup else content
+        schema = book_schema(book, schema, origin, route, author_id)
         page(output, route, book['title'], description,
-             f'<p><a href="/books/">← Bookshelf</a></p><h1>{title}</h1>'
+             f'<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/books/">Books</a></nav><h1>{title}</h1>'
              f'{spread}{preview}{cover_gallery}{related_links(book, books)}', css,
-             schema=schema, **({'image': cover} if cover.startswith('/') else {}))
+             schema=schema, **({'image': cover, 'image_alt': 'Cover or opening page of '+book['title']} if cover else {}))
         readable = ' · Read online' if 'reader' in book else ''
         reader = book.get('reader', {})
         ident = '' if 'start' in reader else reader.get('id', '')
@@ -293,10 +297,12 @@ def install_books(root, output, page, css, origin, author, author_id, reader_sum
     shelves = sorted({book['category'] for book in ordered})
     options = ''.join(f'<option>{escape(shelf)}</option>' for shelf in shelves)
     count = sum('reader' in book for book in ordered)
-    page(output, '/books/', 'Books by Michael Lambert',
-         'Browse every cataloged book by 3ichael 7ambert, read original page editions, and find print and ebook listings.',
+    title = 'Books by Michael Lambert & Drunk Yeti comics'
+    description = (f'Browse {len(ordered)} books and comics, with {count} available to read online. '
+                   'Explore photography, art, memoirs, poetry, graphic novels and music guides.')
+    page(output, '/books/', title, description,
          '<h1>Books</h1><p class="page-intro">Graphic memoirs, art and photography collections, poetry, '
-         'and practical guides from 3ichael 7ambert.</p>'
+         'and practical guides from 3ichael 7ambert alongside comics from Drunk Yeti Studio.</p>'
          '<nav class="book-catalog-nav" aria-label="Bookshelf links">'
          '<a class="button" href="/books/reading-guide/">Reading guide</a>'
          f'<a href="{BOOK_FEED}">Subscribe to books RSS</a>'
@@ -315,6 +321,7 @@ def install_books(root, output, page, css, origin, author, author_id, reader_sum
          f'<label>Subject <select data-book-shelf><option value="">All subjects</option>{options}</select></label>'
          '<label><input type="checkbox" data-book-readable> Read online</label></div>'
          f'<p role="status" data-release-status>{len(ordered)} books · {count} readable online</p>'
-         f'<div class="edition-grid">{"".join(cards)}</div>', css)
+         f'<div class="edition-grid">{"".join(cards)}</div>', css,
+         schema=catalog_schema(ordered,origin,title,description))
     write_feed(output, books, origin)
     return ['/books/', *(route_for(book) for book in ordered)]
