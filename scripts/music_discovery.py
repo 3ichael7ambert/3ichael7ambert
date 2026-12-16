@@ -1,5 +1,5 @@
 """One listing per recording and one permalink per matched multi-track release."""
-from collections import defaultdict
+from collections import Counter, defaultdict
 from functools import lru_cache
 from hashlib import sha256
 from html import escape
@@ -81,11 +81,15 @@ def artists(credit, origin):
     return result
 
 
+def work_path(row):
+    if row['kind'] == 'Records' and row.get('release'):
+        return row['release']
+    return '/music/listen/' + row['anchor'] + '/'
+
+
 def recording(row, origin, path):
     track = row['kind']=='Tracks'
-    url = origin + row.get('release',path)
-    if track or 'release' not in row:
-        url += '#' + row['anchor']
+    url = origin + work_path(row)
     data = {'@type':'MusicRecording' if track else 'MusicAlbum','name':row['title'],
             'url':url, 'sameAs':list(row['links'].values()),'byArtist':artists(row['credit'], origin)}
     if row['year']:
@@ -146,10 +150,47 @@ def explore_release(album, songs, albums):
     return '<section><h2>Explore related work</h2><ul>' + ''.join(links) + '</ul></section>'
 
 
+def install_recordings(output, page, css, origin, works):
+    routes = []
+    identity = lambda work: tuple(work[key] for key in ('title', 'credit', 'year', 'album', 'kind'))
+    editions = Counter(map(identity, works))
+    for work in works:
+        route = work_path(work)
+        if route == work.get('release'):
+            continue
+        name, credit, year, album = (work[key] for key in ('title', 'credit', 'year', 'album'))
+        artist_links = [(MUSIC, '3ichael 7ambert'), (ARI, ARTIST)]
+        related = [f'<a href="{path}#{work["anchor"]}">{label} catalog</a>'
+                   for path, label in artist_links
+                   if ('ari' if path == ARI else 'ml') in work['artists']]
+        if work.get('release'):
+            related.insert(0, f'<a href="{work["release"]}">More tracks from {escape(album)}</a>')
+        kind = 'Track' if work['kind'] == 'Tracks' else 'Release'
+        title = ' · '.join(filter(None, [name, credit, album if album != name else '', year, kind]))
+        if editions[identity(work)] > 1:
+            title += ' · ' + ' and '.join(work['links'])
+        description = f'Listen to the {kind.lower()} {name} by {credit}'
+        if album and album != name:
+            description += f' from {album}'
+        if year:
+            description += f' ({year})'
+        description += '. Available on ' + ', '.join(work['links']) + '.'
+        metadata = ' · '.join(filter(None, [credit, album if album != name else '', year]))
+        schema = recording(work, origin, route)
+        schema.update({'@context': 'https://schema.org', 'description': description})
+        page(output, route, title, description,
+             navigation([]) + f'<h1>{escape(name)}</h1><p class="page-intro">{escape(metadata)}</p>'
+             f'<h2>Listen to {escape(name)}</h2><div class="listen-links">{services(work)}</div>'
+             f'<nav class="page-turn" aria-label="Explore music">{"".join(related)}</nav>',
+             css, schema=schema)
+        routes.append(route)
+    return routes
+
+
 def install_releases(output,page,css,origin):
-    _, albums = catalog()
+    works, albums = catalog()
     years = defaultdict(list)
-    routes = [RELEASES]
+    routes = [RELEASES, *install_recordings(output, page, css, origin, works)]
     for album, songs in albums:
         route = album['release']
         routes.append(route)
@@ -161,7 +202,7 @@ def install_releases(output,page,css,origin):
         links = ' · '.join(f'<a href="{p}#releases">{label}</a>' for p,label in
                            [(ARI,ARTIST),(MUSIC,'3ichael 7ambert')])
         rows = ''.join(
-            f'<li id="{s["anchor"]}"><div><strong>{escape(s["title"])}</strong>'
+            f'<li id="{s["anchor"]}"><div><strong><a href="{work_path(s)}">{escape(s["title"])}</a></strong>'
             f'<small>{escape(s["credit"])}</small></div><div class="listen-links">{services(s)}</div></li>'
             for s in songs)
         description = (f'Listen to {name} ({year}) by {album["credit"]}. '

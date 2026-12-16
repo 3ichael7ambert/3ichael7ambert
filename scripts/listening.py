@@ -1,5 +1,5 @@
 """Render both artist catalogs with real links, even when scripts are blocked."""
-from music_discovery import catalog, services
+from music_discovery import catalog, services, work_path
 from html import escape
 
 def records(key):
@@ -11,10 +11,7 @@ def records(key):
             if work['kind'] != kind:
                 continue
             links = services(work)
-            title = escape(work['title'])
-            if work.get('release'):
-                target = work['release'] + ('#' + work['anchor'] if kind == 'Tracks' else '')
-                title = f'<a href="{target}">{title}</a>'
+            title = f'<a href="{work_path(work)}">{escape(work["title"])}</a>'
             sub = ' · '.join(filter(None,[work['year'],work['album'],work['credit']]))
             rows.append(f'<li id="{work["anchor"]}"><div><strong>{title}</strong><small>{escape(sub)}</small></div>'
                         f'<div class="listen-links">{links}</div></li>')

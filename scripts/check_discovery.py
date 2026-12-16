@@ -7,6 +7,7 @@ import xml.etree.ElementTree as ET
 from bs4 import BeautifulSoup
 
 from publish_sketchbook import ORIGIN
+from music_discovery import catalog, work_path
 
 
 def validate(output):
@@ -44,6 +45,10 @@ def validate(output):
     for target, fragment in links:
         assert target in paths, target
         assert not fragment or fragment in fragments[target], target + '#' + fragment
+    work_routes = [work_path(work) for work in catalog()[0]]
+    assert len(work_routes) == len(set(work_routes)), 'Music entries share a canonical page'
+    assert set(work_routes) <= paths, 'Music entries missing from sitemap'
+    assert set(work_routes) <= {target for target, fragment in links if not fragment}, 'Unlinked music entries'
     print(f'Checked canonical URLs, metadata, links and structured data for {len(titles)} book and music pages.')
 
 
