@@ -175,7 +175,11 @@ def install_recordings(output, page, css, origin, works):
         if year:
             description += f' ({year})'
         description += '. Available on ' + ', '.join(work['links']) + '.'
-        metadata = ' · '.join(filter(None, [credit, album if album != name else '', year]))
+        metadata = ' · '.join(filter(None, [kind, credit, album if album != name else '', year]))
+        for edition in works:
+            if edition['kind'] != work['kind'] and identity(edition)[:-1] == identity(work)[:-1]:
+                counterpart = 'track' if edition['kind'] == 'Tracks' else 'release'
+                related.insert(0, f'<a href="{work_path(edition)}">View the {counterpart} listing</a>')
         schema = recording(work, origin, route)
         schema.update({'@context': 'https://schema.org', 'description': description})
         page(output, route, title, description,
