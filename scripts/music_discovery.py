@@ -116,6 +116,36 @@ def navigation(parts):
     return '<nav aria-label="Breadcrumb">'+links+'</nav>'
 
 
+def explore_release(album, songs, albums):
+    name = album['title']
+    series = next((prefix for prefix in (
+        'Ancestors (Act ', 'An Orchestral Tribute to ', 'Memorandum in a Cruet',
+        'Spread Love Like Wildfire', 'Wet Weathered Wings'
+    ) if name.startswith(prefix)), None)
+    titles = {s['title'] for s in songs}
+    links = []
+    for other, tracks in albums:
+        if other['release'] == album['release']:
+            continue
+        shared = sorted(titles.intersection(s['title'] for s in tracks))
+        if shared or (series and other['title'].startswith(series)):
+            label = f'{other["title"]} ({other["year"]})'
+            detail = ' · Also includes “' + escape(shared[0]) + '”' if shared else ''
+            links.append(f'<li><a href="{other["release"]}">{escape(label)}</a>{detail}</li>')
+    extras = {
+        "Mister Mikey's Music Box": [('/books/mister-mikey/', 'Read Mister Mikey · Enough to Carry'),
+                                    ('/music/watch/guardians-of-the-waterfall/', 'Watch Guardians of the Waterfall')],
+        'Hope and Despair II': [('/books/hope-and-despair-the-cruet/', 'Read Hope and Despair · The Cruet')],
+        'Underground Temple': [('/music/watch/moonlit-divide-globaltonic-blast/', 'Watch Moonlit Divide / Globaltonic Blast')],
+        'The Paper Arcade': [('https://www.drunkyetistudio.com/soundtracks/', 'Find The Paper Arcade and more Drunk Yeti game soundtracks')],
+        "It's A Big Deal (Instrumental) - Single": [('/music/watch/treasure/', 'Watch Treasure')],
+    }
+    links.extend(f'<li><a href="{url}">{escape(text)}</a></li>' for url,text in extras.get(name, []))
+    if not links:
+        return ''
+    return '<section><h2>Explore related work</h2><ul>' + ''.join(links) + '</ul></section>'
+
+
 def install_releases(output,page,css,origin):
     _, albums = catalog()
     years = defaultdict(list)
@@ -152,6 +182,7 @@ def install_releases(output,page,css,origin):
              f'<h2>Listen to the release</h2><div class="listen-links">{services(album)}</div>'
              f'<section class="listening release-tracks"><h2>Selected tracks</h2>'
              f'<p>{len(songs)} recordings listed alphabetically</p><ul>{rows}</ul></section>'
+             f'{explore_release(album, songs, albums)}'
              f'<nav class="page-turn" aria-label="Explore music"><a href="{RELEASES}#year-{year}">More from {year}</a>'
              f'{related}</nav><p>Artist catalogs · {links}</p>',css,schema=graph)
     year_links = ''.join(f'<a href="#year-{y}">{y}</a>' for y in sorted(years,reverse=True))

@@ -521,6 +521,7 @@ def install_sketchbook(root, output):
          f'<p><a class="button" href="{ROCKETS_MUSIC_PATH}">Listen to A Rocket’s Intensity</a></p>'
          '<p class="page-turn"><a href="/music/discography/">Explore the selected discography</a><a href="https://open.spotify.com/artist/0rWENRqbBZZK4RxUu8Q7CP">A Rocket’s Intensity on Spotify</a>'
          '<a href="https://music.apple.com/us/artist/3ichael-7ambert/653323466">3ichael 7ambert on Apple Music</a>'
+         '<a href="https://www.drunkyetistudio.com/soundtracks/">Browse Drunk Yeti game soundtracks</a>'
          '<a href="https://drunkyeti.itch.io/ar3na-foosball-soundtrack">AR3NA Foosball soundtrack</a>'
          f'<a href="{SOUNDFONTS}">SoundFonts &amp; FL Studio instruments</a>'
          '<a href="/explore/sound-in-motion/">Explore music and moving images</a></p>'

@@ -23,6 +23,25 @@ SHELVES = (
         ),
     ),
     (
+        'Letters, patterns and pixels',
+        'How much can a single shape say? Start with the logos in Marks That Speak. Watch a shape turn into a pattern in Pattern & Pulse, then look at the tiny details that give a game sprite its character.',
+        (
+            ('Marks That Speak', 'Explore logos and lettering', '/books/marks-that-speak/'),
+            ('Pattern & Pulse', 'See abstract art in color', '/books/pattern-and-pulse/'),
+            ('Pixels at Play', 'Browse sprites and game art', '/books/pixels-at-play/'),
+            ('Beyond the Surface', 'Explore mixed media and texture', '/books/beyond-the-surface/'),
+        ),
+    ),
+    (
+        'City stories in pictures',
+        'Listen for the fourth note coming through Carmen’s unplugged headphones. Then follow Mister Mikey onto a crowded train. For a story told in glances, watch a whole day pass in the sixteen scenes of FIGURE.',
+        (
+            ('Carmen Melatonin', 'Read The City That Kept Her Voice', '/books/carmen-melatonin/'),
+            ('Mister Mikey', 'Read Enough to Carry', '/books/mister-mikey/'),
+            ('FIGURE', 'Read Every Figure Has a Story', '/books/figure-every-figure-has-a-story/'),
+        ),
+    ),
+    (
         'Ways of looking through a camera',
         'Start with a volume from Plastic Photography, then follow the subject that catches your eye. The newer photographic books each put a different subject at the center, from repeating shapes to color, plant forms, and underwater life.',
         (

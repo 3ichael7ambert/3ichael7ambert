@@ -24,6 +24,15 @@ LEGACY_SLUGS = {
     'book-11': 'the-artwork-of-3ichael-7ambert',
 }
 READING_GROUPS = (
+    ('marks-that-speak', 'pattern-and-pulse', 'pixels-at-play', 'beyond-the-surface'),
+    ('mister-mikey', 'carmen-melatonin', 'figure-every-figure-has-a-story', 'dillingham-issue-1'),
+    ('deadsexymikey-portraits', 'deadsexymikey', 'deadsexymikey-face-1-001', 'portraitography-2026'),
+    ('penpals-book-1', 'penpals-the-midnight-makeover', 'riggins-a-place-for-the-small-things'),
+    ('snowlight-book-1', 'odonis-orphane-the-unwritten-line', 'klay-karts-the-unfinished-circuit'),
+    ('collision-course-the-space-between', 'xero-temple-comics', 'ex-can-spray-the-great-lid-off'),
+    ('hope-and-despair-the-cruet', 'memorandum-in-a-cruet', 'deathwish-the-hour-that-would-never-end'),
+    ('water-and-its-reflections', 'where-the-light-falls', 'between-places', 'water-and-light'),
+    ('inside-the-bloom', 'small-worlds', 'earth-in-detail', 'plastic-photography-macrocosm'),
     ('colorado-sunrise', 'just-in-case', 'midwest-sunset'),
     ('the-artwork-of-3ichael-7ambert', 'artist-statement', 'portraitography-2026',
      'portraitography-inkd-artistry-of-the-female-figure'),
@@ -222,7 +231,14 @@ def related_links(book, books):
     if not links:
         return ''
     items = ''.join(f'<li><a href="{url}">{escape(label)}</a></li>' for url, label in links)
-    return f'<h2>Related reading</h2><ul>{items}</ul>'
+    music = {
+        'mister-mikey': ('mister-mikeys-music-box-2024', 'Mister Mikey’s Music Box'),
+        'hope-and-despair-the-cruet': ('hope-and-despair-ii-2018', 'Hope and Despair II'),
+        'memorandum-in-a-cruet': ('memorandum-in-a-cruet-dx-2017', 'Memorandum in a Cruet [DX]'),
+    }.get(book['slug'])
+    listening = f'<p>Listen to <a href="/music/releases/{music[0]}/">{music[1]}</a></p>' if music else ''
+    return (f'<h2>Related reading</h2><ul>{items}</ul>{listening}'
+            '<p><a href="/books/reading-guide/">Find more books by subject</a></p>')
 
 
 def write_feed(output, books, origin):
