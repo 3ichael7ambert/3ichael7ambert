@@ -20,6 +20,7 @@ from publish_books import BOOK_FEED, install_books
 from publish_creative_tools import BRUSHES, FONTS, GREEN_SCREEN, MEDIA, SOUNDFONTS, TOOLS, install_creative_tools
 from publish_portfolio import install_portfolio
 from publish_press import install_press
+from press_downloads import build_press_downloads, editorial_section
 from publish_journal import FEED, install_journal
 from publish_feeds import install_feeds
 from publish_studio import install_studio, theme_control, featured_cards
@@ -179,13 +180,23 @@ def publish_rockets_epk(output, css):
         for name, slug, _, _ in ROCKETS_RELEASES[:2]
     )
     track = SOUNDCLOUD_PROFILE + '/a-rockets-intensity-cityscape'
+    facts = ('A ROCKET’S INTENSITY — MUSIC PRESS KIT\n\nARTIST BIO\n' + bio +
+             '\n\nSELECTED LISTENING\nCityscape Catalysm: ' + track + '\n' +
+             '\n'.join(name + ': ' + url for name, url in ROCKETS_SELECTED_RELEASES if 'Tribute' not in name) +
+             '\n\nOFFICIAL PROFILES\n' + '\n'.join(name + ': ' + url for name, url in ROCKETS_PROFILES) +
+             '\n\nRADIO\nMondosonic Instrumental featured Cityscape Catalysm: ' + MONDOSONIC_INSTRUMENTAL +
+             '\n\nCONTACT\nmlambertbusiness@gmail.com\nPress kit: https://3ichael7ambert.com' + ROCKETS_EPK_PATH +
+             '\nSuggested credit: A Rocket’s Intensity / Michael Lambert. This kit is for the recording project, not the similarly named video game.')
+    downloads = build_press_downloads(output, ROCKETS_EPK_PATH, 'a-rockets-intensity-press-kit', facts,
+        [(artwork, 'a-rockets-intensity-artwork.webp', 'Official project artwork — A Rocket’s Intensity / Michael Lambert.'),
+         ('/assets/media/identity-480.webp', 'michael-lambert-portrait.webp', 'Producer portrait — 3ichael 7ambert.')])
     player = escape('https://w.soundcloud.com/player/?' + urlencode({
         'url': track, 'auto_play': 'false', 'show_comments': 'false',
         'show_reposts': 'false', 'show_teaser': 'false',
     }), quote=True)
     page(
         output, ROCKETS_EPK_PATH, title + ' Electronic Press Kit',
-        'Artist bio, featured recordings, airplay, artwork, and media contact for A Rocket’s Intensity.',
+        'Official A Rocket’s Intensity music press kit: Denver producer Michael Lambert’s bio, listening links, radio feature, credited editorial artwork and downloadable EPK.',
         '<p class="eyebrow">Electronic press kit · Denver, Colorado</p>'
         f'<h1>{title}</h1>'
         f'<div class="apparel-feature"><img src="{artwork}" alt="A Rocket’s Intensity artwork">'
@@ -194,6 +205,8 @@ def publish_rockets_epk(output, css):
         'Lambert produced and published both editions. His soundtrack work includes '
         '<em>Hover Rancher</em>, and his collaborative releases include the three-act <em>Ancestors</em>.</p>'
         f'<p><a class="button" href="{contact}">Contact for press and radio</a></p></div></div>'
+        + downloads + editorial_section('A Rocket’s Intensity / Michael Lambert.') +
+        '<p>This EPK introduces the recording project. For the separate video game, visit <a href="https://www.drunkyetistudio.com/games/rockets-intensity/">the Drunk Yeti Studio game page</a>.</p>'
         '<section><h2>Featured music</h2><p>Start with the instrumental rock track “Cityscape Catalysm.”</p>'
         f'<iframe title="SoundCloud player for Cityscape Catalysm" src="{player}" width="100%" height="166" '
         'loading="lazy" style="display:block;border:0"></iframe>'
@@ -205,9 +218,9 @@ def publish_rockets_epk(output, css):
         f'<a href="{MONDOSONIC_INSTRUMENTAL}">Listen to Mondosonic Instrumental</a>.</p></section>'
         '<section><h2>Media and contact</h2>'
         '<p><a href="https://www.darkfaery-subculture.com/a-rockets-intensity-building-worlds-out-of-sound-an-interview-with-michael-lambert/">Darkfaery Subculture Magazine: Building Worlds Out of Sound</a> — an interview on A Rocket’s Intensity and game soundtracks.</p>'
-        f'<p><a href="{artwork}" download="a-rockets-intensity-artwork.webp">Download artist artwork (WebP)</a></p>'
+        f'<p><a href="{artwork}" download="a-rockets-intensity-artwork.webp">Download artist artwork (WebP)</a> · <a href="/assets/media/identity-480.webp" download="michael-lambert-portrait.webp">Download producer portrait</a></p>'
         f'<p>For interviews, airplay, and media assets, email <a href="{contact}">mlambertbusiness@gmail.com</a>.</p>'
-        f'<p>{profiles}</p><p><a href="{ROCKETS_MUSIC_PATH}">Explore the full listening room</a></p></section>',
+        f'<p>{profiles}</p><p><a href="{ROCKETS_MUSIC_PATH}">Explore the full listening room</a> · <a href="/press/">Michael Lambert artist press kit</a></p></section>',
         css, image=artwork, schema={
             '@context': 'https://schema.org', '@type': 'ProfilePage',
             'url': ORIGIN + ROCKETS_EPK_PATH,
@@ -518,7 +531,7 @@ def install_sketchbook(root, output):
          'Search 3ichael 7ambert songs and collaborations by artist, year or service. Listen to releases, game soundtracks and A Rocket’s Intensity visualizers.',
          '<h1>Music &amp; visualizers</h1><p class="page-intro">Electronic and orchestral work, independent bands, '
          'game soundtracks, and the videos I make to go with the music.</p>'
-         f'<p><a class="button" href="{ROCKETS_MUSIC_PATH}">Listen to A Rocket’s Intensity</a></p>'
+         f'<p><a class="button" href="{ROCKETS_MUSIC_PATH}">Listen to A Rocket’s Intensity</a> · <a href="{ROCKETS_EPK_PATH}">Music press kit</a></p>'
          '<p class="page-turn"><a href="/music/discography/">Explore the selected discography</a><a href="https://open.spotify.com/artist/0rWENRqbBZZK4RxUu8Q7CP">A Rocket’s Intensity on Spotify</a>'
          '<a href="https://music.apple.com/us/artist/3ichael-7ambert/653323466">3ichael 7ambert on Apple Music</a>'
          '<a href="https://www.drunkyetistudio.com/soundtracks/">Browse Drunk Yeti game soundtracks</a>'

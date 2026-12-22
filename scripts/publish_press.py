@@ -2,6 +2,7 @@
 from html import escape
 import json
 from urllib.parse import urlsplit
+from press_downloads import build_press_downloads, editorial_section
 
 
 def install_press(root, output, page, css):
@@ -19,25 +20,41 @@ def install_press(root, output, page, css):
         )
 
     selected = [["Graphite portrait study","Graphite","graphite","The tonal transitions and shaded eyes show how I build likeness with a limited value range."],["Inktober · toad study","Ink","drawing-toad","Dense marks describe the toad’s texture while keeping the silhouette readable."],["An imagined ecosystem","Illustration","micro-world","Rounded forms and botanical details build a coherent imagined habitat."],["Electric color","Digital illustration","urban-colour","Pink, green and blue establish a clear silhouette and a strong hierarchy of color."],["Small details","Macro photography","wing-study","The close framing reveals the fine structure of the insect’s wings."],["Petal study","Close-up photography","rose","Overlapping petals and subtle shifts in tone make the flower read as a study in form."]]
+    bio = ('Michael Andrew Lambert Jr., known as 3ichael 7ambert, is a Colorado artist, photographer, author, musician and independent game developer. His work spans drawing, digital illustration, 360° photography, books, music and games. At Drunk Yeti Studio he brings visual storytelling and interactive design together.')
+    images = [('/assets/media/identity-480.webp', 'michael-lambert-portrait.webp', 'Artist portrait — 3ichael 7ambert.')] + [
+        (f'/assets/media/{slug}-1600.webp', f'{slug}.webp', f'{title} ({medium}) — 3ichael 7ambert.')
+        for title, medium, slug, note in selected
+    ]
+    facts = ('MICHAEL LAMBERT / 3ICHAEL 7AMBERT — PRESS KIT\n\nBIO\n' + bio +
+             '\n\nOFFICIAL LINKS\nPortfolio: https://3ichael7ambert.com/\nVisual art: https://3ichael7ambert.com/art/\nBooks: https://3ichael7ambert.com/books/\nMusic: https://3ichael7ambert.com/music/\nDrunk Yeti Studio: https://www.drunkyetistudio.com/\nMusic press kit: https://3ichael7ambert.com/music/a-rockets-intensity/epk/\n'
+             'Media contact: info@3ichael7ambert.com\nSelected coverage: https://3ichael7ambert.com/press/\nSuggested credit: 3ichael 7ambert (Michael Lambert).')
+    downloads = build_press_downloads(output, route, 'michael-lambert-press-kit', facts, images)
     portfolio = ''.join(
-        f'<li><strong>{escape(title)}</strong> · {escape(medium)}'
+        f'<li><img src="/assets/media/{slug}-480.webp" alt="{escape(title, quote=True)}" width="480" loading="lazy"><strong>{escape(title)}</strong> · {escape(medium)}'
         f'<p>{escape(note)} Credit: 3ichael 7ambert.</p>'
-        f'<a href="/assets/media/{slug}-1600.webp">Open portfolio image</a></li>'
+        f'<a href="/assets/media/{slug}-1600.webp" download="{slug}.webp">Download press image</a></li>'
         for title, medium, slug, note in selected
     )
     release = ('Celebrating Creativity: 3ichael 7ambert Explores the Simplicities '
                'and Complexities of Art in Various Forms')
-    page(output, route, 'Press kit and press release archive',
-         'Read 3ichael 7ambert’s magazine features, including VoyageDenver and What Fits on a Résumé, and find his artist bio, portrait, media contact and press archive.',
-         '<h1>Press kit</h1>'
-         '<p class="page-intro">Michael Andrew Lambert Jr. works as 3ichael 7ambert. '
-         'He is a Colorado artist, photographer, author, musician and developer whose work '
-         'spans drawing, digital illustration, 360° photography, books and independent games.</p>'
+    page(output, route, 'Michael Lambert / 3ichael 7ambert press kit and editorial archive',
+         'Michael Lambert (3ichael 7ambert) official press kit: bio, portrait, editorial artwork downloads, interviews, media contact and editorial permissions.',
+         '<p class="eyebrow">Official artist press kit · Colorado</p><h1>Michael Lambert / 3ichael 7ambert</h1>'
+         '<div class="apparel-feature"><img src="/assets/media/identity-480.webp" alt="Michael Andrew Lambert Jr." width="480">'
+         f'<div><h2>Artist bio</h2><p class="page-intro">{escape(bio)}</p>'
+         '<p>Visual art and photography · Independent games · Books and music</p></div></div>'
+         + downloads + editorial_section('3ichael 7ambert (Michael Lambert).') +
+         '<section><h2>Explore the work</h2><div class="release-grid">'
+         '<article class="release-card"><h3>Visual art and photography</h3><p>Graphite, ink, illustration and original photography.</p><a href="/art/">View visual portfolio →</a></article>'
+         '<article class="release-card"><h3>Books and imagined worlds</h3><p>Photography collections and illustrated stories.</p><a href="/books/">Browse the bookshelf →</a></article>'
+         '<article class="release-card"><h3>Independent games</h3><p>Playable worlds and studio projects.</p><a href="https://www.drunkyetistudio.com/press/">Drunk Yeti Studio press and media →</a></article>'
+         '<article class="release-card"><h3>A Rocket’s Intensity</h3><p>The recording project has its own music EPK and listening links.</p><a href="/music/a-rockets-intensity/epk/">Open music press kit →</a></article>'
+         '</div></section>'
          '<p class="page-turn"><a href="/assets/media/identity-480.webp" download>Download artist portrait</a>'
          '<a href="/about/">Artist bio</a><a href="/art/">Visual portfolio</a>'
          '<a href="/work/">Media and project inquiries</a></p>'
          '<h2>Selected artwork for press</h2>'
-         '<p>For editorial images, interviews or licensing inquiries, email '
+         '<p>For interviews, additional editorial materials or other licensing inquiries, email '
          '<a href="mailto:info@3ichael7ambert.com">info@3ichael7ambert.com</a>. '
          '<a href="https://www.instagram.com/deadsexymikey/">Instagram · @deadsexymikey</a></p>'
          f'<ul class="release-list">{portfolio}</ul>'
@@ -77,5 +94,11 @@ def install_press(root, output, page, css):
          'and described a practice that crosses visual art and other creative media.</p>'
          f'<details><summary>View all {len(links)} verified republications</summary>'
          '<p>These links lead to syndicated copies of the same announcement.</p>'
-         f'<ul class="release-list">{"".join(links)}</ul></details></article>', css)
+         f'<ul class="release-list">{"".join(links)}</ul></details></article>', css,
+         image='/assets/media/identity-480.webp', image_alt='Michael Lambert artist portrait',
+         schema={'@context': 'https://schema.org', '@type': 'ProfilePage', 'url': 'https://3ichael7ambert.com/press/',
+                 'mainEntity': {'@type': 'Person', '@id': 'https://3ichael7ambert.com/#michael-lambert',
+                                'name': 'Michael Andrew Lambert Jr.', 'alternateName': '3ichael 7ambert',
+                                'description': bio, 'url': 'https://3ichael7ambert.com/',
+                                'image': 'https://3ichael7ambert.com/assets/media/identity-480.webp'}})
     return route

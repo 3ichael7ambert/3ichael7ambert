@@ -2,6 +2,7 @@
 from pathlib import Path
 from urllib.parse import urlsplit
 import json
+from zipfile import ZipFile
 import xml.etree.ElementTree as ET
 
 from bs4 import BeautifulSoup
@@ -17,6 +18,27 @@ def validate(output):
     assert all(u.startswith(ORIGIN + '/') and '?' not in u and '#' not in u for u in urls)
     paths = {urlsplit(url).path for url in urls}
     assert {'/books/', '/music/', '/music/a-rockets-intensity/', '/music/releases/'} <= paths
+    kits = (
+        ('/press/', 'michael-lambert-press-kit', 7, '/music/a-rockets-intensity/epk/'),
+        ('/music/a-rockets-intensity/epk/', 'a-rockets-intensity-press-kit', 2, '/press/'),
+    )
+    for route, stem, image_count, partner in kits:
+        assert route in paths, f'Missing press kit sitemap entry {route}'
+        folder = output / route.strip('/')
+        doc = BeautifulSoup((folder / 'index.html').read_text(encoding='utf8'), 'html.parser')
+        assert doc.select_one('link[rel=canonical]')['href'] == ORIGIN + route
+        assert doc.select_one('meta[property="og:url"]')['content'] == ORIGIN + route
+        assert doc.select_one('#editorial-use') and 'No advance permission needed' in doc.get_text()
+        assert doc.select_one('a[href="' + partner + '"]')
+        assert doc.select_one('a[href="' + route + stem + '.zip"][download]')
+        assert doc.select_one('a[href="' + route + stem + '.txt"][download]')
+        with ZipFile(folder / (stem + '.zip')) as bundle:
+            assert bundle.testzip() is None
+            assert len(bundle.namelist()) == image_count + 1
+            assert all(name.endswith('.webp') or name == stem + '.txt' for name in bundle.namelist())
+            facts = bundle.read(stem + '.txt')
+            assert facts == (folder / (stem + '.txt')).read_bytes()
+            assert b'No advance permission needed' in facts and b'IMAGE CREDITS' in facts
     titles, descriptions = set(), set()
     fragments = {}
     links = set()
