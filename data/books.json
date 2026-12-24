@@ -75,14 +75,19 @@
         "url": "https://www.barnesandnoble.com/w/the-curly-caterpillar-michael-andrew-lambert/1148223958"
       },
       {
-        "label": "Google Play",
+        "label": "Google Books",
         "url": "https://books.google.com/books/about/The_Curly_Caterpillar.html?id=hcWZ0QEACAAJ"
       },
       {
         "label": "Amazon",
         "url": "https://a.co/d/jdm9idE"
+      },
+      {
+        "label": "Tertulia",
+        "url": "https://tertulia.com/book/the-curly-caterpillar-michael-andrew-lambert/9798330216024"
       }
     ],
+    "film": "https://www.youtube.com/watch?v=QOuSoXL5ups",
     "image_local": "assets/sources/book-0.jpg"
   },
   {

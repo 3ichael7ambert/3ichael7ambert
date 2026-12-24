@@ -102,6 +102,8 @@ def load_books(root, output, reader_summaries):
             for link in item['links']
             if not (link['label'] == 'Amazon' and any(x['label'] == 'Amazon' for x in book['links']))
         ])
+        if item.get('film'):
+            book['film'] = item['film']
         if slug in BOOK_DETAILS:
             description, label, url, related, related_label = BOOK_DETAILS[slug]
             book.update(description=description, related=(related, related_label))
@@ -293,12 +295,17 @@ def install_books(root, output, page, css, origin, author, author_id, reader_sum
             f'alt="Alternate cover of {escape(book["title"], quote=True)}"></a>' for path in variants
         )
         cover_gallery = f'<h2>Across editions</h2><div class="book-previews">{alternate}</div>' if alternate else ''
+        film = ''
+        if book.get('film'):
+            film_url = escape(book['film'], quote=True)
+            film = (f'<section aria-labelledby="book-film"><h2 id="book-film">Animated storybook</h2>'
+                    f'<p><a href="{film_url}">Watch {title} on YouTube</a></p></section>')
         content = f'<div><p>{category} · {escape(credit)}</p>{detail}{read}{retailer_links(book)}</div>'
         spread = f'<div class="book-spread">{cover_markup}{content}</div>' if cover_markup else content
         schema = book_schema(book, schema, origin, route, author_id)
         page(output, route, book['title'], description,
              f'<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/books/">Books</a></nav><h1>{title}</h1>'
-             f'{spread}{preview}{cover_gallery}{related_links(book, books)}', css,
+             f'{spread}{film}{preview}{cover_gallery}{related_links(book, books)}', css,
              schema=schema, **({'image': cover, 'image_alt': 'Cover or opening page of '+book['title']} if cover else {}))
         readable = ' · Read online' if 'reader' in book else ''
         reader = book.get('reader', {})

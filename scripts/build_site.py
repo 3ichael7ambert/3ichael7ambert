@@ -35,7 +35,10 @@ def main():
     for b in books:
         picture=img(b['id'],480,'Cover of '+b['title'],'book-cover')
         if not picture:picture='<div class="book-titleplate" aria-hidden="true"><small>3ichael 7ambert</small><strong>'+e(b['title'])+'</strong></div>'
-        book_html+=f'<article class="book-card" data-category="{e(b["category"])}">{picture}<div><span class="eyebrow">{e(b["category"])}</span><h3>{e(b["title"])}</h3><p>{e(b["description"])}</p><div class="book-links">'+''.join(link(x['url'],x['label']) for x in b['links'])+'</div></div></article>'
+        book_links = ''.join(link(x['url'], x['label']) for x in b['links'])
+        if b.get('film'):
+            book_links += link(b['film'], 'Watch the animated storybook')
+        book_html+=f'<article class="book-card" data-category="{e(b["category"])}">{picture}<div><span class="eyebrow">{e(b["category"])}</span><h3>{e(b["title"])}</h3><p>{e(b["description"])}</p><div class="book-links">{book_links}</div></div></article>'
     # Keep the extensive career sections, but make them native disclosures.
     career_html=''
     for ident,title in [('education','Education'),('resume','Resumes & experience'),('certificates','Certificates'),('software','Software projects')]:
