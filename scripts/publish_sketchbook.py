@@ -363,7 +363,12 @@ def decorate_home(output, css, script):
     start.append(link_element(soup, '/art/panoramas/', 'Explore 360° photography & VR art', 'text-link'))
     start.append(' ')
     start.append(link_element(soup, '#design', 'Browse the sketchbook', 'text-link', page_turn=True))
-    soup.select_one('.hero-actions').replace_with(start, cover_index)
+    hero_actions = soup.select_one('.hero-actions')
+    featured_film = hero_actions.select_one('a[href*="QOuSoXL5ups"]')
+    if featured_film:
+        start.insert(0, ' ')
+        start.insert(0, featured_film.extract())
+    hero_actions.replace_with(start, cover_index)
     soup.select_one('.chapter-rule').decompose()
     soup.select_one('.section-nav a[href="#background"]')['href'] = '/about/'
     soup.select_one('.section-nav a[href="/about/"]').string = 'About'
