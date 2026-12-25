@@ -147,6 +147,8 @@ ROCKETS_PROFILES = (
     ('Mondosonic artist profile', 'https://mondosonic.org/artiste/a-rocket-s-intensity'),
 )
 MONDOSONIC_INSTRUMENTAL = 'https://mondosonic.org/en/chaine/instrumental'
+FRIHYLLA_FEATURE = 'https://frigitt.no/fellesskap/#frihylla'
+FRIHYLLA_TRACK = SOUNDCLOUD_PROFILE + '/yin-and-yang-instrumental'
 ROCKETS_SELECTED_RELEASES = (
     ('Ancestors (Act I)', 'https://music.apple.com/us/album/ancestors-act-i/1797899215'),
     ('Ancestors (Act II)', 'https://music.apple.com/us/album/ancestors-act-ii/1797655214'),
@@ -167,6 +169,12 @@ ROCKETS_RELEASES = (
 )
 
 
+def frihylla_feature():
+    return (f'<p><a href="{FRIHYLLA_FEATURE}">Frigitt · Frihylla</a> (Norway) selected A Rocket’s Intensity '
+            'for its independent music showcase, highlighting Michael Lambert’s instrumental, electronic and game soundtrack work. '
+            f'Featured track: <a href="{FRIHYLLA_TRACK}">Yin &amp; Yang (Instrumental)</a>.</p>')
+
+
 def publish_rockets_epk(output, css):
     title = 'A Rocket’s Intensity'
     bio = ('A Rocket’s Intensity is the solo recording project of Denver-based producer Michael Lambert, '
@@ -185,6 +193,8 @@ def publish_rockets_epk(output, css):
              '\n'.join(name + ': ' + url for name, url in ROCKETS_SELECTED_RELEASES if 'Tribute' not in name) +
              '\n\nOFFICIAL PROFILES\n' + '\n'.join(name + ': ' + url for name, url in ROCKETS_PROFILES) +
              '\n\nRADIO\nMondosonic Instrumental featured Cityscape Catalysm: ' + MONDOSONIC_INSTRUMENTAL +
+             '\n\nEDITORIAL COVERAGE\nFrigitt · Frihylla (Norway), independent music showcase: ' + FRIHYLLA_FEATURE +
+             '\nFeatured track: Yin & Yang (Instrumental): ' + FRIHYLLA_TRACK +
              '\n\nCONTACT\nmlambertbusiness@gmail.com\nPress kit: https://3ichael7ambert.com' + ROCKETS_EPK_PATH +
              '\nSuggested credit: A Rocket’s Intensity / Michael Lambert. This kit is for the recording project, not the similarly named video game.')
     downloads = build_press_downloads(output, ROCKETS_EPK_PATH, 'a-rockets-intensity-press-kit', facts,
@@ -196,7 +206,7 @@ def publish_rockets_epk(output, css):
     }), quote=True)
     page(
         output, ROCKETS_EPK_PATH, title + ' Electronic Press Kit',
-        'Official A Rocket’s Intensity music press kit: Denver producer Michael Lambert’s bio, listening links, radio feature, credited editorial artwork and downloadable EPK.',
+        'Official A Rocket’s Intensity music press kit: Denver producer Michael Lambert’s bio, listening links, Frigitt Frihylla showcase, radio feature, credited editorial artwork and downloadable EPK.',
         '<p class="eyebrow">Electronic press kit · Denver, Colorado</p>'
         f'<h1>{title}</h1>'
         f'<div class="apparel-feature"><img src="{artwork}" alt="A Rocket’s Intensity artwork">'
@@ -217,6 +227,7 @@ def publish_rockets_epk(output, css):
         '<section><h2>Radio</h2><p>Mondosonic featured “Cityscape Catalysm” on its Instrumental channel. '
         f'<a href="{MONDOSONIC_INSTRUMENTAL}">Listen to Mondosonic Instrumental</a>.</p></section>'
         '<section><h2>Media and contact</h2>'
+        + frihylla_feature() +
         '<p><a href="https://www.darkfaery-subculture.com/a-rockets-intensity-building-worlds-out-of-sound-an-interview-with-michael-lambert/">Darkfaery Subculture Magazine: Building Worlds Out of Sound</a> — an interview on A Rocket’s Intensity and game soundtracks.</p>'
         f'<p><a href="{artwork}" download="a-rockets-intensity-artwork.webp">Download artist artwork (WebP)</a> · <a href="/assets/media/identity-480.webp" download="michael-lambert-portrait.webp">Download producer portrait</a></p>'
         f'<p>For interviews, airplay, and media assets, email <a href="{contact}">mlambertbusiness@gmail.com</a>.</p>'
@@ -255,7 +266,7 @@ def publish_rockets_music(output, css):
     )
     page(
         output, ROCKETS_MUSIC_PATH, 'A Rocket’s Intensity music & discography',
-        'Explore Michael Lambert’s A Rocket’s Intensity music project, Mondosonic radio profile, discography, and SoundCloud listening room.',
+        'Explore Michael Lambert’s A Rocket’s Intensity music project, Frigitt’s Frihylla showcase, Mondosonic radio profile, discography, and SoundCloud listening room.',
         '<p><a href="/music/">← Music &amp; visualizers</a></p>'
         '<h1>A Rocket’s Intensity</h1>'
         '<p class="page-intro">A Rocket’s Intensity is the Denver-based music project of Michael Lambert, '
@@ -268,6 +279,7 @@ def publish_rockets_music(output, css):
         '<section><h2>On the radio</h2><p>Mondosonic picked up “Cityscape Catalysm” for its Instrumental channel. '
         f'<a href="{MONDOSONIC_INSTRUMENTAL}">Listen to Mondosonic Instrumental live</a> or '
         '<a href="https://soundcloud.com/odonisorphane/a-rockets-intensity-cityscape">play the track on SoundCloud</a>.</p></section>'
+        '<section><h2>Featured in Frihylla</h2>' + frihylla_feature() + '</section>'
         '<p><a href="#releases">Browse all recordings</a></p>'
         '<section><h2>Selected releases</h2><p>Trace the project from the instrumental editions of '
         '<em>Spread Love Like Wildfire</em> through orchestral arrangements and the three-act '
