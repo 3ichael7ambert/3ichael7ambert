@@ -10,6 +10,7 @@ import shutil
 from bs4 import BeautifulSoup
 
 from publish_public_archive import restore_public_archive
+from publish_gallery_archive import gallery_image
 from publish_panoramas import install_panoramas
 from publish_exhibition import install_exhibition
 from publish_depth import install_depth
@@ -17,8 +18,6 @@ from publish_art_archive import install_art_archive
 
 AUTHOR = 'Michael Andrew Lambert Jr.'
 MEDIA = '/assets/media/about-lenticular/'
-PUBLIC_ARCHIVE = ('https://raw.githubusercontent.com/3ichael7ambert/blueandyellow-portfolio/'
-                  '604fdae73d3b3ccd037236d8d7331261bef9dd0d/gallery/images/')
 MOTION_INTRO = (
     'Stop motion, animation, 360° environments, and music visualizers from my moving-image work.'
 )
@@ -54,9 +53,10 @@ def gallery_payload(root, output):
         archive.extend(json.loads((root / f'data/{name}.json').read_text(encoding='utf-8')))
     runtime = output / 'assets' / 'media'
     for work in archive:
+        # Shared links must keep using the IDs derived from the original URLs.
+        work.setdefault('id', sha256(work['large'].encode()).hexdigest()[:20])
         for name in ('thumb', 'large'):
-            if work[name].startswith(PUBLIC_ARCHIVE):
-                continue
+            work[name] = gallery_image(output, work[name], tile=name == 'thumb')
             path = Path(work[name].removeprefix('/assets/media/'))
             if not work[name].startswith(('/assets/media/portfolio/', '/assets/media/depth/')) or '..' in path.parts:
                 raise ValueError(f'Invalid portfolio image address {work[name]}')
@@ -192,7 +192,8 @@ def install_portfolio(root, output, page, versioned, video_cards, videos, publis
          '<img alt=""><nav aria-label="View artwork"><button type="button" data-prev-work>← Previous</button>'
          '<small data-viewer-count></small><a data-work-link href="#archive">Link to artwork</a>'
          '<button type="button" data-next-work>Next →</button></nav></dialog>'
-         f'<script defer src="{gallery_js}"></script>', art_css)
+         f'<script defer src="{gallery_js}"></script>', art_css,
+         image='/assets/media/water-world-1600.webp', image_alt='An imagined aquatic world in blue and green')
     motion = [video for video in videos if video['format'] != 'Podcast video']
     motion_archive = json.loads((root / 'data/motion-portfolio.json').read_text(encoding='utf-8'))
     if len({video['id'] for video in [*videos, *motion_archive]}) != len(videos) + len(motion_archive):

@@ -1,6 +1,8 @@
 """Package runtime assets only; originals and authoring data stay in Git."""
 from pathlib import Path
 import shutil
+from bs4 import BeautifulSoup
+from PIL import Image
 from publish_reader_media import install_reader_media
 from check_discovery import validate as validate_discovery
 
@@ -31,6 +33,19 @@ TRACKER = '''<script>
 </script>'''
 for page in sorted(OUT.rglob('*.html')):
     markup = page.read_text(encoding='utf-8')
+    # Reserve space for locally hosted images before lazy loading. Keep the
+    # template's own sizing where provided, including fixed-size cover crops.
+    if '<img ' in markup:
+        doc = BeautifulSoup(markup, 'html.parser')
+        updated = False
+        for img in doc.select('img[src]:not([width]):not([height])'):
+            src = img['src']
+            if src.startswith(('/assets/media/', '/reader/pages/')):
+                with Image.open(OUT / src.lstrip('/')) as media:
+                    img['width'], img['height'] = map(str, media.size)
+                updated = True
+        if updated:
+            markup = str(doc)
     if '</head>' not in markup:
         raise ValueError(f'Missing head element in {page.relative_to(OUT)}')
     page.write_text(markup.replace('</head>', TRACKER + '\n</head>', 1), encoding='utf-8')

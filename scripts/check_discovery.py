@@ -1,6 +1,6 @@
-"""Verify the deployed book and music indexes after all templates have run."""
+"""Verify public pages, navigation, metadata and media after all templates have run."""
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urljoin, unquote
 import json
 from zipfile import ZipFile
 import xml.etree.ElementTree as ET
@@ -42,9 +42,13 @@ def validate(output):
     titles, descriptions = set(), set()
     fragments = {}
     links = set()
+    graph = {path: set() for path in paths}
+    private = {'/reader/', '/contact/thanks/'}
+    for path in private:
+        assert path not in paths
+        page = BeautifulSoup((output / path.strip('/') / 'index.html').read_text(encoding='utf8'), 'html.parser')
+        assert any('noindex' in m['content'] for m in page.select('meta[name=robots]')), path
     for path in sorted(paths):
-        if not path.startswith(('/music/', '/books/')):
-            continue
         markup = (output / path.strip('/') / 'index.html').read_text(encoding='utf8')
         page = BeautifulSoup(markup, 'html.parser')
         assert [a['href'] for a in page.select('link[rel=canonical]')] == [ORIGIN + path], path
@@ -60,10 +64,38 @@ def validate(output):
         graphs = [json.loads(tag.string) for tag in page.select('script[type="application/ld+json"]')]
         assert graphs, path
         fragments[path] = {tag['id'] for tag in page.select('[id]')}
-        for a in page.select('a[href^="/music/"],a[href^="/books/"]'):
-            url = urlsplit(a['href'])
-            if url.path.endswith('/'):
-                links.add((url.path, url.fragment))
+        for node in page.select('a[href], link[href], img[src], script[src], meta[property="og:image"]'):
+            raw = node.get('href') or node.get('src') or node.get('content')
+            if not raw:
+                continue
+            url = urlsplit(urljoin(ORIGIN + path, raw))
+            if url.netloc != urlsplit(ORIGIN).netloc:
+                continue
+            target = unquote(url.path) or '/'
+            if target.endswith('/'):
+                assert target in paths or target in private, (path, raw)
+                if node.name == 'a' and target in paths:
+                    graph[path].add(target)
+                    links.add((target, unquote(url.fragment)))
+            else:
+                assert (output / target.lstrip('/')).is_file(), (path, raw)
+    seen = set()
+    pending = ['/']
+    while pending:
+        current = pending.pop()
+        if current not in seen:
+            seen.add(current)
+            pending.extend(graph[current] - seen)
+    assert seen == paths, f'Unreachable pages: {paths - seen}'
+    for filename, kind in [('image-sitemap.xml', 'image'), ('video-sitemap.xml', 'video')]:
+        entries = ET.parse(output / filename).getroot()
+        assert len(entries), filename
+        for entry in entries:
+            assert entry.findtext('{*}loc') in urls, filename
+            assert entry.findall('{*}' + kind), (filename, entry.findtext('{*}loc'))
+    robots = (output / 'robots.txt').read_text(encoding='utf8').splitlines()
+    for filename in ['sitemap.xml', 'video-sitemap.xml', 'image-sitemap.xml']:
+        assert f'Sitemap: {ORIGIN}/{filename}' in robots, filename
     for target, fragment in links:
         assert target in paths, target
         assert not fragment or fragment in fragments[target], target + '#' + fragment
@@ -71,7 +103,7 @@ def validate(output):
     assert len(work_routes) == len(set(work_routes)), 'Music entries share a canonical page'
     assert set(work_routes) <= paths, 'Music entries missing from sitemap'
     assert set(work_routes) <= {target for target, fragment in links if not fragment}, 'Unlinked music entries'
-    print(f'Checked canonical URLs, metadata, links and structured data for {len(titles)} book and music pages.')
+    print(f'Checked canonical URLs, metadata, links and structured data for {len(titles)} public pages and three sitemaps.')
 
 
 if __name__ == '__main__':

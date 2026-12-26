@@ -4,6 +4,7 @@ import json
 import shutil
 
 from bs4 import BeautifulSoup
+from publish_gallery_archive import gallery_image
 
 
 def install_worlds(root, output, page, versioned):
@@ -27,9 +28,12 @@ def install_worlds(root, output, page, versioned):
 
     entries = []
     for item in worlds:
+        item['links'] = [(label, url.replace('https://drunkyetistudio.com/', 'https://www.drunkyetistudio.com/', 1))
+                         for label, url in item.get('links', [])]
         image = ''
         if 'image' in item:
             src, alt, caption = item['image']
+            src = gallery_image(output, src)
             if src.startswith('/') and not (output / src.lstrip('/')).is_file():
                 raise ValueError(f'Missing world art: {src}')
             src = escape(src)

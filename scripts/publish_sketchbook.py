@@ -102,6 +102,8 @@ def canonical_meta(title, description, path, image, image_alt):
 def page(output, path, title, description, body, css, *, image=DEFAULT_SHARE, image_alt=None, kind='folio',
          schema=None, indexable=True):
     full_title = f'{title} | {BYLINE}'
+    if BYLINE in title or (path.startswith('/music/') and 'A Rocket’s Intensity' in title):
+        full_title = title
     if not schema and indexable:
         schema = {'@context':'https://schema.org','@type':'WebPage','url':ORIGIN+path,
                   'name':title,'description':description,'inLanguage':'en'}
@@ -326,6 +328,8 @@ def decorate_home(output, css, script):
     schema.string = markup({
         '@context': 'https://schema.org', '@type': 'ProfilePage', 'url': ORIGIN + '/',
         'name': title, 'description': HOME_DESCRIPTION,
+        'isPartOf': {'@type': 'WebSite', '@id': ORIGIN + '/#website', 'url': ORIGIN + '/',
+                     'name': BYLINE, 'alternateName': 'Michael Lambert', 'publisher': {'@id': PROFILE}},
         'mainEntity': {
             '@type': 'Person', '@id': PROFILE, 'name': AUTHOR, 'alternateName': ['Michael Lambert', BYLINE],
             'url': ORIGIN + '/', 'image': ORIGIN + PORTRAIT,
@@ -411,6 +415,7 @@ def decorate_home(output, css, script):
             chapter.append(turn)
     for chapter_id, url, label in (
         ('design', '/art/', 'Explore the art and photography collections →'),
+        ('games', 'https://arcade.drunkyetistudio.com/', 'Play Drunk Yeti games in your browser ↗'),
         ('book', '/books/', 'Browse the full book catalog →'),
         ('music', '/music/', 'Listen to releases and watch visualizers →'),
         ('background', '/about/', 'Meet the artist →'),

@@ -84,11 +84,14 @@ def install_studio(root, output, page, css, versioned):
          '<h2>Sketchbook Run</h2>' + str(game_page) +
          '<section class="studio-band game-studio" aria-labelledby="game-studio-title">'
          '<img src="/assets/media/drunk-yeti-logo.webp" alt="Drunk Yeti logo" width="120" height="102" loading="lazy" decoding="async">'
-         '<div><h2 id="game-studio-title">Drunk Yeti Game Studio</h2>'
+         '<div><h2 id="game-studio-title">Drunk Yeti Studio</h2>'
          '<p>Drunk Yeti is my independent game studio. I build games that bring illustration, music, and code together, '
          'from the character-switching puzzles of <cite>Moly, Bart &amp; Skid</cite> to the arcade sports action of '
          '<cite>AR3NA: Foosball Circuit</cite>.</p>'
-         '<a href="https://drunkyetistudio.com/">Visit Drunk Yeti Game Studio ↗</a></div></section>'
+         '<nav class="page-turn" aria-label="Drunk Yeti Studio">'
+         '<a class="button" href="https://arcade.drunkyetistudio.com/">Play in the arcade ↗</a>'
+         '<a href="https://www.drunkyetistudio.com/">Visit Drunk Yeti Studio ↗</a>'
+         '<a href="https://developers.drunkyetistudio.com/">Developer portal ↗</a></nav></div></section>'
          '<h2>Independent games</h2><div class="release-grid studio-cards">' +
          featured_cards(output, 'games', featured['games']) +
          '</div><p><a href="/#games">Browse the complete games and tools catalog →</a></p>'

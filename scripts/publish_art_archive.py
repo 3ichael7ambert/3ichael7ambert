@@ -2,6 +2,8 @@
 from html import escape
 import xml.etree.ElementTree as ET
 
+from bs4 import BeautifulSoup
+
 IMAGES = 'http://www.google.com/schemas/sitemap-image/1.1'
 SITEMAP = 'http://www.sitemaps.org/schemas/sitemap/0.9'
 ORIGIN = 'https://3ichael7ambert.com'
@@ -15,15 +17,25 @@ def install_art_archive(output, page, css, works, artwork_card):
     sitemap = ET.Element('urlset', {'xmlns': SITEMAP})
     ET.register_namespace('image', IMAGES)
     routes = []
-    for number, group in enumerate(batches, 1):
-        path = address(number)
-        routes.append(path)
+    def add_images(path, sources):
         entry = ET.SubElement(sitemap, 'url')
         ET.SubElement(entry, 'loc').text = ORIGIN + path
-        for src in dict.fromkeys(w['large'] for w in group if w['large'].startswith('/')):
+        if not sources:
+            raise ValueError(f'No images found for {path}')
+        for src in dict.fromkeys(sources):
+            if not src.startswith('/assets/media/') or not (output / src.lstrip('/')).is_file():
+                raise ValueError(f'Missing gallery image {src}')
             image = ET.SubElement(entry, f'{{{IMAGES}}}image')
             ET.SubElement(image, f'{{{IMAGES}}}loc').text = ORIGIN + src
 
+    for path, selector in [('/art/panoramas/', 'a[data-scene]'), ('/art/depth/', 'a[data-depth-id]')]:
+        gallery = BeautifulSoup((output / path.strip('/') / 'index.html').read_text(encoding='utf-8'), 'html.parser')
+        add_images(path, [tag['href'] for tag in gallery.select(selector)])
+
+    for number, group in enumerate(batches, 1):
+        path = address(number)
+        routes.append(path)
+        add_images(path, [work['large'] for work in group])
         title = f'Art and photography archive · Page {number}'
         categories = ', '.join(dict.fromkeys(w['category'] for w in group))
         description = f'Browse page {number} of the 3ichael 7ambert visual archive, featuring {categories}.'
